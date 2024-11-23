@@ -4,7 +4,7 @@ plugins {
 }
 
 application {
-    mainClass.set("Application")
+    mainClass.set("org.example.Application")
 }
 
 group = 'org.example'

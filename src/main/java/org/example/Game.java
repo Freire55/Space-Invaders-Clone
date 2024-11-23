@@ -20,7 +20,7 @@ public class Game {
     Arena arena ;
 
     public Game() throws IOException {
-        arena = new Arena(40, 20);
+        arena = new Arena(140, 60, 0);
         TerminalSize terminalSize = new TerminalSize(arena.getCols(), arena.getRows());
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
                 .setInitialTerminalSize(terminalSize);
