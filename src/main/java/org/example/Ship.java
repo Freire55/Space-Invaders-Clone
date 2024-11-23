@@ -40,8 +40,18 @@ public class Ship {
         bullets.add(new Bullet(x, y - 1));
     }
 
+    public void updateBulletsWhenResized(double widthScale, double heightScale) {
+        // Apply scaling to each bullet's position (no movement here, just resizing)
+        bullets.forEach(bullet -> {
+            bullet.setX((int) (bullet.getX() * widthScale));  // Scale bullet's X position
+            bullet.setY((int) (bullet.getY() * heightScale));  // Scale bullet's Y position
+        });
+    }
+
     public void updateBullets() {
-        bullets.forEach(Bullet::moveUp);
+        bullets.forEach(bullet -> {
+            bullet.moveUp();
+        });
         bullets.removeIf(b -> b.getY() < 0);
     }
 
@@ -62,5 +72,15 @@ public class Ship {
 
     public int getLives() {
         return lives;
+    }
+    public void setPosition(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
+    public int getX(){
+        return this.x;
+    }
+    public int getY(){
+        return this.y;
     }
 }

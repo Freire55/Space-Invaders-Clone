@@ -13,7 +13,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
         }
 
         public void moveUp() {
-            y--;
+            this.y -= 1;
         }
 
         public void draw(TextGraphics graphics) {
@@ -26,5 +26,11 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 
         public int getY() {
             return y;
+        }
+        public void setX(int x){
+            this.x = x;
+        }
+        public void setY(int y){
+            this.y = y;
         }
     }

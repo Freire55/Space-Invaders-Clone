@@ -24,6 +24,10 @@ public class Game {
 
     private static final long BULLET_MOVE_INTERVAL = 500_000_000L;
 
+    private TerminalSize lastTerminalSize;
+
+    private double widthScale = 1.0, heightScale = 1.0;
+
     public Game() throws IOException {
         arena = new Arena(40, 20);
         ship = new Ship(arena.getCols() / 2, arena.getRows() - 2, 3);
@@ -39,15 +43,30 @@ public class Game {
         screen.startScreen();
         screen.doResizeIfNecessary();
 
+        lastTerminalSize = screen.getTerminalSize();  // Store the initial terminal size
+
+    }
+
+    private void resizeArena() {
+        TerminalSize newSize = screen.getTerminalSize();  // Get the current terminal size
+        int newCols = newSize.getColumns();
+        int newRows = newSize.getRows();
+        this.widthScale = (double) newCols / lastTerminalSize.getColumns();
+        this.heightScale = (double) newRows / lastTerminalSize.getRows();
+
+        arena.setSize(newCols, newRows);
+
+        ship.setPosition((int) (ship.getX() * widthScale), (int) (ship.getY() * heightScale));
+
+        ship.updateBulletsWhenResized(widthScale, heightScale);
+        lastTerminalSize = newSize;
     }
 
     private void draw() throws IOException {
         arena.draw(screen.newTextGraphics());
-
         ship.draw(screen.newTextGraphics());
         ship.drawBullets(screen.newTextGraphics());
         screen.refresh();
-
     }
 
     private void processInput(KeyStroke key) {
@@ -65,7 +84,12 @@ public class Game {
     public void run() throws IOException {
         long currentTime = System.nanoTime();
         while (true){
-            if (currentTime - lastBulletMoveTime >= BULLET_MOVE_INTERVAL) {
+            screen.doResizeIfNecessary();
+            resizeArena();
+
+            long deltaTime = currentTime - lastBulletMoveTime;
+
+            if (deltaTime >= BULLET_MOVE_INTERVAL) {
                 ship.updateBullets();
                 lastBulletMoveTime = currentTime;
             }

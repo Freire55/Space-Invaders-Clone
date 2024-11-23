@@ -35,6 +35,10 @@ public class Arena {
                 TerminalSize(cols, rows), ' ');
     }
 
+    public void setSize(int cols, int rows){
+        this.cols = cols;
+        this.rows = rows;
+    }
 
 
 }
