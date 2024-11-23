@@ -1,0 +1,65 @@
+package org.example;
+
+import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.graphics.TextGraphics;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Ship {
+    private int x;
+    private int y;
+    private int lives;
+    private List<Bullet> bullets;
+    private final char representation = '^';
+
+    public Ship(int startX, int startY, int lives) {
+        this.x = startX;
+        this.y = startY;
+        this.lives = lives;
+        this.bullets = new ArrayList<>();
+    }
+
+    public void draw(TextGraphics graphics) {
+        graphics.putString(x, y, String.valueOf(representation));
+    }
+
+    public void moveLeft() {
+        if (x > 0) {
+            x--;
+        }
+    }
+
+    public void moveRight(int screenWidth) {
+        if (x < screenWidth - 1) {
+            x++;
+        }
+    }
+
+    public void shoot() {
+        bullets.add(new Bullet(x, y - 1));
+    }
+
+    public void updateBullets() {
+        bullets.forEach(Bullet::moveUp);
+        bullets.removeIf(b -> b.getY() < 0);
+    }
+
+    public void drawBullets(TextGraphics graphics) {
+        for (Bullet bullet : bullets) {
+            bullet.draw(graphics);
+        }
+    }
+
+    public void takeDamage() {
+        lives--;
+    }
+
+    public boolean isAlive() {
+        return lives > 0;
+    }
+
+    public int getLives() {
+        return lives;
+    }
+}

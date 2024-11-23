@@ -19,8 +19,12 @@ public class Game {
 
     Arena arena ;
 
+    Ship ship;
+
     public Game() throws IOException {
         arena = new Arena(40, 20);
+        ship = new Ship(arena.getCols() / 2, arena.getRows() - 2, 3);
+
         TerminalSize terminalSize = new TerminalSize(arena.getCols(), arena.getRows());
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
                 .setInitialTerminalSize(terminalSize);
@@ -37,8 +41,21 @@ public class Game {
     private void draw() throws IOException {
         screen.clear();
         arena.draw(screen.newTextGraphics());
+
+        ship.draw(screen.newTextGraphics());
+        ship.drawBullets(screen.newTextGraphics());
         screen.refresh();
 
+    }
+
+    private void processInput(KeyStroke key) {
+        if (key.getKeyType() == KeyType.ArrowLeft) {
+            ship.moveLeft();
+        } else if (key.getKeyType() == KeyType.ArrowRight) {
+            ship.moveRight(arena.getCols()); // Pass the arena width for bounds
+        } else if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
+            ship.shoot();
+        }
     }
 
     public void run() throws IOException {
@@ -52,6 +69,10 @@ public class Game {
             if (key.getKeyType() == KeyType.EOF) {
                 break;
             }
+            processInput(key);
+
+            ship.updateBullets();
+
         }
     }
 
