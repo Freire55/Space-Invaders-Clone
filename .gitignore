@@ -39,8 +39,10 @@ bin/
 .vscode/
 
 ### Mac OS ###
-.DS_Storeout/
+.DS_Store
+
 .idea/
 .gradle/
-build/
 *.iml/
+.gradle/
+.idea/
