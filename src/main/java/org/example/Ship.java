@@ -45,6 +45,7 @@ public class Ship {
         bullets.removeIf(b -> b.getY() < 0);
     }
 
+
     public void drawBullets(TextGraphics graphics) {
         for (Bullet bullet : bullets) {
             bullet.draw(graphics);

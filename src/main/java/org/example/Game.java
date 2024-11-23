@@ -16,10 +16,13 @@ public class Game {
 
     Screen screen;
 
-
     Arena arena ;
 
     Ship ship;
+
+    private long lastBulletMoveTime = 0;
+
+    private static final long BULLET_MOVE_INTERVAL = 500_000_000L;
 
     public Game() throws IOException {
         arena = new Arena(40, 20);
@@ -39,7 +42,6 @@ public class Game {
     }
 
     private void draw() throws IOException {
-        screen.clear();
         arena.draw(screen.newTextGraphics());
 
         ship.draw(screen.newTextGraphics());
@@ -49,30 +51,37 @@ public class Game {
     }
 
     private void processInput(KeyStroke key) {
+
+
         if (key.getKeyType() == KeyType.ArrowLeft) {
             ship.moveLeft();
         } else if (key.getKeyType() == KeyType.ArrowRight) {
-            ship.moveRight(arena.getCols()); // Pass the arena width for bounds
+            ship.moveRight(arena.getCols());
         } else if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
             ship.shoot();
         }
     }
 
     public void run() throws IOException {
+        long currentTime = System.nanoTime();
         while (true){
+            if (currentTime - lastBulletMoveTime >= BULLET_MOVE_INTERVAL) {
+                ship.updateBullets();
+                lastBulletMoveTime = currentTime;
+            }
             draw();
-            KeyStroke key = screen.readInput();
-            if (key.getKeyType() == KeyType.Character && key.getCharacter()
-                    == 'q') {
-                screen.stopScreen();
+            KeyStroke key = screen.pollInput();
+            if (key != null) {
+                if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') {
+                    screen.stopScreen();
+                    break;
+                }
+                if (key.getKeyType() == KeyType.EOF) {
+                    break;
+                }
+                processInput(key);
             }
-            if (key.getKeyType() == KeyType.EOF) {
-                break;
-            }
-            processInput(key);
-
-            ship.updateBullets();
-
+            currentTime = System.nanoTime();
         }
     }
 
