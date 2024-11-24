@@ -19,7 +19,7 @@ public class Arena {
     private Ship ship;
 
     private List<Bullet> monsterBullets;  // Bullets shot by monsters
-    private List<MonsterX> monsters;
+    private List<Monster> monsters;
     public Arena(int cols, int rows) {
         this.cols = cols;
         this.rows = rows;
@@ -42,7 +42,10 @@ public class Arena {
     private void initializeMonsters() {
         for (int i = 30; i <= 120; i+= 3){
             monsters.add(new MonsterX(new Position(i, 10)));
+            monsters.add(new MonsterY(new Position(i, 15)));
+            monsters.add(new MonsterZ(new Position(i, 20)));
         }
+        monsters.add(new MonsterS(new Position(80, 5)));
     }
 
     public int getCols() {
@@ -105,7 +108,7 @@ public class Arena {
         for (Block block : blocks) {
             block.draw(graphics);
         }
-        for (MonsterX monster : monsters) {
+        for (Monster monster : monsters) {
             monster.draw(graphics);
         }
         for (Bullet bullet : monsterBullets) {
@@ -116,7 +119,7 @@ public class Arena {
     }
 
     public void monstersShootRandomly() {
-        for (MonsterX monster : monsters) {
+        for (Monster monster : monsters) {
             if (Math.random() < 0.008) {
                 monsterBullets.add(monster.shoot());
             }

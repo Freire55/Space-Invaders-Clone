@@ -5,7 +5,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 
 public class MonsterY extends Monster{
-    Position position;
 
     public MonsterY(Position position){
         super(position);
