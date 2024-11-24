@@ -1,5 +1,6 @@
 package org.example;
 
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 
 public abstract class Monster {
@@ -9,7 +10,7 @@ public abstract class Monster {
         this.position = position;
     }
 
-    public abstract void draw(Screen screen);
+    public abstract void draw(TextGraphics graphics);
 
     public Position moveUp(){
         return new Position(position.getX(), position.getY()-1);

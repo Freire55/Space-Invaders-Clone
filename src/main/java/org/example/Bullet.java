@@ -15,6 +15,10 @@ import com.googlecode.lanterna.graphics.TextGraphics;
             this.y -= 1;
         }
 
+        public void moveDown(){
+            this.y += 1;
+        }
+
         public void draw(TextGraphics graphics) {
             char representation = '|';
             graphics.putString(x, y, String.valueOf(representation));

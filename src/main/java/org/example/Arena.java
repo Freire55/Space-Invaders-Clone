@@ -18,14 +18,18 @@ public class Arena {
     private List<Block> blocks;
     private Ship ship;
 
+    private List<Bullet> monsterBullets;  // Bullets shot by monsters
+    private List<MonsterX> monsters;
     public Arena(int cols, int rows) {
         this.cols = cols;
         this.rows = rows;
         this.score = 0;
-
         ship = new Ship(cols / 2, rows - 2, 3);
         blocks = new ArrayList<>();
+        this.monsterBullets = new ArrayList<>();
+        this.monsters = new ArrayList<>();
         initializeBlocks();
+        initializeMonsters();
     }
 
     private void initializeBlocks() {
@@ -33,6 +37,12 @@ public class Arena {
         blocks.add(new Block(45, 45, 5, 3));
         blocks.add(new Block(80, 45, 5, 3));
         blocks.add(new Block(110, 45, 5, 3));
+    }
+
+    private void initializeMonsters() {
+        for (int i = 30; i <= 120; i+= 3){
+            monsters.add(new MonsterX(new Position(i, 10)));
+        }
     }
 
     public int getCols() {
@@ -59,6 +69,8 @@ public class Arena {
     public void update() {
         ship.updateBullets();
         checkCollisions(ship.getBullets());
+        monsterBullets.forEach(Bullet::moveDown);
+        monsterBullets.removeIf(bullet -> bullet.getY() >= rows); // Remove bullets off the screen
     }
 
     public void checkCollisions(List<Bullet> bullets) {
@@ -93,11 +105,23 @@ public class Arena {
         for (Block block : blocks) {
             block.draw(graphics);
         }
-
+        for (MonsterX monster : monsters) {
+            monster.draw(graphics);
+        }
+        for (Bullet bullet : monsterBullets) {
+            bullet.draw(graphics);
+        }
         ship.draw(graphics);
         ship.drawBullets(graphics);
     }
 
+    public void monstersShootRandomly() {
+        for (MonsterX monster : monsters) {
+            if (Math.random() < 0.008) {
+                monsterBullets.add(monster.shoot());
+            }
+        }
+    }
     public List<Block> getBlocks() {
         return this.blocks;
     }

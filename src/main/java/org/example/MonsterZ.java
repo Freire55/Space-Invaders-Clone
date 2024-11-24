@@ -1,6 +1,7 @@
 package org.example;
 
 import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
 
 public class MonsterZ extends Monster{
@@ -10,7 +11,7 @@ public class MonsterZ extends Monster{
         super(position);
     }
 
-    public void draw(Screen screen){
-        screen.setCharacter(position.getX(), position.getY(), TextCharacter.fromCharacter('Z')[0]);
+    public void draw(TextGraphics graphics){
+        graphics.putString(position.getX(), position.getY(), String.valueOf('Z'));;
     }
 }
