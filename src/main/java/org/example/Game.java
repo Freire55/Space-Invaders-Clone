@@ -1,26 +1,24 @@
 package org.example;
 
 import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
-import com.googlecode.lanterna.input.KeyStroke;
-
 
 import java.io.IOException;
 
 public class Game {
 
     Screen screen;
-
-
-    Arena arena ;
+    Arena arena;
+    private TerminalSize lastTerminalSize;
 
     public Game() throws IOException {
-        arena = new Arena(140, 60, 0);
+        arena = new Arena(140, 60);
+
         TerminalSize terminalSize = new TerminalSize(arena.getCols(), arena.getRows());
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
                 .setInitialTerminalSize(terminalSize);
@@ -32,28 +30,45 @@ public class Game {
         screen.startScreen();
         screen.doResizeIfNecessary();
 
+        lastTerminalSize = screen.getTerminalSize(); // Store the initial terminal size
     }
+
 
     private void draw() throws IOException {
         screen.clear();
         arena.draw(screen.newTextGraphics());
         screen.refresh();
-
     }
 
-    public void run() throws IOException {
-        while (true){
-            draw();
-            KeyStroke key = screen.readInput();
-            if (key.getKeyType() == KeyType.Character && key.getCharacter()
-                    == 'q') {
-                screen.stopScreen();
-            }
-            if (key.getKeyType() == KeyType.EOF) {
-                break;
-            }
+    private void processInput(KeyStroke key) {
+        if (key.getKeyType() == KeyType.ArrowLeft) {
+            arena.moveShipLeft();
+        } else if (key.getKeyType() == KeyType.ArrowRight) {
+            arena.moveShipRight();
+        } else if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
+            arena.shootBullet();
         }
     }
 
+    public void run() throws IOException {
+        while (true) {
+            screen.doResizeIfNecessary();
 
+
+            arena.update();
+            draw();
+
+            KeyStroke key = screen.pollInput();
+            if (key != null) {
+                if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') {
+                    screen.stopScreen();
+                    break;
+                }
+                if (key.getKeyType() == KeyType.EOF) {
+                    break;
+                }
+                processInput(key);
+            }
+        }
+    }
 }

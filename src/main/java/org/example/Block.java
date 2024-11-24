@@ -29,26 +29,39 @@ public class Block {
         }
     }
 
+    public boolean hit(int bulletX, int bulletY) {
+        int relativeX = (bulletX - x) / 3;
+        int relativeY = (bulletY - y) / 2;
+
+
+        if (relativeX >= 0 && relativeX < width && relativeY >= 0 && relativeY < height && shape[relativeY][relativeX] == 'X') {
+            shape[relativeY][relativeX] = ' ';
+            return true;
+        }
+        return false;
+    }
+
+    public boolean isEmpty() {
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                if (shape[i][j] == 'X') return false;
+            }
+        }
+        return true;
+    }
+
 
     public void draw(TextGraphics graphics) {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 if (shape[i][j] == 'X') {
-                    if (i == height - 1) {
-                        if (j == 1 || j == 2 || j == 3) {
-                            continue;
-                        }
-                    } else if (i == height - 2) {
-                        if (j == 2) {
-                            continue;
-                        }
-                    }
                     graphics.setForegroundColor(TextColor.Factory.fromString("#ffffff"));
                     graphics.putString(new TerminalPosition(x + j * 3, y + i * 2), "X");
                 }
             }
         }
     }
+
 
 
     public int getX() {
