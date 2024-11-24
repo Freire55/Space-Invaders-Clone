@@ -42,7 +42,7 @@ public class Game {
         screen.refresh();
     }
 
-    private void processInput(KeyStroke key) {
+    public void processInput(KeyStroke key) {
         if (key.getKeyType() == KeyType.ArrowLeft) {
             arena.moveShipLeft();
         } else if (key.getKeyType() == KeyType.ArrowRight) {

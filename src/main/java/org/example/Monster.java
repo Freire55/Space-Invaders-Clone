@@ -21,6 +21,6 @@ public abstract class Monster {
     }
 
     public Bullet shoot() {
-        return new Bullet(position.getX(), position.getY() + 1);  // Bullet starts below the monster
+        return new Bullet(position.getX(), position.getY() + 1);
     }
 }

@@ -18,8 +18,9 @@ public class Arena {
     private List<Block> blocks;
     private Ship ship;
 
-    private List<Bullet> monsterBullets;  // Bullets shot by monsters
+    private List<Bullet> monsterBullets;
     private List<Monster> monsters;
+
     public Arena(int cols, int rows) {
         this.cols = cols;
         this.rows = rows;
@@ -73,7 +74,7 @@ public class Arena {
         ship.updateBullets();
         checkCollisions(ship.getBullets());
         monsterBullets.forEach(Bullet::moveDown);
-        monsterBullets.removeIf(bullet -> bullet.getY() >= rows); // Remove bullets off the screen
+        monsterBullets.removeIf(bullet -> bullet.getY() >= rows);
     }
 
     public void checkCollisions(List<Bullet> bullets) {
@@ -127,5 +128,17 @@ public class Arena {
     }
     public List<Block> getBlocks() {
         return this.blocks;
+    }
+
+    public Ship getShip() {
+        return this.ship;
+    }
+
+    public List<Monster> getMonsters() {
+        return this.monsters;
+    }
+
+    public List<Bullet> getMonsterBullets() {
+        return this.monsterBullets;
     }
 }
