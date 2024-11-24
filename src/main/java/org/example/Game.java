@@ -15,6 +15,8 @@ public class Game {
     Screen screen;
     Arena arena;
     private TerminalSize lastTerminalSize;
+    private long lastBulletMoveTime = 0;
+    private static final long BULLET_MOVE_INTERVAL = 100_000_000L;
 
     public Game() throws IOException {
         arena = new Arena(140, 60);
@@ -30,7 +32,7 @@ public class Game {
         screen.startScreen();
         screen.doResizeIfNecessary();
 
-        lastTerminalSize = screen.getTerminalSize(); // Store the initial terminal size
+        lastTerminalSize = screen.getTerminalSize();
     }
 
 
@@ -52,10 +54,15 @@ public class Game {
 
     public void run() throws IOException {
         while (true) {
+            long currentTime = System.nanoTime();
+            long deltaTime = currentTime - lastBulletMoveTime;
+
+            if (deltaTime >= BULLET_MOVE_INTERVAL) {
+                arena.update();
+                lastBulletMoveTime = currentTime;
+            }
+
             screen.doResizeIfNecessary();
-
-
-            arena.update();
             draw();
 
             KeyStroke key = screen.pollInput();

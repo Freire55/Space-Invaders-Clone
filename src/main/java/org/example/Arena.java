@@ -44,7 +44,6 @@ public class Arena {
     }
 
 
-
     public void moveShipLeft() {
         ship.moveLeft();
     }
