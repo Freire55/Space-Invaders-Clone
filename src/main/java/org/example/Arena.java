@@ -34,10 +34,10 @@ public class Arena {
     }
 
     private void initializeBlocks() {
-        blocks.add(new Block(15, 45, 5, 3));
-        blocks.add(new Block(45, 45, 5, 3));
-        blocks.add(new Block(80, 45, 5, 3));
-        blocks.add(new Block(110, 45, 5, 3));
+        blocks.add(new Block(35, 45));
+        blocks.add(new Block(60, 45));
+        blocks.add(new Block(85, 45));
+        blocks.add(new Block(110, 45));
     }
 
     private void initializeMonsters() {
@@ -73,6 +73,7 @@ public class Arena {
     public void update() {
         ship.updateBullets();
         checkCollisions(ship.getBullets());
+        checkCollisions(monsterBullets);
         monsterBullets.forEach(Bullet::moveDown);
         monsterBullets.removeIf(bullet -> bullet.getY() >= rows);
     }
@@ -92,7 +93,6 @@ public class Arena {
                 }
             }
         }
-
 
         bullets.removeAll(bulletsToRemove);
         blocks.removeAll(blocksToRemove);
