@@ -24,7 +24,7 @@ public class Block {
         shape = new char[height][width];
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                shape[i][j] = 'X';
+                shape[i][j] = '█';
             }
         }
     }
@@ -34,7 +34,7 @@ public class Block {
         int relativeY = (bulletY - y) / 2;
 
 
-        if (relativeX >= 0 && relativeX < width && relativeY >= 0 && relativeY < height && shape[relativeY][relativeX] == 'X') {
+        if (relativeX >= 0 && relativeX < width && relativeY >= 0 && relativeY < height && shape[relativeY][relativeX] == '█') {
             shape[relativeY][relativeX] = ' ';
             return true;
         }
@@ -44,7 +44,7 @@ public class Block {
     public boolean isEmpty() {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                if (shape[i][j] == 'X') return false;
+                if (shape[i][j] == '█') return false;
             }
         }
         return true;
@@ -54,9 +54,9 @@ public class Block {
     public void draw(TextGraphics graphics) {
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                if (shape[i][j] == 'X') {
+                if (shape[i][j] == '█') {
                     graphics.setForegroundColor(TextColor.Factory.fromString("#ffffff"));
-                    graphics.putString(new TerminalPosition(x + j * 3, y + i * 2), "X");
+                    graphics.putString(new TerminalPosition(x + j * 3, y + i * 2), "█");
                 }
             }
         }

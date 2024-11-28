@@ -20,8 +20,16 @@ public class Ship {
     }
 
     public void draw(TextGraphics graphics) {
-        char representation = '^';
-        graphics.putString(x, y, String.valueOf(representation));
+        String representation =
+                "  ▀█▀ ▀ ▀█▀  \n" +
+                " ▄█▄█▄█▄█▄█▄ \n" +
+                "  ▄███████▄  \n" +
+                "   ▄▄███▄▄   \n";
+        ;
+        String[] lines = representation.split("\n"); // Split into individual lines
+        for (int i = 0; i < lines.length; i++) {
+            graphics.putString(x-6, y - i, lines[i]); // Draw each line at the correct vertical position
+        }
     }
 
     public void moveLeft() {
@@ -37,7 +45,7 @@ public class Ship {
     }
 
     public void shoot() {
-        bullets.add(new Bullet(x, y - 1));
+        bullets.add(new Bullet(x, y - 4));
     }
 
     public void updateBulletsWhenResized(double widthScale, double heightScale) {

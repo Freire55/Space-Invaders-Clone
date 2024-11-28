@@ -121,7 +121,7 @@ public class Arena {
 
     public void monstersShootRandomly() {
         for (Monster monster : monsters) {
-            if (Math.random() < 0.008) {
+            if (Math.random() < 0.001) {
                 monsterBullets.add(monster.shoot());
             }
         }
