@@ -17,7 +17,7 @@ public class Ship {
         this.bullets = new ArrayList<>();
     }
 
-    public void draw(TextGraphics graphics) {
+    public void draw(TextGraphics graphics) {  //desenho ascii
         String representation =
                 "  ▀█▀ ▀ ▀█▀  \n" +
                 " ▄█▄█▄█▄█▄█▄ \n" +
