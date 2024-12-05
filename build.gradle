@@ -1,5 +1,10 @@
 plugins {
     id 'java'
+    id 'application'
+}
+
+application {
+    mainClass.set("org.example.Application")
 }
 
 group = 'org.example'
@@ -12,6 +17,9 @@ repositories {
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.mockito:mockito-core:5.5.0'
+    implementation group: 'com.googlecode.lanterna', name:
+            'lanterna', version: '3.1.2'
 }
 
 test {

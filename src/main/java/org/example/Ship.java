@@ -7,43 +7,53 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Ship {
-    private int x;
-    private int y;
+    private Position position;
     private int lives;
     private List<Bullet> bullets;
-    private final char representation = '^';
 
     public Ship(int startX, int startY, int lives) {
-        this.x = startX;
-        this.y = startY;
+        this.position = new Position(startX, startY);
         this.lives = lives;
         this.bullets = new ArrayList<>();
     }
 
     public void draw(TextGraphics graphics) {
-        graphics.putString(x, y, String.valueOf(representation));
+        String representation =
+                "  ▀█▀ ▀ ▀█▀  \n" +
+                " ▄█▄█▄█▄█▄█▄ \n" +
+                "  ▄███████▄  \n" +
+                "   ▄▄███▄▄   \n";
+        ;
+        String[] lines = representation.split("\n"); // Split into individual lines
+        for (int i = 0; i < lines.length; i++) {
+            graphics.putString(position.getX()-6, position.getY() - i, lines[i]); // Draw each line at the correct vertical position
+        }
     }
 
     public void moveLeft() {
-        if (x > 0) {
-            x--;
+        if (position.getX() > 0) {
+            position.setX(position.getX() - 1);
         }
     }
 
     public void moveRight(int screenWidth) {
-        if (x < screenWidth - 1) {
-            x++;
+        if (position.getX() < screenWidth - 1) {
+            position.setX(position.getX() + 1);
         }
     }
 
     public void shoot() {
-        bullets.add(new Bullet(x, y - 1));
+        bullets.add(new Bullet(position.getX(), position.getY()-4));
     }
 
+
     public void updateBullets() {
-        bullets.forEach(Bullet::moveUp);
-        bullets.removeIf(b -> b.getY() < 0);
+        bullets.forEach(bullet -> {
+            bullet.moveUp();
+        });
+        bullets.removeIf(b -> b.getPosition().getY() < 0);
     }
+
 
     public void drawBullets(TextGraphics graphics) {
         for (Bullet bullet : bullets) {
@@ -62,4 +72,13 @@ public class Ship {
     public int getLives() {
         return lives;
     }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public List<Bullet> getBullets() {
+        return bullets;
+    }
+
 }

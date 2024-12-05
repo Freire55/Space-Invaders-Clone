@@ -1,29 +1,34 @@
 package org.example;
+
 import com.googlecode.lanterna.graphics.TextGraphics;
 
-public class Bullet {
-    private int x;
-    private int y;
-    private final char representation = '|';
+    public class Bullet {
+        private int x;
+        private int y;
+        private Position position;
 
-    public Bullet(int startX, int startY) {
-        this.x = startX;
-        this.y = startY;
-    }
+        public Bullet(int startX, int startY) {
+            this.position = new Position(startX, startY);
+        }
 
-    public void moveUp() {
-        y--;
-    }
+        public void moveUp() {
+            position.setY(position.getY() - 1);
+        }
 
-    public void draw(TextGraphics graphics) {
-        graphics.putString(x, y, String.valueOf(representation));
-    }
+        public void moveDown(){
+            position.setY(position.getY() + 1);
+        }
 
-    public int getX() {
-        return x;
-    }
+        public void draw(TextGraphics graphics) {
+            char representation = '|';
+            graphics.putString(position.getX(), position.getY(), String.valueOf(representation));
+        }
 
-    public int getY() {
-        return y;
+        public Position getPosition() {
+            return position;
+        }
+        public void setPosition(Position position) {
+            this.position = position;
+        }
+
     }
-}
