@@ -21,6 +21,10 @@ public class Arena {
     private List<Bullet> monsterBullets;
     private List<Monster> monsters;
 
+
+    private boolean monstersMovingRight = true;
+    private int monsterStep = 1;
+
     public Arena(int cols, int rows) {
         this.cols = cols;
         this.rows = rows;
@@ -76,6 +80,31 @@ public class Arena {
         checkCollisions(monsterBullets);
         monsterBullets.forEach(Bullet::moveDown);
         monsterBullets.removeIf(bullet -> bullet.getPosition().getY() >= rows);
+    }
+
+    public void updateMonsters() {
+        boolean reverseDirection = false;
+
+        for (Monster monster : monsters) {
+            int nextX = monster.getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep);
+            if (nextX <= 0 || nextX >= cols - 1) {
+                reverseDirection = true;
+                break;
+            }
+        }
+
+        if (reverseDirection) {
+            monstersMovingRight = !monstersMovingRight;
+            for (Monster monster : monsters) {
+                monster.getPosition().setY(monster.getPosition().getY() + 1);
+            }
+        } else {
+            for (Monster monster : monsters) {
+                monster.getPosition().setX(
+                        monster.getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep)
+                );
+            }
+        }
     }
 
     public void checkCollisions(List<Bullet> bullets) {

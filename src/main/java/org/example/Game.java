@@ -59,6 +59,7 @@ public class Game {
 
             if (deltaTime >= BULLET_MOVE_INTERVAL) {
                 arena.update();
+                arena.updateMonsters();
                 arena.monstersShootRandomly();
                 lastBulletMoveTime = currentTime;
             }

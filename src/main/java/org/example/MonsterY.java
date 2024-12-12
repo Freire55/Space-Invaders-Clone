@@ -11,6 +11,6 @@ public class MonsterY extends Monster{
     }
 
     public void draw(TextGraphics graphics){
-        graphics.putString(position.getX(), position.getY(), String.valueOf('S'));;
+        graphics.putString(position.getX(), position.getY(), String.valueOf('Y'));;
     }
 }
