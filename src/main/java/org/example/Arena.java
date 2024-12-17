@@ -19,11 +19,13 @@ public class Arena {
     private Ship ship;
 
     private List<Bullet> monsterBullets;
+    private List<Enemy> enemies;
     private List<Monster> monsters;
-
+    private MonsterS monsterS;
 
     private boolean monstersMovingRight = true;
     private int monsterStep = 1;
+
 
     public Arena(int cols, int rows) {
         this.cols = cols;
@@ -32,7 +34,7 @@ public class Arena {
         ship = new Ship(cols / 2, rows - 2, 3);
         blocks = new ArrayList<>();
         this.monsterBullets = new ArrayList<>();
-        this.monsters = new ArrayList<>();
+        this.enemies = new ArrayList<>();
         initializeBlocks();
         initializeMonsters();
     }
@@ -45,12 +47,13 @@ public class Arena {
     }
 
     private void initializeMonsters() {
-        for (int i = 30; i <= 120; i+= 3){
-            monsters.add(new MonsterX(new Position(i, 10)));
-            monsters.add(new MonsterY(new Position(i, 15)));
-            monsters.add(new MonsterZ(new Position(i, 20)));
+        for (int i = 30; i <= 120; i += 3) {
+            enemies.add(new MonsterX(new Position(i, 10)));
+            enemies.add(new MonsterY(new Position(i, 15)));
+            enemies.add(new MonsterZ(new Position(i, 20)));
         }
-        monsters.add(new MonsterS(new Position(80, 5)));
+
+        enemies.add(new MonsterS(new Position(0, 5)));
     }
 
     public int getCols() {
@@ -76,6 +79,9 @@ public class Arena {
 
     public void update() {
         ship.updateBullets();
+        updateMonsters();
+
+        monstersShootRandomly();
         checkCollisions(ship.getBullets());
         checkCollisions(monsterBullets);
         monsterBullets.forEach(Bullet::moveDown);
@@ -85,27 +91,35 @@ public class Arena {
     public void updateMonsters() {
         boolean reverseDirection = false;
 
-        for (Monster monster : monsters) {
-            int nextX = monster.getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep);
-            if (nextX <= 0 || nextX >= cols - 1) {
-                reverseDirection = true;
-                break;
+        for (Enemy enemy : enemies) {
+            if (enemy instanceof Monster) {
+                int nextX = ((Monster) enemy).getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep);
+                if (nextX <= 0 || nextX >= cols - 1) {
+                    reverseDirection = true;
+                    break;
+                }
             }
         }
 
         if (reverseDirection) {
             monstersMovingRight = !monstersMovingRight;
-            for (Monster monster : monsters) {
-                monster.getPosition().setY(monster.getPosition().getY() + 1);
+            for (Enemy enemy : enemies) {
+                if (enemy instanceof Monster) {
+                    ((Monster) enemy).getPosition().setY(((Monster) enemy).getPosition().getY() + 1);
+                }
             }
         } else {
-            for (Monster monster : monsters) {
-                monster.getPosition().setX(
-                        monster.getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep)
-                );
+            for (Enemy enemy : enemies) {
+                if (enemy instanceof Monster) {
+                    ((Monster) enemy).getPosition().setX(
+                            ((Monster) enemy).getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep)
+                    );
+                }
             }
         }
     }
+
+
 
     public void checkCollisions(List<Bullet> bullets) {
         List<Bullet> bulletsToRemove = new ArrayList<>();
@@ -138,9 +152,10 @@ public class Arena {
         for (Block block : blocks) {
             block.draw(graphics);
         }
-        for (Monster monster : monsters) {
-            monster.draw(graphics);
+        for (Enemy enemy : enemies) {
+            enemy.draw(graphics);
         }
+
         for (Bullet bullet : monsterBullets) {
             bullet.draw(graphics);
         }
@@ -149,9 +164,11 @@ public class Arena {
     }
 
     public void monstersShootRandomly() {
-        for (Monster monster : monsters) {
-            if (Math.random() < 0.001) {
-                monsterBullets.add(monster.shoot());
+        for (Enemy enemy : enemies) {
+            if (enemy instanceof Monster) {
+                if (Math.random() < 0.001) {
+                    monsterBullets.add(((Monster) enemy).shoot());
+                }
             }
         }
     }
