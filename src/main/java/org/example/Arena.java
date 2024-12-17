@@ -21,7 +21,10 @@ public class Arena {
     private List<Bullet> monsterBullets;
     private List<Enemy> enemies;
     private List<Monster> monsters;
+
     private MonsterS monsterS;
+    private int monsterSCounter; // Timer for MonsterS appearance
+    private static final int MONSTER_S_APPEAR_INTERVAL = 300;
 
     private boolean monstersMovingRight = true;
     private int monsterStep = 1;
@@ -35,6 +38,8 @@ public class Arena {
         blocks = new ArrayList<>();
         this.monsterBullets = new ArrayList<>();
         this.enemies = new ArrayList<>();
+        this.monsterS = new MonsterS();
+        this.monsterSCounter = 0;
         initializeBlocks();
         initializeMonsters();
     }
@@ -53,7 +58,7 @@ public class Arena {
             enemies.add(new MonsterZ(new Position(i, 20)));
         }
 
-        enemies.add(new MonsterS(new Position(0, 5)));
+        enemies.add(new MonsterS());
     }
 
     public int getCols() {
@@ -86,6 +91,8 @@ public class Arena {
         checkCollisions(monsterBullets);
         monsterBullets.forEach(Bullet::moveDown);
         monsterBullets.removeIf(bullet -> bullet.getPosition().getY() >= rows);
+
+        updateMonsterS();
     }
 
     public void updateMonsters() {
@@ -119,7 +126,18 @@ public class Arena {
         }
     }
 
+    private void updateMonsterS() {
+        monsterSCounter++;
 
+        if (monsterSCounter >= MONSTER_S_APPEAR_INTERVAL) {
+            int startX = Math.random() < 0.5 ? 0 : cols - 1;
+            boolean movingRight = startX == 0;
+            monsterS.activate(startX, movingRight);
+            monsterSCounter = 0;
+        }
+
+        monsterS.update();
+    }
 
     public void checkCollisions(List<Bullet> bullets) {
         List<Bullet> bulletsToRemove = new ArrayList<>();
@@ -153,7 +171,10 @@ public class Arena {
             block.draw(graphics);
         }
         for (Enemy enemy : enemies) {
-            enemy.draw(graphics);
+            if (enemy instanceof Monster) {
+                ((Monster) enemy).draw(graphics);
+            }
+
         }
 
         for (Bullet bullet : monsterBullets) {
@@ -161,6 +182,8 @@ public class Arena {
         }
         ship.draw(graphics);
         ship.drawBullets(graphics);
+
+        monsterS.draw(graphics);
     }
 
     public void monstersShootRandomly() {

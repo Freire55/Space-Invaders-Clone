@@ -5,8 +5,6 @@ import com.googlecode.lanterna.screen.Screen;
 
 public abstract class Monster implements Enemy {
     protected Position position;
-    protected boolean movingRight = true;
-    private static int stepsSinceLastDescend = 0;
 
     public Monster(Position position){
         this.position = position;
