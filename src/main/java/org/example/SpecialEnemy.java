@@ -1,17 +1,15 @@
 package org.example;
 
-import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.screen.Screen;
 
-public class MonsterS implements Enemy{
+public class SpecialEnemy implements Enemy{
 
     private Position position;
     private boolean active;
     private boolean movingRight;
 
-    public MonsterS() {
+    public SpecialEnemy() {
         this.active = false;
         this.position = new Position(-5, 5);
         this.movingRight = true;

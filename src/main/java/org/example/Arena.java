@@ -7,7 +7,6 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class Arena {
@@ -22,7 +21,7 @@ public class Arena {
     private List<Enemy> enemies;
     private List<Monster> monsters;
 
-    private MonsterS monsterS;
+    private SpecialEnemy specialEnemy;
     private int monsterSCounter; // Timer for MonsterS appearance
     private static final int MONSTER_S_APPEAR_INTERVAL = 300;
 
@@ -38,7 +37,7 @@ public class Arena {
         blocks = new ArrayList<>();
         this.monsterBullets = new ArrayList<>();
         this.enemies = new ArrayList<>();
-        this.monsterS = new MonsterS();
+        this.specialEnemy = new SpecialEnemy();
         this.monsterSCounter = 0;
         initializeBlocks();
         initializeMonsters();
@@ -58,7 +57,7 @@ public class Arena {
             enemies.add(new MonsterZ(new Position(i, 20)));
         }
 
-        enemies.add(new MonsterS());
+        enemies.add(new SpecialEnemy());
     }
 
     public int getCols() {
@@ -132,11 +131,11 @@ public class Arena {
         if (monsterSCounter >= MONSTER_S_APPEAR_INTERVAL) {
             int startX = Math.random() < 0.5 ? 0 : cols - 1;
             boolean movingRight = startX == 0;
-            monsterS.activate(startX, movingRight);
+            specialEnemy.activate(startX, movingRight);
             monsterSCounter = 0;
         }
 
-        monsterS.update();
+        specialEnemy.update();
     }
 
     public void checkCollisions(List<Bullet> bullets) {
@@ -183,7 +182,7 @@ public class Arena {
         ship.draw(graphics);
         ship.drawBullets(graphics);
 
-        monsterS.draw(graphics);
+        specialEnemy.draw(graphics);
     }
 
     public void monstersShootRandomly() {
