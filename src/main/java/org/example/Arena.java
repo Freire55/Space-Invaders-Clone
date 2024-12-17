@@ -91,7 +91,7 @@ public class Arena {
         monsterBullets.forEach(Bullet::moveDown);
         monsterBullets.removeIf(bullet -> bullet.getPosition().getY() >= rows);
 
-        updateMonsterS();
+        updateSpecialEnemy();
     }
 
     public void updateMonsters() {
@@ -125,7 +125,7 @@ public class Arena {
         }
     }
 
-    private void updateMonsterS() {
+    private void updateSpecialEnemy() {
         monsterSCounter++;
 
         if (monsterSCounter >= MONSTER_S_APPEAR_INTERVAL) {
