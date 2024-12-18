@@ -31,6 +31,9 @@ public class Arena {
     private int monsterSCounter; // Timer for MonsterS appearance
     private static final int MONSTER_S_APPEAR_INTERVAL = 300;
 
+    private int monsterMoveCounter = 0;
+    private static final int MONSTER_MOVE_DELAY = 10;
+
     private boolean monstersMovingRight = true;
     private int monsterStep = 1;
 
@@ -130,8 +133,15 @@ public class Arena {
     }
 
     public void updateMonsters() {
-        boolean reverseDirection = false;
+        monsterMoveCounter++;
 
+        if (monsterMoveCounter < MONSTER_MOVE_DELAY) {
+            return;
+        }
+
+        monsterMoveCounter = 0;
+
+        boolean reverseDirection = false;
 
         for (Monster monster : monsters) {
             int nextX = monster.getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep);
@@ -139,13 +149,12 @@ public class Arena {
                 reverseDirection = true;
                 break;
             }
-
         }
 
         if (reverseDirection) {
             monstersMovingRight = !monstersMovingRight;
             for (Monster monster : monsters) {
-                monster.getPosition().setY(monster.getPosition().getY() + 1);
+                monster.getPosition().setY(monster.getPosition().getY() + 1); // Move down when hitting the edge
             }
         } else {
             for (Monster monster : monsters) {
@@ -155,7 +164,6 @@ public class Arena {
             }
         }
     }
-
     private void updateSpecialEnemy() {
         monsterSCounter++;
 
