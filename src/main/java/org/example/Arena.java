@@ -4,8 +4,11 @@ import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -21,6 +24,8 @@ public class Arena {
     private List<Bullet> monsterBullets;
     private List<Enemy> enemies;
     private List<Monster> monsters;
+    private GameOverScreen gameOverScreen;
+    private boolean gameOver = false;
 
     private SpecialEnemy specialEnemy;
     private int monsterSCounter; // Timer for MonsterS appearance
@@ -41,6 +46,7 @@ public class Arena {
         this.enemies = new ArrayList<>();
         this.specialEnemy = new SpecialEnemy();
         this.monsterSCounter = 0;
+        this.gameOverScreen = new GameOverScreen(cols,rows);
         initializeBlocks();
         initializeMonsters();
     }
@@ -100,6 +106,11 @@ public class Arena {
     }
 
     public void update() {
+        if (gameOver) {
+            return;
+        }
+
+
         ship.updateBullets();
         updateMonsters();
 
@@ -111,12 +122,16 @@ public class Arena {
         if (enemies.isEmpty()){
             initializeMonsters();
         }
+        if(ship.getLives() <= 0){
+            gameOver = true;
+        }
 
         updateSpecialEnemy();
     }
 
     public void updateMonsters() {
         boolean reverseDirection = false;
+
 
         for (Monster monster : monsters) {
             int nextX = monster.getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep);
@@ -162,6 +177,7 @@ public class Arena {
 
 
         for (Bullet bullet : ship.getBullets()) {
+
             // BULLET WITH BLOCKS
             for (Block block : blocks) {
                 if (block.hit(bullet.getPosition().getX(), bullet.getPosition().getY())) {
@@ -174,10 +190,11 @@ public class Arena {
             }
             // BULLET WITH MONSTER
             for (Monster monster: monsters){
-                if (monster.hit(bullet.getPosition().getX(), bullet.getPosition().getY())){
+                if (monster.hit(bullet.getPosition().getX(), bullet.getPosition().getY() + 1)){
                     bulletsToRemove.add(bullet);
                     monstersToRemove.add(monster);
                     increaseScore(monster);
+                    break;
                 }
             }
 
@@ -207,6 +224,14 @@ public class Arena {
                 }
             }
 
+            if (ship.hit(monsterBullet.getPosition().getX(), monsterBullet.getPosition().getY())) {
+                ship.takeDamage();
+                monsterBulletToRemove.add(monsterBullet);
+                if (!ship.isAlive()) {
+                    gameOver = true;
+                }
+            }
+
             // MONSTER BULLET WITH SHIP
 
 //            if (ship.hit(monsterBullet.getX(), monsterBullet.getY())){
@@ -226,14 +251,17 @@ public class Arena {
 
 
     public void draw(TextGraphics graphics) {
+        if (gameOver) {
+            gameOverScreen.draw(graphics); // Draw the game over screen
+            return;
+        }
+
         graphics.setBackgroundColor(TextColor.Factory.fromString("#111111"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(cols, rows), ' ');
 
         graphics.setForegroundColor(TextColor.Factory.fromString("#ffffff"));
-        graphics.putString(new TerminalPosition(10, 10), "SCORE: " + score);
-
-        graphics.setForegroundColor(TextColor.Factory.fromString("#ffffff"));
-        graphics.putString(new TerminalPosition(10, 20), "LIVES: " + ship.getLives());
+        graphics.putString(new TerminalPosition(10, 0), "SCORE: " + score);
+        graphics.putString(new TerminalPosition(30, 0), "LIVES: " + ship.getLives());
 
         for (Block block : blocks) {
             block.draw(graphics);
@@ -297,5 +325,21 @@ public class Arena {
             }
         }
         return false;
+    }
+
+    public void restartGame(KeyStroke key) {
+        if (gameOverScreen.handleInput(key)) {
+            gameOver = false;
+            score = 0;
+            ship = new Ship(cols / 2, rows - 2, 3);
+            blocks.clear();
+            monsters.clear();
+            monsterBullets.clear();
+            initializeBlocks();
+            initializeMonsters();
+        }
+    }
+    public boolean isGameOver(){
+        return gameOver;
     }
 }

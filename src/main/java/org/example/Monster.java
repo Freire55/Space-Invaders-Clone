@@ -36,7 +36,8 @@ public abstract class Monster implements Enemy {
     }
 
     public boolean hit(int bulletX, int bulletY){
-        return (position.getX()==bulletX && position.getY()==bulletY);
+        return (position.getX() <= bulletX && bulletX <= position.getX() + 1) &&
+                (position.getY() <= bulletY && bulletY <= position.getY() + 1);
     }
 
 
