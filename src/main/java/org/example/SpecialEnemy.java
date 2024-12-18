@@ -3,16 +3,23 @@ package org.example;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 
+import java.util.Random;
+
 public class SpecialEnemy implements Enemy{
 
     private Position position;
     private boolean active;
     private boolean movingRight;
+    private int points;
 
     public SpecialEnemy() {
+        Random random = new Random();
+        int[] pointsOptions = {50, 100, 150, 200, 250};
+
         this.active = false;
         this.position = new Position(-5, 5);
         this.movingRight = true;
+        this.points = pointsOptions[random.nextInt(pointsOptions.length)];
     }
 
     public void activate(int startX, boolean movingRight) {
@@ -37,6 +44,11 @@ public class SpecialEnemy implements Enemy{
     public void draw(TextGraphics graphics) {
         graphics.setForegroundColor(TextColor.Factory.fromString("#FFD700"));
         graphics.putString(position.getX(), position.getY(), "S");
+    }
+
+    @Override
+    public int getPoints() {
+        return points;
     }
 
     public void update() {

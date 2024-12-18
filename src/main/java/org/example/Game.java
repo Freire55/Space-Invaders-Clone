@@ -53,13 +53,12 @@ public class Game {
     }
 
     public void run() throws IOException {
-        while (true) {
+        while (arena.getShip().getLives()>0 && !arena.checkShipAndMonster()) {
             long currentTime = System.nanoTime();
             long deltaTime = currentTime - lastBulletMoveTime;
 
             if (deltaTime >= BULLET_MOVE_INTERVAL) {
                 arena.update();
-
                 lastBulletMoveTime = currentTime;
             }
 

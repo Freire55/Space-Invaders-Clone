@@ -5,9 +5,11 @@ import com.googlecode.lanterna.screen.Screen;
 
 public abstract class Monster implements Enemy {
     protected Position position;
+    private int points;
 
-    public Monster(Position position){
+    public Monster(Position position, int points) {
         this.position = position;
+        this.points = points;
     }
 
     @Override
@@ -23,8 +25,18 @@ public abstract class Monster implements Enemy {
         return position;
     }
 
+    @Override
+    public int getPoints() {
+        return points;
+    }
+
+
     public Bullet shoot() {
         return new Bullet(position.getX(), position.getY() + 1);
+    }
+
+    public boolean hit(int bulletX, int bulletY){
+        return (position.getX()==bulletX && position.getY()==bulletY);
     }
 
 
