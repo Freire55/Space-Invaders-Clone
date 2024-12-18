@@ -17,6 +17,8 @@ public class Game {
     private TerminalSize lastTerminalSize;
     private long lastBulletMoveTime = 0;
     private static final long BULLET_MOVE_INTERVAL = 100_000_000L;
+    private long lastShootTime = 0;
+    private static final long SHOOT_COOLDOWN = 500_000_000L;
 
     public Game() throws IOException {
         arena = new Arena(140, 60);
@@ -43,12 +45,21 @@ public class Game {
     }
 
     public void processInput(KeyStroke key) {
+        if (arena.isGameOver()) {
+            arena.restartGame(key);
+            return;
+        }
+
         if (key.getKeyType() == KeyType.ArrowLeft) {
             arena.moveShipLeft();
         } else if (key.getKeyType() == KeyType.ArrowRight) {
             arena.moveShipRight();
         } else if (key.getKeyType() == KeyType.Character && key.getCharacter() == ' ') {
-            arena.shootBullet();
+            long currentTime = System.nanoTime();
+            if (currentTime - lastShootTime >= SHOOT_COOLDOWN) {
+                arena.shootBullet();
+                lastShootTime = currentTime;
+            }
         }
     }
 
@@ -57,10 +68,13 @@ public class Game {
             long currentTime = System.nanoTime();
             long deltaTime = currentTime - lastBulletMoveTime;
 
-            if (deltaTime >= BULLET_MOVE_INTERVAL) {
-                arena.update();
-
-                lastBulletMoveTime = currentTime;
+            if (!arena.isGameOver()) {
+                if (deltaTime >= BULLET_MOVE_INTERVAL) {
+                    arena.update();
+                    arena.updateMonsters();
+                    arena.monstersShootRandomly();
+                    lastBulletMoveTime = currentTime;
+                }
             }
 
             screen.doResizeIfNecessary();
@@ -76,6 +90,12 @@ public class Game {
                     break;
                 }
                 processInput(key);
+                if (arena.isGameOver()) {
+                    arena.restartGame(key);
+                }
+                else {
+                    processInput(key);
+                }
             }
         }
     }

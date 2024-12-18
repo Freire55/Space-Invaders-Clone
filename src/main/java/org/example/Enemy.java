@@ -3,7 +3,8 @@ package org.example;
 import com.googlecode.lanterna.graphics.TextGraphics;
 
 public interface Enemy {
-    Position getPosition();
-    void setPosition(Position position);
-    void draw(TextGraphics graphics);
+    public int getPoints();
+    public Position getPosition();
+    public void setPosition(Position position);
+    public abstract void draw(TextGraphics graphics);
 }
