@@ -46,6 +46,15 @@ public class SpecialEnemy implements Enemy{
         graphics.putString(position.getX(), position.getY(), "S");
     }
 
+    public boolean hit(int bulletX, int bulletY){
+        if ((position.getX() <= bulletX && bulletX <= position.getX() + 1) && (position.getY() <= bulletY && bulletY <= position.getY() + 1)){
+            setPosition(new Position(-5, 5));
+            return true;
+        };
+        return false;
+
+    }
+
     @Override
     public int getPoints() {
         return points;

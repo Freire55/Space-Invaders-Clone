@@ -69,7 +69,7 @@ public class Arena {
         monsters = new ArrayList<>();
         enemies = new ArrayList<>();
 
-        for (int i = 30; i <= 120; i += 3) {
+        for (int i = 30; i <= 30; i += 3) {
             MonsterX monsterX = new MonsterX(new Position(i, 10), 10);
             MonsterY monsterY = new MonsterY(new Position(i, 15), 20);
             MonsterZ monsterZ = new MonsterZ(new Position(i, 20), 40);
@@ -83,7 +83,7 @@ public class Arena {
             enemies.add(monsterZ);
         }
 
-        specialEnemy = new SpecialEnemy(); // Instantiate MonsterS
+        specialEnemy = new SpecialEnemy();
         enemies.add(specialEnemy);
     }
 
@@ -122,7 +122,7 @@ public class Arena {
         monsterBullets.forEach(Bullet::moveDown);
         checkCollisions();
         monsterBullets.removeIf(bullet -> bullet.getPosition().getY() >= rows);
-        if (enemies.isEmpty()){
+        if (monsters.isEmpty()){
             initializeMonsters();
         }
         if(ship.getLives() <= 0){
@@ -181,7 +181,7 @@ public class Arena {
         List<Bullet> bulletsToRemove = new ArrayList<>();
         List<Block> blocksToRemove = new ArrayList<>();
         List<Bullet> monsterBulletToRemove = new ArrayList<>();
-        List<Monster> monstersToRemove = new ArrayList<>();
+        List<Enemy> monstersToRemove = new ArrayList<>();
 
 
         for (Bullet bullet : ship.getBullets()) {
@@ -197,7 +197,7 @@ public class Arena {
                 }
             }
             // BULLET WITH MONSTER
-            for (Monster monster: monsters){
+            for (Enemy monster: enemies){
                 if (monster.hit(bullet.getPosition().getX(), bullet.getPosition().getY() + 1)){
                     bulletsToRemove.add(bullet);
                     monstersToRemove.add(monster);
@@ -239,13 +239,6 @@ public class Arena {
                     gameOver = true;
                 }
             }
-
-            // MONSTER BULLET WITH SHIP
-
-//            if (ship.hit(monsterBullet.getX(), monsterBullet.getY())){
-//                ship.takeDamage();
-//                monsterBulletToRemove.add(monsterBullet);
-//            }
         }
 
 
@@ -254,7 +247,7 @@ public class Arena {
         ship.getBullets().removeAll(bulletsToRemove);
         blocks.removeAll(blocksToRemove);
         monsterBullets.removeAll(monsterBulletToRemove);
-        monsters.removeAll(monstersToRemove);
+        enemies.removeAll(monstersToRemove);
     }
 
 

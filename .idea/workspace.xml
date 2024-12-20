@@ -7,6 +7,8 @@
     <list default="true" id="e1069f91-508d-4095-bd42-36261ce173a0" name="Changes" comment="Merge with Freire">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Arena.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Arena.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Enemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/SpecialEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/SpecialEnemy.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -78,6 +80,7 @@
     "Application.Application.executor": "Run",
     "Gradle.BrickBreaker [:com.duartebraganca.hero.Main.main()].executor": "Run",
     "Gradle.Build BrickBreaker.executor": "Run",
+    "Gradle.Build LDTS_Project.executor": "Run",
     "Gradle.Build projeto_ldts.executor": "Run",
     "Gradle.Tests in 'org.example'.executor": "Coverage",
     "Gradle.projeto_ldts [:org.example.Application.main()].executor": "Run",
@@ -166,19 +169,6 @@
       <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="LDTS_Project" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="LDTS_Project" />
-      <option name="filePath" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <list>
       <item itemvalue="Application.Application" />
       <item itemvalue="Gradle.projeto_ldts [:org.example.Application.main()]" />
@@ -190,14 +180,6 @@
         <item itemvalue="Gradle.Tests in 'org.example'" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fdfe4dae3a2d-intellij.indexing.shared.core-IU-243.22562.145" />
-        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-IU-243.22562.145" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">

@@ -7,4 +7,5 @@ public interface Enemy {
     public Position getPosition();
     public void setPosition(Position position);
     public abstract void draw(TextGraphics graphics);
+    public boolean hit(int bulletX, int bulletY);
 }
