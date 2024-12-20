@@ -69,7 +69,7 @@ public class Arena {
         monsters = new ArrayList<>();
         enemies = new ArrayList<>();
 
-        for (int i = 30; i <= 30; i += 3) {
+        for (int i = 30; i <= 120; i += 3) {
             MonsterX monsterX = new MonsterX(new Position(i, 10), 10);
             MonsterY monsterY = new MonsterY(new Position(i, 15), 20);
             MonsterZ monsterZ = new MonsterZ(new Position(i, 20), 40);
@@ -154,7 +154,7 @@ public class Arena {
         if (reverseDirection) {
             monstersMovingRight = !monstersMovingRight;
             for (Monster monster : monsters) {
-                monster.getPosition().setY(monster.getPosition().getY() + 1); // Move down when hitting the edge
+                monster.getPosition().setY(monster.getPosition().getY() + 1);
             }
         } else {
             for (Monster monster : monsters) {
@@ -181,7 +181,7 @@ public class Arena {
         List<Bullet> bulletsToRemove = new ArrayList<>();
         List<Block> blocksToRemove = new ArrayList<>();
         List<Bullet> monsterBulletToRemove = new ArrayList<>();
-        List<Enemy> monstersToRemove = new ArrayList<>();
+        List<Monster> monstersToRemove = new ArrayList<>();
 
 
         for (Bullet bullet : ship.getBullets()) {
@@ -197,7 +197,7 @@ public class Arena {
                 }
             }
             // BULLET WITH MONSTER
-            for (Enemy monster: enemies){
+            for (Monster monster: monsters){
                 if (monster.hit(bullet.getPosition().getX(), bullet.getPosition().getY() + 1)){
                     bulletsToRemove.add(bullet);
                     monstersToRemove.add(monster);
@@ -247,7 +247,8 @@ public class Arena {
         ship.getBullets().removeAll(bulletsToRemove);
         blocks.removeAll(blocksToRemove);
         monsterBullets.removeAll(monsterBulletToRemove);
-        enemies.removeAll(monstersToRemove);
+        monsters.removeAll(monstersToRemove);
+
     }
 
 
@@ -319,7 +320,6 @@ public class Arena {
             int monsterX = monster.getPosition().getX();
             int monsterY = monster.getPosition().getY();
 
-            // Check for collision
             if (monsterX >= shipX && monsterX < shipX + shipWidth &&
                     monsterY >= shipY && monsterY < shipY + shipHeight) {
                 return true;
