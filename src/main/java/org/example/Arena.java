@@ -28,7 +28,7 @@ public class Arena {
     private boolean gameOver = false;
 
     private SpecialEnemy specialEnemy;
-    private int monsterSCounter; // Timer for MonsterS appearance
+    private int monsterSCounter;
     private static final int MONSTER_S_APPEAR_INTERVAL = 150;
 
     private int monsterMoveCounter = 0;
@@ -281,7 +281,7 @@ public class Arena {
 
     public void draw(TextGraphics graphics) {
         if (gameOver) {
-            gameOverScreen.draw(graphics); // Draw the game over screen
+            gameOverScreen.draw(graphics);
             return;
         }
 

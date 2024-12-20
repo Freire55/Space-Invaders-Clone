@@ -23,7 +23,7 @@ public class MovingObstacle {
     }
 
     public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FF5733")); // Orange color
+        graphics.setForegroundColor(TextColor.Factory.fromString("#FF5733"));
         graphics.putString(position.getX(), position.getY(), "O");
     }
 

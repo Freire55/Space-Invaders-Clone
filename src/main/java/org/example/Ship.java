@@ -11,10 +11,10 @@ public class Ship {
     private int lives;
     private List<Bullet> bullets;
     private final boolean[][] shipHitbox = {
-            {false, false, false, true, true, true, true, true, true, true, false, false, false}, // "   ▄▄███▄▄   "
-            {false, false, true, true, true, true, true, true, true, true, true, false, false},   // "  ▄███████▄  "
-            {false, true, true, true, true, true, true, true, true, true, true, true, false},     // " ▄█▄█▄█▄█▄█▄ "
-            {false, false, true, false, true, false, false, true, false, false, true, false, false} //" ▀█▀ ▀ ▀█▀  "
+            {false, false, false, true, true, true, true, true, true, true, false, false, false},
+            {false, false, true, true, true, true, true, true, true, true, true, false, false},
+            {false, true, true, true, true, true, true, true, true, true, true, true, false},
+            {false, false, true, false, true, false, false, true, false, false, true, false, false}
     };
 
     public Ship(int startX, int startY, int lives) {
@@ -30,7 +30,7 @@ public class Ship {
                 "  ▄███████▄  \n" +
                 "   ▄▄███▄▄   \n";
         ;
-        String[] lines = representation.split("\n"); // Split into individual lines
+        String[] lines = representation.split("\n");
         for (int i = 0; i < lines.length; i++) {
             graphics.putString(position.getX()-6, position.getY() - i, lines[i]); // Draw each line at the correct vertical position
         }
