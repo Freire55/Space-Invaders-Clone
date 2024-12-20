@@ -29,7 +29,7 @@ public class Arena {
 
     private SpecialEnemy specialEnemy;
     private int monsterSCounter; // Timer for MonsterS appearance
-    private static final int MONSTER_S_APPEAR_INTERVAL = 300;
+    private static final int MONSTER_S_APPEAR_INTERVAL = 150;
 
     private int monsterMoveCounter = 0;
     private static final int MONSTER_MOVE_DELAY = 10;
@@ -235,7 +235,8 @@ public class Arena {
             }
 
             for (MovingObstacle movingObstacle : movingObstacles) {
-                if (movingObstacle.getPosition().getX()==bullet.getPosition().getX() && movingObstacle.getPosition().getY()==bullet.getPosition().getY() - 1){
+                if ((movingObstacle.getPosition().getX()==bullet.getPosition().getX()) && ((movingObstacle.getPosition().getY()==bullet.getPosition().getY() - 1)||
+                        (movingObstacle.getPosition().getY()==bullet.getPosition().getY()))){
                     bulletsToRemove.add(bullet);
                 }
             }

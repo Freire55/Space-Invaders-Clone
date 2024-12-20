@@ -11,6 +11,8 @@ public class SpecialEnemy implements Enemy{
     private boolean active;
     private boolean movingRight;
     private int points;
+    private int updateCounter = 0;
+    private final int SPEED = 2;
 
     public SpecialEnemy() {
         Random random = new Random();
@@ -61,19 +63,23 @@ public class SpecialEnemy implements Enemy{
     }
 
     public void update() {
+        updateCounter++;
         if (active) {
-            if (movingRight) {
-                position.setX(position.getX() + 1);
-                if (position.getX() >= 140) {
-                    active = false;
-                    movingRight = false;
+            if (updateCounter >= SPEED) {
+                if (movingRight) {
+                    position.setX(position.getX() + 1);
+                    if (position.getX() >= 140) {
+                        active = false;
+                        movingRight = false;
+                    }
+                } else {
+                    position.setX(position.getX() - 1);
+                    if (position.getX() <= -5) {
+                        active = false;
+                        movingRight = true;
+                    }
                 }
-            } else {
-                position.setX(position.getX() - 1);
-                if (position.getX() <= -5) {
-                    active = false;
-                    movingRight = true;
-                }
+                updateCounter = 0;
             }
         }
     }
