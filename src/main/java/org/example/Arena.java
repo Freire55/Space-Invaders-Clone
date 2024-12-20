@@ -37,6 +37,8 @@ public class Arena {
     private boolean monstersMovingRight = true;
     private int monsterStep = 1;
 
+    private List<MovingObstacle> movingObstacles;
+
 
     public Arena(int cols, int rows) {
         this.cols = cols;
@@ -52,6 +54,7 @@ public class Arena {
         this.gameOverScreen = new GameOverScreen(cols,rows);
         initializeBlocks();
         initializeMonsters();
+        initializeMovingObstacles();
     }
 
     private void initializeBlocks() {
@@ -85,6 +88,15 @@ public class Arena {
 
         specialEnemy = new SpecialEnemy();
         enemies.add(specialEnemy);
+    }
+
+    private void initializeMovingObstacles() {
+        movingObstacles = new ArrayList<>();
+        movingObstacles.add(new MovingObstacle(new Position(10, 30), true, 1));
+        movingObstacles.add(new MovingObstacle(new Position(50, 25), false, 2));
+        movingObstacles.add(new MovingObstacle(new Position(10, 35), true, 3));
+        movingObstacles.add(new MovingObstacle(new Position(50, 40), false, 1));
+
     }
 
     public int getCols() {
@@ -130,6 +142,13 @@ public class Arena {
         }
 
         updateSpecialEnemy();
+
+        for (MovingObstacle obstacle : movingObstacles) {
+            obstacle.update(cols);
+            if (obstacle.collidesWith(ship.getPosition())) {
+                ship.takeDamage();
+            }
+        }
     }
 
     public void updateMonsters() {
@@ -212,6 +231,13 @@ public class Arena {
                     bulletsToRemove.add(bullet);
                     monsterBulletToRemove.add(monsterBullet);
                 }
+                break;
+            }
+
+            for (MovingObstacle movingObstacle : movingObstacles) {
+                if (movingObstacle.getPosition().getX()==bullet.getPosition().getX() && movingObstacle.getPosition().getY()==bullet.getPosition().getY() - 1){
+                    bulletsToRemove.add(bullet);
+                }
             }
 
             if (bullet.getPosition().getX()==specialEnemy.getPosition().getX() && bullet.getPosition().getY()==specialEnemy.getPosition().getY() - 1){
@@ -276,6 +302,10 @@ public class Arena {
             bullet.draw(graphics);
         }
 
+        for (MovingObstacle obstacle : movingObstacles) {
+            obstacle.draw(graphics);
+        }
+
         specialEnemy.draw(graphics);
 
         ship.draw(graphics);
@@ -338,6 +368,7 @@ public class Arena {
             monsterBullets.clear();
             initializeBlocks();
             initializeMonsters();
+            initializeMovingObstacles();
         }
     }
     public boolean isGameOver(){
