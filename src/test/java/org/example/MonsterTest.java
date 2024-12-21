@@ -1,17 +1,13 @@
 package org.example;
 
 
+import org.example.model.Arena;
+import org.example.model.Bullet;
+import org.example.model.Monster;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
 import java.util.List;
-
-import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-
-import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class MonsterTest {
 

@@ -1,14 +1,10 @@
-package org.example;
-
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
+package org.example.model;
 
 public class Block {
-    private int x;
-    private int y;
-    private int width = 4;
-    private int height=4;
+    private final int x;
+    private final int y;
+    private final int width = 4;
+    private final int height = 4;
     private String[] lines;
 
     public Block(int x, int y) {
@@ -22,13 +18,9 @@ public class Block {
         };
     }
 
-
-
     public boolean hit(int bulletX, int bulletY) {
-
         int relativeX = bulletX - x;
         int relativeY = bulletY - y;
-
 
         if (relativeY >= 0 && relativeY < lines.length) {
             String line = lines[relativeY];
@@ -39,13 +31,11 @@ public class Block {
                 lines[relativeY] = line.substring(0, relativeX) + ' ' + line.substring(relativeX + 1);
                 return true;
             }
-
         }
         return false;
     }
 
     public boolean isEmpty() {
-
         for (String line : lines) {
             for (char c : line.toCharArray()) {
                 if (c == '█') {
@@ -56,15 +46,7 @@ public class Block {
         return true;
     }
 
-
-    public void draw(TextGraphics graphics) {
-
-
-        for (int i = 0; i < lines.length; i++) {
-            graphics.putString(x, y + i, lines[i]);
-        }
-    }
-
+    // Getters
     public int getX() {
         return this.x;
     }

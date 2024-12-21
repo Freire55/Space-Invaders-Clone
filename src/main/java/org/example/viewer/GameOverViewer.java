@@ -1,20 +1,12 @@
-package org.example;
+package org.example.viewer;
 
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 
-public class GameOverScreen {
-    private final int cols;
-    private final int rows;
-    public GameOverScreen(int cols, int rows) {
-        this.cols = cols;
-        this.rows = rows;
-    }
-    public void draw(TextGraphics graphics) {
+public class GameOverViewer {
+    public void draw(TextGraphics graphics, int cols, int rows) {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#111111"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(cols, rows), ' ');
         graphics.setForegroundColor(TextColor.Factory.fromString("#ff0000"));
@@ -43,8 +35,5 @@ public class GameOverScreen {
         }
         graphics.setForegroundColor(TextColor.Factory.fromString("#ffffff"));
         graphics.putString(new TerminalPosition(cols / 2 - 13, 40), "Press SPACE to play again.");
-    }
-    public boolean handleInput(KeyStroke key) {
-        return key.getKeyType() == KeyType.Character && key.getCharacter() == ' ';
     }
 }

@@ -1,9 +1,8 @@
 package org.example;
 
+import org.example.model.Block;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class BlockTest {
 

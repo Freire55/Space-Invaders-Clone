@@ -1,7 +1,6 @@
-package org.example;
+package org.example.model;
 
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.TextColor;
+import org.example.utils.Position;
 
 public class MovingObstacle {
     private Position position;
@@ -20,11 +19,6 @@ public class MovingObstacle {
 
     public void setPosition(Position position) {
         this.position = position;
-    }
-
-    public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FF5733"));
-        graphics.putString(position.getX(), position.getY(), "O");
     }
 
     public void update(int arenaWidth) {

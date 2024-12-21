@@ -1,7 +1,6 @@
-package org.example;
+package org.example.model;
 
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.graphics.TextGraphics;
+import org.example.utils.Position;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,19 +22,6 @@ public class Ship {
         this.bullets = new ArrayList<>();
     }
 
-    public void draw(TextGraphics graphics) {  //desenho ascii
-        String representation =
-                "  ▀█▀ ▀ ▀█▀  \n" +
-                " ▄█▄█▄█▄█▄█▄ \n" +
-                "  ▄███████▄  \n" +
-                "   ▄▄███▄▄   \n";
-        ;
-        String[] lines = representation.split("\n");
-        for (int i = 0; i < lines.length; i++) {
-            graphics.putString(position.getX()-6, position.getY() - i, lines[i]); // Draw each line at the correct vertical position
-        }
-    }
-
     public void moveLeft() {
         if (position.getX() > 0) {
             position.setX(position.getX() - 1);
@@ -49,22 +35,12 @@ public class Ship {
     }
 
     public void shoot() {
-        bullets.add(new Bullet(position.getX(), position.getY()-4));
+        bullets.add(new Bullet(position.getX(), position.getY() - 4));
     }
-
 
     public void updateBullets() {
-        bullets.forEach(bullet -> {
-            bullet.moveUp();
-        });
+        bullets.forEach(Bullet::moveUp);
         bullets.removeIf(b -> b.getPosition().getY() < 0);
-    }
-
-
-    public void drawBullets(TextGraphics graphics) {
-        for (Bullet bullet : bullets) {
-            bullet.draw(graphics);
-        }
     }
 
     public boolean hit(int bulletX, int bulletY) {
@@ -90,7 +66,7 @@ public class Ship {
         return lives;
     }
 
-    public void setLives(int lives){
+    public void setLives(int lives) {
         this.lives = lives;
     }
 
@@ -101,5 +77,4 @@ public class Ship {
     public List<Bullet> getBullets() {
         return bullets;
     }
-
 }

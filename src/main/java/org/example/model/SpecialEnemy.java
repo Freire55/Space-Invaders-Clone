@@ -1,11 +1,10 @@
-package org.example;
+package org.example.model;
 
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
+import org.example.utils.Position;
 
 import java.util.Random;
 
-public class SpecialEnemy implements Enemy{
+public class SpecialEnemy implements Enemy {
 
     private Position position;
     private boolean active;
@@ -24,8 +23,11 @@ public class SpecialEnemy implements Enemy{
         this.points = pointsOptions[random.nextInt(pointsOptions.length)];
     }
 
+    // Activate Special Enemy
     public void activate(int startX, boolean movingRight) {
         this.active = true;
+        this.position = new Position(startX, 5);
+        this.movingRight = movingRight;
     }
 
     public boolean isActive() {
@@ -43,18 +45,14 @@ public class SpecialEnemy implements Enemy{
     }
 
     @Override
-    public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#FFD700"));
-        graphics.putString(position.getX(), position.getY(), "S");
-    }
-
-    public boolean hit(int bulletX, int bulletY){
-        if ((position.getX() <= bulletX && bulletX <= position.getX() + 1) && (position.getY() <= bulletY && bulletY <= position.getY() + 1)){
+    public boolean hit(int bulletX, int bulletY) {
+        if ((position.getX() <= bulletX && bulletX <= position.getX() + 1) &&
+                (position.getY() <= bulletY && bulletY <= position.getY() + 1)) {
             setPosition(new Position(-5, 5));
+            active = false; // Deactivate after being hit
             return true;
-        };
+        }
         return false;
-
     }
 
     @Override
@@ -62,6 +60,7 @@ public class SpecialEnemy implements Enemy{
         return points;
     }
 
+    // Update position based on movement
     public void update() {
         updateCounter++;
         if (active) {
