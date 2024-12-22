@@ -23,7 +23,6 @@ public class SpecialEnemy implements Enemy {
         this.points = pointsOptions[random.nextInt(pointsOptions.length)];
     }
 
-    // Activate Special Enemy
     public void activate(int startX, boolean movingRight) {
         this.active = true;
         this.position = new Position(startX, 5);
@@ -62,24 +61,22 @@ public class SpecialEnemy implements Enemy {
 
     // Update position based on movement
     public void update() {
+        if (!active) return;
+
         updateCounter++;
-        if (active) {
-            if (updateCounter >= SPEED) {
-                if (movingRight) {
-                    position.setX(position.getX() + 1);
-                    if (position.getX() >= 140) {
-                        active = false;
-                        movingRight = false;
-                    }
-                } else {
-                    position.setX(position.getX() - 1);
-                    if (position.getX() <= -5) {
-                        active = false;
-                        movingRight = true;
-                    }
+        if (updateCounter >= SPEED) {
+            if (movingRight) {
+                position.setX(position.getX() + 1);
+                if (position.getX() >= 140) {
+                    active = false;
                 }
-                updateCounter = 0;
+            } else {
+                position.setX(position.getX() - 1);
+                if (position.getX() <= 0) {
+                    active = false;
+                }
             }
+            updateCounter = 0;
         }
     }
 }

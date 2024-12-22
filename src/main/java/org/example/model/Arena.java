@@ -21,7 +21,9 @@ public class Arena {
     private boolean gameOver = false;
 
     private int monsterSCounter = 0;
-    private static final int MONSTER_S_APPEAR_INTERVAL = 150;
+    private int monsterSAppearInterval;
+    private static final int MIN_MONSTER_S_INTERVAL = 100;
+    private static final int MAX_MONSTER_S_INTERVAL = 300;
     private int monsterMoveCounter = 0;
     private static final int MONSTER_MOVE_DELAY = 10;
     private boolean monstersMovingRight = true;
@@ -43,6 +45,8 @@ public class Arena {
         initializeBlocks();
         initializeMonsters();
         initializeMovingObstacles();
+
+        monsterSAppearInterval = MIN_MONSTER_S_INTERVAL + (int)(Math.random() * (MAX_MONSTER_S_INTERVAL - MIN_MONSTER_S_INTERVAL));
     }
 
     private void initializeBlocks() {
@@ -132,10 +136,17 @@ public class Arena {
 
 
     private void updateSpecialEnemy() {
-        if (++monsterSCounter >= MONSTER_S_APPEAR_INTERVAL) {
-            specialEnemy.activate(Math.random() < 0.5 ? 0 : cols - 1, true);
+        if (!specialEnemy.isActive() && ++monsterSCounter >= monsterSAppearInterval) {
+            boolean startFromLeft = Math.random() < 0.5; // Randomly choose side
+            int startX = startFromLeft ? 0 : cols - 1;
+            specialEnemy.activate(startX, startFromLeft);
+
+            // Reset counter and set a new random interval
             monsterSCounter = 0;
+            monsterSAppearInterval = MIN_MONSTER_S_INTERVAL +
+                    (int)(Math.random() * (MAX_MONSTER_S_INTERVAL - MIN_MONSTER_S_INTERVAL));
         }
+
         specialEnemy.update();
     }
 

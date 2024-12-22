@@ -33,7 +33,6 @@ public class GameController {
                 }
             }
             default -> {
-                // Ignore other inputs
             }
         }
     }
