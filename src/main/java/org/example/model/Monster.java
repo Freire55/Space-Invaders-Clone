@@ -32,7 +32,7 @@ public abstract class Monster implements Enemy {
     }
 
     public Bullet shoot() {
-        return new Bullet(position.getX(), position.getY() + 1);
+        return new Bullet(position.getX(), position.getY() + 1, Bullet.BulletType.MONSTER);
     }
 
     public boolean hit(int bulletX, int bulletY) {

@@ -35,12 +35,20 @@ public class Ship {
     }
 
     public void shoot() {
-        bullets.add(new Bullet(position.getX(), position.getY() - 4));
+         bullets.add(new Bullet(position.getX(), position.getY() - 4, Bullet.BulletType.SHIP));
     }
 
     public void updateBullets() {
-        bullets.forEach(Bullet::moveUp);
-        bullets.removeIf(b -> b.getPosition().getY() < 0);
+        bullets.forEach(bullet -> {
+            if (bullet.getType() == Bullet.BulletType.SHIP) {
+                bullet.moveUp(); // Ship bullets move up
+            } else if (bullet.getType() == Bullet.BulletType.MONSTER) {
+                bullet.moveDown(); // Monster bullets move down
+            }
+        });
+
+        // Remove bullets that are out of bounds
+        bullets.removeIf(b -> b.getPosition().getY() < 0 || b.getPosition().getY() >= 60);
     }
 
     public boolean hit(int bulletX, int bulletY) {

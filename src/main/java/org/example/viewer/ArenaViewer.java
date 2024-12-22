@@ -46,12 +46,12 @@ public class ArenaViewer {
         }
 
         // Draw Monster Bullets
-        for (Bullet bullet : arena.getMonsterBullets()) {
+        for (Bullet bullet : arena.getShip().getBullets()) {
             bulletViewer.draw(bullet, graphics);
         }
 
-        // Draw Ship Bullets
-        for (Bullet bullet : arena.getShip().getBullets()) {
+// Draw Monster Bullets
+        for (Bullet bullet : arena.getMonsterBullets()) {
             bulletViewer.draw(bullet, graphics);
         }
 

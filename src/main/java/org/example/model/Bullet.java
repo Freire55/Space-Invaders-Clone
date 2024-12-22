@@ -3,10 +3,17 @@ package org.example.model;
 import org.example.utils.Position;
 
 public class Bullet {
-    private Position position;
+    public enum BulletType {
+        SHIP,
+        MONSTER
+    }
 
-    public Bullet(int startX, int startY) {
+    private Position position;
+    private BulletType type;
+
+    public Bullet(int startX, int startY, BulletType type) {
         this.position = new Position(startX, startY);
+        this.type = type;
     }
 
     public void moveUp() {
@@ -24,5 +31,11 @@ public class Bullet {
 
     public void setPosition(Position position) {
         this.position = position;
+    }
+    public BulletType getType() {
+        return type;
+    }
+    public void setType(BulletType type) {
+        this.type = type;
     }
 }
