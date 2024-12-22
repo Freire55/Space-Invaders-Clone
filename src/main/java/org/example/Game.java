@@ -17,7 +17,7 @@ public class Game {
     private final StateController stateController;
     private boolean running = true; // Control flag for the game loop
     private long lastUpdateTime = System.nanoTime();
-    private static final long UPDATE_INTERVAL = 200_000_000L;
+    private static final long UPDATE_INTERVAL = 100_000_000L;
 
 
     public Game() throws IOException {

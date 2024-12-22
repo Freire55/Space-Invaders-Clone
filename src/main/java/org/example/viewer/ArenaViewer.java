@@ -11,7 +11,7 @@ public class ArenaViewer {
     private final BlockViewer blockViewer;
     private final MonsterViewer monsterViewer;
     private final BulletViewer bulletViewer;
-    private final MovingObstacleViewer movingObstacleViewer;
+    private final AsteroidViewer asteroidViewer;
     private final SpecialEnemyViewer specialEnemyViewer;
     private final ShipViewer shipViewer;
 
@@ -20,7 +20,7 @@ public class ArenaViewer {
         this.blockViewer = new BlockViewer();
         this.monsterViewer = new MonsterViewer();
         this.bulletViewer = new BulletViewer();
-        this.movingObstacleViewer = new MovingObstacleViewer();
+        this.asteroidViewer = new AsteroidViewer();
         this.specialEnemyViewer = new SpecialEnemyViewer();
         this.shipViewer = new ShipViewer();
     }
@@ -56,8 +56,8 @@ public class ArenaViewer {
         }
 
         // Draw Moving Obstacles
-        for (MovingObstacle obstacle : arena.getMovingObstacles()) {
-            movingObstacleViewer.draw(obstacle, graphics);
+        for (Asteroid obstacle : arena.getMovingObstacles()) {
+            asteroidViewer.draw(obstacle, graphics);
         }
 
         // Draw Special Enemy

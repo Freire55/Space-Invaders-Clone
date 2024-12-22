@@ -7,7 +7,7 @@ public class GameViewer {
     private final BlockViewer blockViewer = new BlockViewer();
     private final BulletViewer bulletViewer = new BulletViewer();
     private final MonsterViewer monsterViewer = new MonsterViewer();
-    private final MovingObstacleViewer obstacleViewer = new MovingObstacleViewer();
+    private final AsteroidViewer obstacleViewer = new AsteroidViewer();
     private final ShipViewer shipViewer = new ShipViewer();
     private final SpecialEnemyViewer specialEnemyViewer = new SpecialEnemyViewer();
 

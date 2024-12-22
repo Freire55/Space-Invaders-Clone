@@ -2,12 +2,12 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public class MovingObstacle {
+public class Asteroid {
     private Position position;
     private boolean movingRight;
     private int speed;
 
-    public MovingObstacle(Position position, boolean movingRight, int speed) {
+    public Asteroid(Position position, boolean movingRight, int speed) {
         this.position = position;
         this.movingRight = movingRight;
         this.speed = speed;

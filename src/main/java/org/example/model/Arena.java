@@ -1,11 +1,9 @@
 package org.example.model;
 
 import org.example.utils.Position;
-import org.example.model.Enemy;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class Arena {
     private final int cols;
@@ -13,7 +11,7 @@ public class Arena {
     private int score;
 
     private final List<Block> blocks;
-    private final List<MovingObstacle> movingObstacles;
+    private final List<Asteroid> asteroids;
     private final List<Bullet> monsterBullets;
     private final List<Monster> monsters;
     private final List<Enemy> enemies;
@@ -40,7 +38,7 @@ public class Arena {
         this.monsters = new ArrayList<>();
         this.enemies = new ArrayList<>();
         this.specialEnemy = new SpecialEnemy();
-        this.movingObstacles = new ArrayList<>();
+        this.asteroids = new ArrayList<>();
 
         initializeBlocks();
         initializeMonsters();
@@ -75,8 +73,10 @@ public class Arena {
     }
 
     private void initializeMovingObstacles() {
-        movingObstacles.add(new MovingObstacle(new Position(10, 30), true, 1));
-        movingObstacles.add(new MovingObstacle(new Position(50, 25), false, 2));
+        asteroids.add(new Asteroid(new Position(10, 30), true, 1));
+        asteroids.add(new Asteroid(new Position(50, 25), false, 2));
+        asteroids.add(new Asteroid(new Position(10, 35), true, 3));
+        asteroids.add(new Asteroid(new Position(50, 40), false, 1));
     }
 
     public void update() {
@@ -96,7 +96,7 @@ public class Arena {
 
         updateSpecialEnemy();
 
-        for (MovingObstacle obstacle : movingObstacles) {
+        for (Asteroid obstacle : asteroids) {
             obstacle.update(cols);
             if (obstacle.collidesWith(ship.getPosition())) {
                 ship.takeDamage();
@@ -165,7 +165,7 @@ public class Arena {
                 }
             }
 
-            for (MovingObstacle obstacle : movingObstacles) {
+            for (Asteroid obstacle : asteroids) {
                 if (obstacle.getPosition().getX() == bullet.getPosition().getX() &&
                         obstacle.getPosition().getY() == bullet.getPosition().getY()) {
                     bulletsToRemove.add(bullet);
@@ -261,6 +261,6 @@ public class Arena {
     public List<Block> getBlocks() { return blocks; }
     public List<Monster> getMonsters() { return monsters; }
     public List<Bullet> getMonsterBullets() { return monsterBullets; }
-    public List<MovingObstacle> getMovingObstacles() { return movingObstacles; }
+    public List<Asteroid> getMovingObstacles() { return asteroids; }
     public SpecialEnemy getSpecialEnemy() { return specialEnemy; }
 }
