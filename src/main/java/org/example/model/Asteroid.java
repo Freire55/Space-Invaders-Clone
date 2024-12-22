@@ -2,7 +2,7 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public class Asteroid {
+public class Asteroid implements MovingObstacle{
     private Position position;
     private boolean movingRight;
     private int speed;
@@ -13,14 +13,17 @@ public class Asteroid {
         this.speed = speed;
     }
 
+    @Override
     public Position getPosition() {
         return position;
     }
 
+    @Override
     public void setPosition(Position position) {
         this.position = position;
     }
 
+    @Override
     public void update(int arenaWidth) {
         if (movingRight) {
             position.setX(position.getX() + speed);
@@ -35,7 +38,8 @@ public class Asteroid {
         }
     }
 
-    public boolean collidesWith(Position otherPosition) {
-        return position.getX() == otherPosition.getX() && position.getY() == otherPosition.getY();
+    @Override
+    public boolean hit(int bulletX, int bulletY) {
+        return (position.getX() == bulletX && position.getY() == bulletY+1);
     }
 }

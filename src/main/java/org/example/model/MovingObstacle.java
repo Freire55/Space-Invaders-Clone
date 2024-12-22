@@ -1,5 +1,5 @@
 package org.example.model;
 
 public interface MovingObstacle extends Obstacle{
-    void update();
+    void update(int arenaWidth);
 }

@@ -100,11 +100,8 @@ public class Arena {
 
         updateSpecialEnemy();
 
-        for (Asteroid obstacle : asteroids) {
-            obstacle.update(cols);
-            if (obstacle.collidesWith(ship.getPosition())) {
-                ship.takeDamage();
-            }
+        for (Asteroid asteroid : asteroids) {
+            asteroid.update(cols);
         }
     }
 

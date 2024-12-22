@@ -1,15 +1,15 @@
 package org.example.model;
 
+import org.example.utils.Position;
+
 public class Block {
-    private final int x;
-    private final int y;
+    Position position;
     private final int width = 4;
     private final int height = 4;
     private String[] lines;
 
     public Block(int x, int y) {
-        this.x = x;
-        this.y = y;
+        this.position = new Position(x, y);
         this.lines = new String[] {
                 "█████████",
                 "█████████",
@@ -19,8 +19,8 @@ public class Block {
     }
 
     public boolean hit(int bulletX, int bulletY) {
-        int relativeX = bulletX - x;
-        int relativeY = bulletY - y;
+        int relativeX = bulletX - getPosition().getX();
+        int relativeY = bulletY - getPosition().getY();
 
         if (relativeY >= 0 && relativeY < lines.length) {
             String line = lines[relativeY];
@@ -47,12 +47,8 @@ public class Block {
     }
 
     // Getters
-    public int getX() {
-        return this.x;
-    }
-
-    public int getY() {
-        return this.y;
+    public Position getPosition() {
+        return this.position;
     }
 
     public int getHeight() {
