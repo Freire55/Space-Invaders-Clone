@@ -139,6 +139,26 @@ public class Arena {
         specialEnemy.update();
     }
 
+    private boolean isBulletCollidingWithMonster(Bullet bullet, Monster monster) {
+        Position bulletPos = bullet.getPosition();
+        Position monsterPos = monster.getPosition();
+
+        if (bulletPos.getX() == monsterPos.getX() && bulletPos.getY() == monsterPos.getY()) {
+            return true;
+        }
+
+        if (bullet.getPreviousPosition() != null) {
+            int startY = Math.min(bullet.getPreviousPosition().getY(), bulletPos.getY());
+            int endY = Math.max(bullet.getPreviousPosition().getY(), bulletPos.getY());
+
+            if (bulletPos.getX() == monsterPos.getX() && monsterPos.getY() >= startY && monsterPos.getY() <= endY) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public void checkCollisions() {
         List<Bullet> bulletsToRemove = new ArrayList<>();
         List<Block> blocksToRemove = new ArrayList<>();
@@ -157,7 +177,7 @@ public class Arena {
             }
 
             for (Monster monster : monsters) {
-                if (monster.hit(bullet.getPosition().getX(), bullet.getPosition().getY())) {
+                if (isBulletCollidingWithMonster(bullet, monster)) {
                     bulletsToRemove.add(bullet);
                     monstersToRemove.add(monster);
                     increaseScore(monster);

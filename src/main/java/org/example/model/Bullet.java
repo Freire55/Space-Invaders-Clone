@@ -8,6 +8,7 @@ public class Bullet {
         MONSTER
     }
 
+    private Position previousPosition;
     private Position position;
     private BulletType type;
 
@@ -17,10 +18,12 @@ public class Bullet {
     }
 
     public void moveUp() {
+        previousPosition = new Position(position.getX(), position.getY());
         position.setY(position.getY() - 1);
     }
 
     public void moveDown() {
+        previousPosition = new Position(position.getX(), position.getY());
         position.setY(position.getY() + 1);
     }
 
@@ -37,5 +40,8 @@ public class Bullet {
     }
     public void setType(BulletType type) {
         this.type = type;
+    }
+    public Position getPreviousPosition() {
+        return previousPosition;
     }
 }
