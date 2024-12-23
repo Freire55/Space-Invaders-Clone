@@ -2,7 +2,9 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public class Bullet extends ArenaElement implements Entity{
+import java.util.List;
+
+public class Bullet extends ArenaElement implements Entity, RemovableObject<Bullet>{
     public enum BulletType {
         SHIP,
         MONSTER
@@ -31,6 +33,11 @@ public class Bullet extends ArenaElement implements Entity{
         int bulletX = bullet.getPosition().getX();
         int bulletY = bullet.getPosition().getY();
         return (this.getPosition().getX() == bulletX && this.getPosition().getY() == bulletY+1);
+    }
+
+    @Override
+    public void remove(List<Bullet> bullets){
+        bullets.remove(this);
     }
 
     // Getters and Setters

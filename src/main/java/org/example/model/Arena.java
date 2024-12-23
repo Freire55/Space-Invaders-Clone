@@ -102,18 +102,12 @@ public class Arena {
 
 
     public void checkCollisions() {
-        List<Bullet> bulletsToRemove = new ArrayList<>();
-        List<Block> blocksToRemove = new ArrayList<>();
-        List<Bullet> monsterBulletToRemove = new ArrayList<>();
 
-
-
-
-        for (Bullet bullet : ship.getBullets()) {
+        for (Bullet bullet : new ArrayList<>(ship.getBullets())) {
             List<Entity> entities = initializeEntities();
             for (Entity entity : entities) {
                 if (entity.hit(bullet)){
-                    bulletsToRemove.add(bullet);
+                    bullet.remove(ship.getBullets());
                     switch (entity) {
                         case Block block -> {
                             block.remove(blocks);
@@ -127,18 +121,23 @@ public class Arena {
                             increaseScore(spe);
                         }
 
+                        case Bullet monsterBullet -> {
+                            monsterBullet.remove(monsterBullets);
+                        }
+
                         default -> {}
                     }
                 }
             }
         }
 
-        for (Bullet monsterBullet : monsterBullets) {
+
+        for (Bullet monsterBullet : new ArrayList<>(monsterBullets)) {
             for (Block block : blocks) {
                 if (block.hit(monsterBullet)) {
-                    monsterBulletToRemove.add(monsterBullet);
+                    monsterBullet.remove(monsterBullets);
                     if (block.isEmpty()) {
-                        blocksToRemove.add(block);
+                        block.remove(blocks);
                     }
                     break;
                 }
@@ -146,16 +145,12 @@ public class Arena {
 
             if (ship.hit(monsterBullet)) {
                 ship.takeDamage();
-                monsterBulletToRemove.add(monsterBullet);
+                monsterBullet.remove(monsterBullets);
                 if (!ship.isAlive()) {
                     gameOver = true;
                 }
             }
         }
-
-        ship.getBullets().removeAll(bulletsToRemove);
-        monsterBullets.removeAll(monsterBulletToRemove);
-        blocks.removeAll(blocksToRemove);
     }
 
 
