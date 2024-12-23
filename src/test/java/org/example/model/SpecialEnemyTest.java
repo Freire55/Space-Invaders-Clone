@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class SpecialEnemyTest {
+class   SpecialEnemyTest {
 
     private SpecialEnemy specialEnemy;
     private Position position;
