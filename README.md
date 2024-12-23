@@ -55,7 +55,7 @@ This clear separation allowed flexibility in updating rendering logic and improv
 **Implementation:**
 
 The following UML diagram illustrates how the roles of the MVC pattern were mapped to the concrete design classes:
- - Model: Monster, Bullet, Ship, and other game elements. These classes handle game-specific logic like movement, collision detection, and state management. Example: [Monster Class](Monster.java)
+ - Model: Monster, Bullet, Ship, and other game elements. These classes handle game-specific logic like movement, collision detection, and state management. Example: [Monster Class](src/main/java/org/example/model/Monster.java)
  - View: MonsterViewer, BulletViewer, ArenaViewer. These classes are responsible for rendering the corresponding model elements on the screen. Example: [MonsterViewer Class](MonsterViewer.java)
  - Controller: GameController, GameOverController, MenuController, and others. These handle user input and update the model appropriately. Example: [GameController Class](GameController.java)
 
@@ -141,9 +141,9 @@ The following UML diagram illustrates how the pattern roles were mapped:
  - Concrete Classes: Monster, Ship, Bullet, Block, and others, inheriting from ArenaElement.
 
 Relevant code links:
- - [ArenaElement Abstract Class](ArenaElement.java)
- - [Monster Class](Monster.java)
- - [Bullet Class](Bullet.java)
+ - [ArenaElement Abstract Class](src/main/java/org/example/model/ArenaElement.java)
+ - [Monster Class](src/main/java/org/example/model/Monster.java)
+ - [Bullet Class](src/main/java/org/example/model/Bullet.java)
 
 <p align="center" justify="center"> <img src="images/UML/TemplateDP.png"/> </p> <p align="center"> <b><i>Fig 8. State Design Pattern</i></b> </p>
 
@@ -176,9 +176,9 @@ The following UML diagram illustrates the design:
  - Interfaces: Entity, MovingObstacle, and Enemy to define common contracts.
 
 Relevant code links:
- - [Monster Class](Monster.java)
- - [MonsterX Class](MonsterX.java)
- - [Entity Interface](Entity.java)
+ - [Monster Class](src/main/java/org/example/model/Monster.java)
+ - [MonsterX Class](src/main/java/org/example/model/MonsterX.java)
+ - [Entity Interface](src/main/java/org/example/model/Entity.java)
 
 <p align="center" justify="center"> <img src="images/UML/CompositionDP.png"/> </p> <p align="center"> <b><i>Fig 9. State Design Pattern</i></b> </p>
 
