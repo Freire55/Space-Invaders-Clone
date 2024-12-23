@@ -1,6 +1,6 @@
 ## LDTS_T04_G04 - SPACE INVADERS REBORN
 
-Space Invaders Reborn is a retro-style arcade shooter where players control a spaceship to fend off waves of enemies descending from above. The player must skillfully dodge enemy bullets and survive as long as possible to achieve a high score. The game features dynamic enemy patterns and a simple but intuitive GUI.
+Space Invaders Reborn is a retro-style arcade shooter where players control a spaceship that can shoot bullets. The player must destroy enemies to get points and dodge enemy bullets to survive as long as possible. The goal is to get as much points as possible. The game features dynamic enemy patterns and a simple but intuitive GUI.
 
 This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João Martins* (up...) and *Tomás Freire* (up...) for LDTS 2024-25.
 
@@ -15,7 +15,7 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
  - **Blocks** - Four blocks are present in the Arena allowing the player to shield themselves from the monsters bullets.
  - **Asteroids** - Four asteroids traverse the screen horizontally with different speeds. They are indestructable and block the player bullets but not the monsters bullets making it harder for the player to hit the enemies.
  - **Score and Lives System** - Players earn points by destroying enemies and lose lives when hit by enemy bullets.
- - **Respawn** - Enemies respawn always when all are destroyed. The game only ends when the player loses 3 lives, and the goal is to get as many points as possible.
+ - **Respawn** - Enemies respawn always when all are destroyed. The game only ends when the player loses 3 lives.
 
 <p align="center" justify="center"> <img src="images/screenshots/monsters.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters</i></b> </p>
 
