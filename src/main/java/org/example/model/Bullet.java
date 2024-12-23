@@ -2,7 +2,7 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public class Bullet extends ArenaElement{
+public class Bullet extends ArenaElement implements Entity{
     public enum BulletType {
         SHIP,
         MONSTER
@@ -24,6 +24,13 @@ public class Bullet extends ArenaElement{
     public void moveDown() {
         previousPosition = new Position(this.getPosition().getX(), this.getPosition().getY());
         this.getPosition().setY(this.getPosition().getY() + 1);
+    }
+
+    @Override
+    public boolean hit(Bullet bullet) {
+        int bulletX = bullet.getPosition().getX();
+        int bulletY = bullet.getPosition().getY();
+        return (this.getPosition().getX() == bulletX && this.getPosition().getY() == bulletY+1);
     }
 
     // Getters and Setters

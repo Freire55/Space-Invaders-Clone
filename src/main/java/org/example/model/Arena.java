@@ -135,47 +135,30 @@ public class Arena {
         List<Bullet> bulletsToRemove = new ArrayList<>();
         List<Block> blocksToRemove = new ArrayList<>();
         List<Bullet> monsterBulletToRemove = new ArrayList<>();
-        List<Monster> monstersToRemove = new ArrayList<>();
+
+
+
 
         for (Bullet bullet : ship.getBullets()) {
-            for (Block block : blocks) {
-                if (block.hit(bullet)) {
+            List<Entity> entities = initializeEntities();
+            for (Entity entity : entities) {
+                if (entity.hit(bullet)){
                     bulletsToRemove.add(bullet);
-                    if (block.isEmpty()) {
-                        blocksToRemove.add(block);
+                    switch (entity) {
+                        case Block block -> {
+                            block.remove(blocks);
+                        }
+                        case Monster monster -> {
+                            monster.remove(monsterGroup.getMonsters());
+                            increaseScore(monster);
+                        }
+
+                        case SpecialEnemy spe -> {
+                            increaseScore(spe);
+                        }
+
+                        default -> {}
                     }
-                    break;
-                }
-            }
-
-            for (Monster monster : monsterGroup.getMonsters()) {
-                if (monster.hit(bullet)) {
-                    bulletsToRemove.add(bullet);
-                    monsterGroup.removeMonster(monster);
-                    increaseScore(monster);
-                    break;
-                }
-            }
-
-            for (Asteroid obstacle : asteroids) {
-                if (obstacle.getPosition().getX() == bullet.getPosition().getX() &&
-                        obstacle.getPosition().getY() == bullet.getPosition().getY()) {
-                    bulletsToRemove.add(bullet);
-                    break;
-                }
-            }
-
-            if (specialEnemy.isActive() && specialEnemy.hit(bullet)) {
-                bulletsToRemove.add(bullet);
-                increaseScore(specialEnemy);
-            }
-
-            for (Bullet monsterBullet : monsterBullets) {
-                if (bullet.getPosition().getX() == monsterBullet.getPosition().getX()
-                        && bullet.getPosition().getY() == monsterBullet.getPosition().getY()) {
-                    bulletsToRemove.add(bullet);
-                    monsterBulletToRemove.add(monsterBullet);
-                    break;
                 }
             }
         }
@@ -243,6 +226,15 @@ public class Arena {
 
     public boolean isGameOver() {
         return gameOver;
+    }
+
+    public List<Entity> initializeEntities(){
+        List<Entity> entities = new ArrayList<>();
+        entities.addAll(asteroids);
+        entities.addAll(monsterGroup.getMonsters());
+        entities.addAll(blocks);
+        entities.addAll(monsterBullets);
+        return entities;
     }
 
     public int getCols() { return cols; }

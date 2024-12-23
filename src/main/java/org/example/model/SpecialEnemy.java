@@ -2,9 +2,10 @@ package org.example.model;
 
 import org.example.utils.Position;
 
+import java.util.List;
 import java.util.Random;
 
-public class SpecialEnemy implements Enemy {
+public class SpecialEnemy implements Enemy, RemovableObject<Enemy> {
 
     private Position position;
     private boolean active;
@@ -76,7 +77,6 @@ public class SpecialEnemy implements Enemy {
             int startX = startFromLeft ? 0 : ArenaWidth - 1;
             this.activate(startX, startFromLeft);
 
-            // Reset counter and set a new random interval
             monsterSCounter = 0;
             monsterSAppearInterval = MIN_MONSTER_S_INTERVAL +
                     (int)(Math.random() * (MAX_MONSTER_S_INTERVAL - MIN_MONSTER_S_INTERVAL));
@@ -100,4 +100,7 @@ public class SpecialEnemy implements Enemy {
             updateCounter = 0;
         }
     }
+
+    @Override
+    public void remove(List<Enemy> enemies){}
 }

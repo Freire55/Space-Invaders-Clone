@@ -2,7 +2,9 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public class Asteroid extends ArenaElement implements MovingObstacle{
+import java.util.List;
+
+public class Asteroid extends ArenaElement implements MovingObstacle {
     private boolean movingRight;
     private int speed;
 
@@ -34,4 +36,5 @@ public class Asteroid extends ArenaElement implements MovingObstacle{
         int bulletY = bullet.getPosition().getY();
         return (this.getPosition().getX() == bulletX && this.getPosition().getY() == bulletY+1);
     }
+
 }

@@ -2,7 +2,9 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public abstract class Monster extends ArenaElement implements Enemy {
+import java.util.List;
+
+public abstract class Monster extends ArenaElement implements Enemy, RemovableObject<Monster> {
     private final int points;
 
     public Monster(Position position, int points) {
@@ -48,5 +50,10 @@ public abstract class Monster extends ArenaElement implements Enemy {
         }
 
         return false;
+    }
+
+    @Override
+    public void remove(List<Monster> monsters){
+        monsters.remove(this);
     }
 }

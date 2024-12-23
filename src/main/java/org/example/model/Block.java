@@ -2,7 +2,9 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public class Block extends ArenaElement implements Entity {
+import java.util.List;
+
+public class Block extends ArenaElement implements Entity, RemovableObject<Block> {
     private final int width = 4;
     private final int height = 4;
     private String[] lines;
@@ -36,6 +38,13 @@ public class Block extends ArenaElement implements Entity {
             }
         }
         return false;
+    }
+
+    @Override
+    public void remove(List<Block> blocks){
+        if (this.isEmpty()) {
+            blocks.remove(this);
+        }
     }
 
     public boolean isEmpty() {
