@@ -27,8 +27,8 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
 - **Power-up System** - If the player destroys the Special Enemy, the ship either becomes quicker, shoot faster or gain a temporary shield.
 - **Arena Selection** - Allow the player to select different arenas with varying obstacle and monster positioning.
 
-<p align="center" justify="center"> <img src="images/mockups/powerup.png"/> </p> <p align="center"> <b><i>Fig 3. Score and Lives System</i></b> </p>
-<p align="center" justify="center"> <img src="images/mockups/arenaselection.png"/> </p> <p align="center"> <b><i>Fig 3. Score and Lives System</i></b> </p>
+<p align="center" justify="center"> <img src="images/mockups/powerup.png"/> </p> <p align="center"> <b><i>Fig 4. Power-up System</i></b> </p>
+<p align="center" justify="center"> <img src="images/mockups/arenaselection.png"/> </p> <p align="center"> <b><i>Fig 5. Arena Selection</i></b> </p>
 
 ### Design
 
@@ -63,7 +63,7 @@ The key associations between these layers:
  - The Viewer classes observe the Model classes to render the current state.
  - The Controller classes manipulate the Model classes in response to user inputs.
 
-<p align="center" justify="center"> <img src="images/UML/MVC.png"/> </p> <p align="center"> <b><i>Fig 4. Model, Controller, and Viewer design pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/UML/MVC.png"/> </p> <p align="center"> <b><i>Fig 6. Model, Controller, and Viewer design pattern</i></b> </p>
 
 **Consequences:**
 The adoption of the MVC pattern had the following benefits:
@@ -106,7 +106,7 @@ Relevant code links:
  - PlayingState.java
  - GameOverState.java
 
-<p align="center" justify="center"> <img src="images/UML/StateDP.png"/> </p> <p align="center"> <b><i>Fig 5. State Design Pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/UML/StateDP.png"/> </p> <p align="center"> <b><i>Fig 7. State Design Pattern</i></b> </p>
 
 **Consequences:**
 
@@ -144,7 +144,7 @@ Relevant code links:
  - Monster.java
  - Bullet.java
 
-<p align="center" justify="center"> <img src="images/UML/TemplateDP.png"/> </p> <p align="center"> <b><i>Fig 6. State Design Pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/UML/TemplateDP.png"/> </p> <p align="center"> <b><i>Fig 8. State Design Pattern</i></b> </p>
 
 **Consequences:**
 
@@ -179,7 +179,7 @@ Relevant code links:
  - MonsterX.java
  - Entity.java
 
-<p align="center" justify="center"> <img src="images/UML/CompositionDP.png"/> </p> <p align="center"> <b><i>Fig 7. State Design Pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/UML/CompositionDP.png"/> </p> <p align="center"> <b><i>Fig 9. State Design Pattern</i></b> </p>
 
 **Consequences:**
 
@@ -198,7 +198,7 @@ Liabilities:
 Coverage Report
  - Test Coverage: (falta percentagem)
 
-<p align="center" justify="center"> <img src="images/screenshots/codeCoverage.png"/> </p> <p align="center"> <b><i>Fig 8. Code coverage screenshot</i></b> </p>
+<p align="center" justify="center"> <img src="images/screenshots/codeCoverage.png"/> </p> <p align="center"> <b><i>Fig 10. Code coverage screenshot</i></b> </p>
 
 
 Mutation Testing Report
