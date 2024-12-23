@@ -102,6 +102,7 @@
     "Gradle.SpecialEnemyTest.testUpdateInactiveEnemy.executor": "Coverage",
     "Gradle.StateControllerTest.executor": "Run",
     "Gradle.TerminalGUITest.executor": "Run",
+    "Gradle.Tests in 'LDTS_Project.test'.executor": "Coverage",
     "Gradle.Tests in 'org.example'.executor": "Coverage",
     "Gradle.Tests in 'org.example.model'.executor": "Coverage",
     "Gradle.Tests in 'org.example.tests'.executor": "Coverage",
@@ -122,7 +123,7 @@
       <recent name="$PROJECT_DIR$/images/screenshots" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Game">
+  <component name="RunManager" selected="Gradle.Tests in 'LDTS_Project.test'">
     <configuration name="Game" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="org.example.Game" />
       <method v="2">
@@ -143,30 +144,6 @@
             <option value=":test" />
             <option value="--tests" />
             <option value="&quot;org.example.tests.StatesTests.GameOverStateTest&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="GameTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;org.example.tests.GameTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -225,6 +202,28 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
+    <configuration name="Tests in 'LDTS_Project.test'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
     <configuration name="Tests in 'org.example.tests'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -251,11 +250,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.Tests in 'LDTS_Project.test'" />
         <item itemvalue="Gradle.Tests in 'org.example.tests'" />
         <item itemvalue="Gradle.PlayingStateTest" />
         <item itemvalue="Gradle.MenuStateTest" />
         <item itemvalue="Gradle.GameOverStateTest" />
-        <item itemvalue="Gradle.GameTest" />
       </list>
     </recent_temporary>
   </component>
@@ -293,7 +292,15 @@
       <option name="project" value="LOCAL" />
       <updated>1734990984351</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="gif to png">
+      <option name="closed" value="true" />
+      <created>1734991398239</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1734991398239</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
