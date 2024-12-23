@@ -11,14 +11,20 @@ public class GUI {
     private Screen screen;
     private Terminal terminal;
 
+    // Default constructor
     public GUI(int width, int height) throws IOException {
-        TerminalSize terminalsize = new TerminalSize(width,height);
+        TerminalSize terminalsize = new TerminalSize(width, height);
         Terminal terminal = new DefaultTerminalFactory()
                 .setInitialTerminalSize(terminalsize)
                 .createTerminal();
-        screen = new com.googlecode.lanterna.screen.TerminalScreen(terminal);
-        screen.setCursorPosition(null);
-        screen.startScreen();
+        this.screen = new com.googlecode.lanterna.screen.TerminalScreen(terminal);
+        this.screen.setCursorPosition(null);
+        this.screen.startScreen();
+    }
+
+    // Dependency Injection constructor (for testing)
+    public GUI(Screen screen) {
+        this.screen = screen;
     }
 
     public Screen getScreen() {
