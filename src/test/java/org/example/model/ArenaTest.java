@@ -1,17 +1,22 @@
 package org.example.model;
 
+import org.example.utils.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ArenaTest {
 
     private Arena arena;
+    private final int cols = 100;
+    private final int rows = 60;
 
     @BeforeEach
     void setUp() {
-        arena = new Arena(100, 60);
+        arena = new Arena(cols, rows);
     }
 
     @Test
@@ -75,5 +80,13 @@ class ArenaTest {
         int initialX = asteroid.getPosition().getX();
         asteroid.update(arena.getCols());
         assertNotEquals(initialX, asteroid.getPosition().getX());
+    }
+
+    @Test
+    void testMonsterGroupIsFullAfterClear() {
+        arena.getMonsters().clear();
+        arena.update();
+
+        assertFalse(arena.getMonsters().isEmpty());
     }
 }
