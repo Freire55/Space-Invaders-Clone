@@ -2,40 +2,34 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public abstract class Monster implements Enemy {
-    protected Position position;
+public abstract class Monster extends ArenaElement implements Enemy {
     private final int points;
 
     public Monster(Position position, int points) {
-        this.position = position;
+        super(position);
         this.points = points;
     }
 
     public void move(int deltaX, int deltaY) {
-        position.setX(position.getX() + deltaX);
-        position.setY(position.getY() + deltaY);
+        this.getPosition().setX(this.getPosition().getX() + deltaX);
+        this.getPosition().setY(this.getPosition().getY() + deltaY);
     }
 
-    @Override
-    public Position getPosition() {
-        return position;
-    }
-
-    @Override
-    public void setPosition(Position position) {
-        this.position = position;
-    }
 
     @Override
     public int getPoints() {
         return points;
     }
 
+    @Override
+    public void update(int cols){}
+
     public Bullet shoot() {
-        return new Bullet(position.getX(), position.getY() + 1, Bullet.BulletType.MONSTER);
+        return new Bullet(new Position(this.getPosition().getX(), this.getPosition().getY() + 1), Bullet.BulletType.MONSTER);
     }
 
+    @Override
     public boolean hit(int bulletX, int bulletY) {
-        return (position.getX() == bulletX && position.getY() == bulletY+1);
+        return (this.getPosition().getX() == bulletX && this.getPosition().getY() == bulletY+1);
     }
 }

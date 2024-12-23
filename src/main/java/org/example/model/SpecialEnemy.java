@@ -33,12 +33,12 @@ public class SpecialEnemy implements Enemy {
         return active;
     }
 
-    @Override
+
     public Position getPosition() {
         return position;
     }
 
-    @Override
+
     public void setPosition(Position position) {
         this.position = position;
     }
@@ -60,7 +60,8 @@ public class SpecialEnemy implements Enemy {
     }
 
     // Update position based on movement
-    public void update() {
+    @Override
+    public void update(int ArenaWidth) {
         if (!active) return;
 
         updateCounter++;

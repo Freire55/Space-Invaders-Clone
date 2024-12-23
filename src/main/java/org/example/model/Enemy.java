@@ -2,9 +2,6 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public interface Enemy {
+public interface Enemy extends MovingObstacle{
     int getPoints();
-    Position getPosition();
-    void setPosition(Position position);
-    boolean hit(int bulletX, int bulletY);
 }

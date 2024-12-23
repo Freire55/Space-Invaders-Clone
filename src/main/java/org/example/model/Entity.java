@@ -1,5 +1,5 @@
 package org.example.model;
 
-public interface Obstacle extends ArenaElement {
+public interface Entity {
     boolean hit(int bulletX, int bulletY);
 }

@@ -5,8 +5,7 @@ import org.example.utils.Position;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Ship {
-    private Position position;
+public class Ship extends ArenaElement implements Entity{
     private int lives;
     private List<Bullet> bullets;
     private final boolean[][] shipHitbox = {
@@ -16,26 +15,26 @@ public class Ship {
             {false, false, true, false, true, false, false, true, false, false, true, false, false}
     };
 
-    public Ship(int startX, int startY, int lives) {
-        this.position = new Position(startX, startY);
+    public Ship(Position position, int lives) {
+        super(position);
         this.lives = lives;
         this.bullets = new ArrayList<>();
     }
 
     public void moveLeft() {
-        if (position.getX() > 0) {
-            position.setX(position.getX() - 1);
+        if (this.getPosition().getX() > 0) {
+            this.getPosition().setX(this.getPosition().getX() - 1);
         }
     }
 
     public void moveRight(int screenWidth) {
-        if (position.getX() < screenWidth - 1) {
-            position.setX(position.getX() + 1);
+        if (this.getPosition().getX() < screenWidth - 1) {
+            this.getPosition().setX(this.getPosition().getX() + 1);
         }
     }
 
     public void shoot() {
-         bullets.add(new Bullet(position.getX(), position.getY() - 4, Bullet.BulletType.SHIP));
+         bullets.add(new Bullet(new Position(this.getPosition().getX(), this.getPosition().getY() - 4), Bullet.BulletType.SHIP));
     }
 
     public void updateBullets() {
@@ -51,11 +50,12 @@ public class Ship {
         bullets.removeIf(b -> b.getPosition().getY() < 0 || b.getPosition().getY() >= 60);
     }
 
+    @Override
     public boolean hit(int bulletX, int bulletY) {
         int shipWidth = 13;
         int shipHeight = 4;
-        int localX = bulletX - (position.getX() - 6);
-        int localY = position.getY() - bulletY;
+        int localX = bulletX - (this.getPosition().getX() - 6);
+        int localY = this.getPosition().getY() - bulletY;
         if (localX >= 0 && localX < shipWidth && localY >= 0 && localY < shipHeight) {
             return shipHitbox[localY][localX];
         }
@@ -78,9 +78,6 @@ public class Ship {
         this.lives = lives;
     }
 
-    public Position getPosition() {
-        return position;
-    }
 
     public List<Bullet> getBullets() {
         return bullets;

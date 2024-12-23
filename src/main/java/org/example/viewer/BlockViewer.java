@@ -10,8 +10,8 @@ public class BlockViewer {
         graphics.setForegroundColor(TextColor.Factory.fromString("#00FF00")); // Green color for blocks
 
         String[] lines = block.getLines();
-        int startX = block.getX();
-        int startY = block.getY();
+        int startX = block.getPosition().getX();
+        int startY = block.getPosition().getY();
 
         for (int i = 0; i < lines.length; i++) {
             graphics.putString(new TerminalPosition(startX, startY + i), lines[i]);

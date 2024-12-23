@@ -2,13 +2,14 @@ package org.example;
 
 
 import org.example.model.Bullet;
+import org.example.utils.Position;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class BulletTest {
 
     private Bullet getBullet() {
-        return new Bullet(5, 5);
+        return new Bullet(new Position(5, 5), Bullet.BulletType.MONSTER);
     }
 
     @Test

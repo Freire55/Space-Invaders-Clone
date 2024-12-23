@@ -1,9 +1,19 @@
 package org.example.model;
 
-import com.googlecode.lanterna.graphics.TextGraphics;
 import org.example.utils.Position;
 
-public interface ArenaElement {
-    Position getPosition();
-    void setPosition(Position position);
+public abstract class ArenaElement {
+    private Position position;
+
+    public ArenaElement(Position position) {
+        this.position = position;
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public void setPosition(Position position) {
+        this.position = position;
+    }
 }

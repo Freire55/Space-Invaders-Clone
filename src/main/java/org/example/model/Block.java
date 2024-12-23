@@ -2,14 +2,13 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-public class Block {
-    Position position;
+public class Block extends ArenaElement implements Entity {
     private final int width = 4;
     private final int height = 4;
     private String[] lines;
 
-    public Block(int x, int y) {
-        this.position = new Position(x, y);
+    public Block(Position position) {
+        super(position);
         this.lines = new String[] {
                 "█████████",
                 "█████████",
@@ -18,9 +17,10 @@ public class Block {
         };
     }
 
+    @Override
     public boolean hit(int bulletX, int bulletY) {
-        int relativeX = bulletX - getPosition().getX();
-        int relativeY = bulletY - getPosition().getY();
+        int relativeX = bulletX - this.getPosition().getX();
+        int relativeY = bulletY - this.getPosition().getY();
 
         if (relativeY >= 0 && relativeY < lines.length) {
             String line = lines[relativeY];
@@ -46,10 +46,7 @@ public class Block {
         return true;
     }
 
-    // Getters
-    public Position getPosition() {
-        return this.position;
-    }
+
 
     public int getHeight() {
         return this.height;

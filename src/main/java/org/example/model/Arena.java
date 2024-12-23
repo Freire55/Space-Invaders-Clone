@@ -34,7 +34,7 @@ public class Arena {
         this.rows = rows;
         this.score = 0;
 
-        this.ship = new Ship(cols / 2, rows - 2, 3);
+        this.ship = new Ship(new Position(cols / 2, rows - 2), 3);
         this.blocks = new ArrayList<>();
         this.monsterBullets = new ArrayList<>();
         this.monsters = new ArrayList<>();
@@ -50,16 +50,16 @@ public class Arena {
     }
 
     private void initializeBlocks() {
-        blocks.add(new Block(35, 45));
-        blocks.add(new Block(60, 45));
-        blocks.add(new Block(85, 45));
-        blocks.add(new Block(110, 45));
+        blocks.add(new Block(new Position(35, 45)));
+        blocks.add(new Block(new Position(60, 45)));
+        blocks.add(new Block(new Position(85, 45)));
+        blocks.add(new Block(new Position(110, 45)));
     }
 
     public void monstersShootRandomly() {
         for (Monster monster : monsters) {
             if (Math.random() < 0.001) {
-                monsterBullets.add(new Bullet(monster.getPosition().getX(), monster.getPosition().getY(), Bullet.BulletType.MONSTER));
+                monsterBullets.add(new Bullet(new Position(monster.getPosition().getX(), monster.getPosition().getY() + 1), Bullet.BulletType.MONSTER));
             }
         }
     }
@@ -144,7 +144,7 @@ public class Arena {
                     (int)(Math.random() * (MAX_MONSTER_S_INTERVAL - MIN_MONSTER_S_INTERVAL));
         }
 
-        specialEnemy.update();
+        specialEnemy.update(cols);
     }
 
     private boolean isBulletCollidingWithMonster(Bullet bullet, Monster monster) {
@@ -246,7 +246,7 @@ public class Arena {
     public void restartGame() {
         gameOver = false;
         score = 0;
-        ship = new Ship(cols / 2, rows - 2, 3);
+        ship = new Ship(new Position(cols / 2, rows - 2), 3);
         blocks.clear();
         monsters.clear();
         monsterBullets.clear();
