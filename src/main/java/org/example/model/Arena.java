@@ -8,12 +8,12 @@ import java.util.List;
 public class Arena {
     private final int cols;
     private final int rows;
+    private MonsterGroup monsterGroup;
     private int score;
 
     private final List<Block> blocks;
     private final List<Asteroid> asteroids;
     private final List<Bullet> monsterBullets;
-    private final List<Monster> monsters;
     private final List<Enemy> enemies;
 
     private Ship ship;
@@ -37,10 +37,10 @@ public class Arena {
         this.ship = new Ship(new Position(cols / 2, rows - 2), 3);
         this.blocks = new ArrayList<>();
         this.monsterBullets = new ArrayList<>();
-        this.monsters = new ArrayList<>();
         this.enemies = new ArrayList<>();
         this.specialEnemy = new SpecialEnemy();
         this.asteroids = new ArrayList<>();
+        this.monsterGroup = new MonsterGroup(cols);
 
         initializeBlocks();
         initializeMonsters();
@@ -57,7 +57,7 @@ public class Arena {
     }
 
     public void monstersShootRandomly() {
-        for (Monster monster : monsters) {
+        for (Monster monster : monsterGroup.getMonsters()) {
             if (Math.random() < 0.001) {
                 monsterBullets.add(new Bullet(new Position(monster.getPosition().getX(), monster.getPosition().getY() + 1), Bullet.BulletType.MONSTER));
             }
@@ -66,13 +66,19 @@ public class Arena {
 
     private void initializeMonsters() {
         for (int i = 30; i <= 120; i += 3) {
-            monsters.add(new MonsterX(new Position(i, 10)));
-            monsters.add(new MonsterY(new Position(i, 15)));
-            monsters.add(new MonsterZ(new Position(i, 20)));
+            MonsterX monsterX = new MonsterX(new Position(i, 10));
+            MonsterY monsterY = new MonsterY(new Position(i, 15));
+            MonsterZ monsterZ = new MonsterZ(new Position(i, 20));
+
+            monsterGroup.addMonster(monsterX);
+            monsterGroup.addMonster(monsterY);
+            monsterGroup.addMonster(monsterZ);
         }
 
+
+
         specialEnemy = new SpecialEnemy();
-        enemies.addAll(monsters);
+        enemies.addAll(monsterGroup.getMonsters());
         enemies.add(specialEnemy);
     }
 
@@ -87,14 +93,14 @@ public class Arena {
         if (gameOver) return;
 
         ship.updateBullets();
-        updateMonsters();
+        monsterGroup.updateMovement();
         monstersShootRandomly();
         checkCollisions();
         monsterBullets.forEach(Bullet::moveDown);
         checkCollisions();
         monsterBullets.removeIf(bullet -> bullet.getPosition().getY() >= rows);
 
-        if (monsters.isEmpty()) initializeMonsters();
+        if (monsterGroup.isEmpty()) initializeMonsters();
         if (ship.getLives() <= 0) gameOver = true;
 
 
@@ -105,31 +111,6 @@ public class Arena {
         }
     }
 
-    public void updateMonsters() {
-        if (++monsterMoveCounter < MONSTER_MOVE_DELAY) return;
-        monsterMoveCounter = 0;
-
-        boolean reverseDirection = false;
-
-        for (Monster monster : monsters) {
-            int nextX = monster.getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep);
-            if (nextX <= 0 || nextX >= cols - 1) {
-                reverseDirection = true;
-                break;
-            }
-        }
-
-        if (reverseDirection) {
-            monstersMovingRight = !monstersMovingRight;
-            for (Monster monster : monsters) {
-                monster.getPosition().setY(monster.getPosition().getY() + 1);
-            }
-        } else {
-            for (Monster monster : monsters) {
-                monster.getPosition().setX(monster.getPosition().getX() + (monstersMovingRight ? monsterStep : -monsterStep));
-            }
-        }
-    }
 
 
     private void updateSpecialEnemy() {
@@ -184,10 +165,10 @@ public class Arena {
                 }
             }
 
-            for (Monster monster : monsters) {
-                if (isBulletCollidingWithMonster(bullet, monster)) {
+            for (Monster monster : monsterGroup.getMonsters()) {
+                if (monster.hit(bullet.getPosition().getX(), bullet.getPosition().getY() + 1)) {
                     bulletsToRemove.add(bullet);
-                    monstersToRemove.add(monster);
+                    monsterGroup.removeMonster(monster);
                     increaseScore(monster);
                     break;
                 }
@@ -239,7 +220,6 @@ public class Arena {
         ship.getBullets().removeAll(bulletsToRemove);
         monsterBullets.removeAll(monsterBulletToRemove);
         blocks.removeAll(blocksToRemove);
-        monsters.removeAll(monstersToRemove);
     }
 
 
@@ -248,7 +228,7 @@ public class Arena {
         score = 0;
         ship = new Ship(new Position(cols / 2, rows - 2), 3);
         blocks.clear();
-        monsters.clear();
+        monsterGroup.getMonsters().clear();
         monsterBullets.clear();
         initializeBlocks();
         initializeMonsters();
@@ -287,7 +267,7 @@ public class Arena {
     public int getScore() { return score; }
     public Ship getShip() { return ship; }
     public List<Block> getBlocks() { return blocks; }
-    public List<Monster> getMonsters() { return monsters; }
+    public List<Monster> getMonsters() { return monsterGroup.getMonsters(); }
     public List<Bullet> getMonsterBullets() { return monsterBullets; }
     public List<Asteroid> getMovingObstacles() { return asteroids; }
     public SpecialEnemy getSpecialEnemy() { return specialEnemy; }
