@@ -1,4 +1,4 @@
-package org.example.model.GuiTests;
+package org.example.tests.GuiTests;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;

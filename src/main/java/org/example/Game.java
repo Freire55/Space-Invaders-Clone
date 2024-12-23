@@ -6,7 +6,6 @@ import org.example.controller.StateController;
 import org.example.states.MenuState;
 
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 
 import java.io.IOException;
 
@@ -16,14 +15,14 @@ public class Game {
     private final Arena arena;
     private final StateController stateController;
     private boolean running = true;
-    private long lastUpdateTime = System.nanoTime();
-    private static final long UPDATE_INTERVAL = 100_000_000L;
+    public long lastUpdateTime = System.nanoTime();
+    public static final long UPDATE_INTERVAL = 100_000_000L;
 
 
-    public Game() throws IOException {
-        this.gui = new TerminalGUI(140, 60);
-        this.arena = new Arena(140, 60);
-        this.stateController = new StateController(new MenuState(140, 60));
+    public Game(TerminalGUI gui, Arena arena, StateController stateController) {
+        this.gui = gui;
+        this.arena = arena;
+        this.stateController = stateController;
     }
 
     /**
@@ -38,7 +37,7 @@ public class Game {
     /**
      * Handles player input and delegates it to the StateController.
      */
-    private void processInput(KeyStroke key) {
+    public void processInput(KeyStroke key) {
         if (key == null) return;
         stateController.handleInput(key);
         if (arena.isGameOver() || stateController.shouldExitGame()) {
@@ -49,7 +48,7 @@ public class Game {
     /**
      * Stops the game gracefully.
      */
-    private void stop() {
+    public void stop() {
         running = false;
         try {
             gui.close();
@@ -76,12 +75,24 @@ public class Game {
             }
 
             draw();
+
+            // Add this line to break the loop during testing
+            if (Boolean.getBoolean("testMode")) {
+                break;
+            }
         }
     }
 
     public static void main(String[] args) {
         try {
-            new Game().run();
+            // Initialize dependencies
+            TerminalGUI gui = new TerminalGUI(140, 60);
+            Arena arena = new Arena(140, 60);
+            StateController stateController = new StateController(new MenuState(140, 60));
+
+            // Pass dependencies to Game constructor
+            Game game = new Game(gui, arena, stateController);
+            game.run();
         } catch (IOException e) {
             System.err.println("Error starting the game: " + e.getMessage());
             e.printStackTrace();

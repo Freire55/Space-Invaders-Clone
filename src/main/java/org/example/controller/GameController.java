@@ -2,8 +2,6 @@ package org.example.controller;
 
 import org.example.model.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
-
 
 
 public class GameController {

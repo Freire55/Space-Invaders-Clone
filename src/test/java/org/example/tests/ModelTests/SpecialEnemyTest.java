@@ -1,5 +1,7 @@
-package org.example.model;
+package org.example.tests.ModelTests;
 
+import org.example.model.Bullet;
+import org.example.model.SpecialEnemy;
 import org.example.utils.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
