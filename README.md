@@ -58,7 +58,7 @@ This clear separation allowed flexibility in updating rendering logic and improv
 The following UML diagram illustrates how the roles of the MVC pattern were mapped to the concrete design classes:
  - Model: Monster, Bullet, Ship, and other game elements. These classes handle game-specific logic like movement, collision detection, and state management. Example: [Monster Class](src/main/java/org/example/model/Monster.java)
  - View: MonsterViewer, BulletViewer, ArenaViewer. These classes are responsible for rendering the corresponding model elements on the screen. Example: [MonsterViewer Class](MonsterViewer.java)
- - Controller: GameController, GameOverController, MenuController, and others. These handle user input and update the model appropriately. Example: [GameController Class](GameController.java)
+ - Controller: GameController, GameOverController, MenuController, and others. These handle user input and update the model appropriately. Example: [GameController Class](src/main/java/org/example/controller/GameController.java)
 
 The key associations between these layers:
  - The Viewer classes observe the Model classes to render the current state.
