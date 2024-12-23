@@ -6,17 +6,20 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
 
 ### Implemented Features
 
- - **Main Menu and Game States** - The game features a Main Menu, Playing State, and Game Over State, implemented using the State Pattern.
- - **Player Controls** - The player can move the spaceship left and right and shoot bullets to destroy enemies.
- - **Enemy Patterns** - Enemies move in predefined patterns, with special enemy types that behave uniquely.
+ - **Game States** - The game transitions between different states: the **Main Menu**, **Gameplay**, and **Game Over** screens.
+ - **Player Movement** -  The player’s ship can move horizontally across the screen using the arrow keys.
+ - **Shooting Bullets** - The player can shoot bullets by pressing the space bar, enabling them to attack enemies.
+ - **Monsters** - Monsters move horizontally approaching the player and shooting bullets.
  - **Collision Detection** - Bullets collide with enemies, obstacles, and each other.
  - **Special Enemy Mechanic** - Occasionally, a Special Enemy spawns, moving faster across the screen and offering higher points.
+ - **Blocks** - Four blocks are present in the Arena allowing the player to shield themselves from the monsters bullets.
+ - **Asteroids** - Four asteroids traverse the screen horizontally with different speeds. They are indestructable and block the player bullets but not the monsters bullets making it harder for the player to hit the enemies.
  - **Score and Lives System** - Players earn points by destroying enemies and lose lives when hit by enemy bullets.
- - **Dynamic Difficulty Adjustment** - Enemy spawn patterns and bullet speeds adapt as the game progresses.
+ - **Respawn** - Enemies respawn always when all are destroyed. The game only ends when the player loses 3 lives, and the goal is to get as many points as possible.
 
 ### Planned Features
-
-Introduce a power-up system
+- Introduce a power-up system.
+- Different arenas with different obstacle and monster positioning.
 
 ### Design
 
