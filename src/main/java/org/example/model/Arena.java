@@ -202,6 +202,7 @@ public class Arena {
         entities.addAll(monsterGroup.getMonsters());
         entities.addAll(blocks);
         entities.addAll(monsterBullets);
+        entities.add(specialEnemy);
         return entities;
     }
 
