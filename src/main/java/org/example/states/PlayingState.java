@@ -2,19 +2,19 @@ package org.example.states;
 
 import org.example.model.Arena;
 import org.example.controller.GameController;
-import org.example.viewer.game.ArenaViewer;
+import org.example.viewer.game.GameViewer;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class PlayingState implements GameState {
     private final Arena arena;
     private final GameController controller;
-    private final ArenaViewer viewer;
+    private final GameViewer viewer;
 
     public PlayingState(Arena arena) {
         this.arena = arena;
         this.controller = new GameController(arena);
-        this.viewer = new ArenaViewer(arena);
+        this.viewer = new GameViewer(arena);
     }
 
     @Override
