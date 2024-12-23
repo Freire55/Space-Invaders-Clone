@@ -19,7 +19,7 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
 
 ![](src/images/gifs/monstersAndSpecialEnemy.png)
 
-<p align="center" justify="center"> <gif src="src/images/gifs/monstersAndSpecialEnemy.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters (X, Y and Z) and Special Enemy S</i></b> </p>
+<p align="center" justify="center"> <img src="src/images/gifs/monstersAndSpecialEnemy.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters (X, Y and Z) and Special Enemy S</i></b> </p>
 
 <p align="center" justify="center"> <img src="images/screenshots/specialEnemy.png"/> </p> <p align="center"> <b><i>Fig 2. Special Enemy</i></b> </p>
 
