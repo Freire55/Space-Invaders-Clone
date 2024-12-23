@@ -28,44 +28,35 @@ public class GameViewer implements Viewer {
 
     @Override
     public void draw(TextGraphics graphics) {
-        // Clear the arena background
         graphics.setBackgroundColor(TextColor.Factory.fromString("#111111"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(arena.getCols(), arena.getRows()), ' ');
 
-        // Display Score and Lives
         graphics.setForegroundColor(TextColor.Factory.fromString("#ffffff"));
         graphics.putString(new TerminalPosition(10, 0), "SCORE: " + arena.getScore());
         graphics.putString(new TerminalPosition(30, 0), "LIVES: " + arena.getShip().getLives());
 
-        // Draw Blocks
         for (Block block : arena.getBlocks()) {
             blockViewer.draw(block, graphics);
         }
 
-        // Draw Monsters
         for (Monster monster : arena.getMonsters()) {
             monsterViewer.draw(monster, graphics);
         }
 
-        // Draw Monster Bullets
         for (Bullet bullet : arena.getShip().getBullets()) {
             bulletViewer.draw(bullet, graphics);
         }
 
-// Draw Monster Bullets
         for (Bullet bullet : arena.getMonsterBullets()) {
             bulletViewer.draw(bullet, graphics);
         }
 
-        // Draw Moving Obstacles
         for (Asteroid obstacle : arena.getMovingObstacles()) {
             asteroidViewer.draw(obstacle, graphics);
         }
 
-        // Draw Special Enemy
         specialEnemyViewer.draw(arena.getSpecialEnemy(), graphics);
 
-        // Draw Ship
         shipViewer.draw(arena.getShip(), graphics);
     }
 }

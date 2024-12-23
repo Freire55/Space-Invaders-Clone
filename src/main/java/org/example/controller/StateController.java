@@ -14,10 +14,10 @@ import java.io.IOException;
 public class StateController {
     private GameState currentState;
     private final Arena arena;
-    private boolean exitGame = false; // Added flag for exiting the game
+    private boolean exitGame = false;
 
     public StateController(GameState initialState) {
-        this.arena = new Arena(140, 60); // Initialize the arena
+        this.arena = new Arena(140, 60);
         this.currentState = initialState;
     }
 

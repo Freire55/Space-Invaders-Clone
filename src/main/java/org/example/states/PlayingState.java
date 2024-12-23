@@ -19,14 +19,14 @@ public class PlayingState implements GameState {
 
     @Override
     public void handleInput(KeyStroke key) {
-        controller.handleInput(key); // Delegate input to GameController
+        controller.handleInput(key);
     }
 
     @Override
     public void update() {
-        arena.update(); // Update arena state
+        arena.update();
         if (arena.isGameOver()) {
-            arena.setGameOver(true); // Reset arena state
+            arena.setGameOver(true);
         }
     }
 

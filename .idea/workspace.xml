@@ -5,26 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="21f4fce0-e1d5-464c-9864-512d3a3e19b6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterGroup.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/model/RemovableObject.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/GameController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/MenuController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/MenuController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/StateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/StateController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Arena.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Arena.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Asteroid.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Asteroid.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Block.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Block.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Bullet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Bullet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Entity.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Entity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Monster.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Monster.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterX.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterX.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterY.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterY.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterZ.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterZ.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Ship.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Ship.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/SpecialEnemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/SpecialEnemy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/states/GameOverState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/states/GameOverState.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/states/PlayingState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/states/PlayingState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/ArenaViewer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/AsteroidViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/AsteroidViewer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/BlockViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/BlockViewer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/BulletViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/BulletViewer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/GameViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/GameViewer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/AsteroidTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/model/AsteroidTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/BlockTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/model/BlockTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/MonsterTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/model/MonsterTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/ShipTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/model/ShipTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/SpecialEnemyTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/model/SpecialEnemyTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -97,6 +94,7 @@
     "Gradle.ShipTest.testUpdateBullets.executor": "Coverage",
     "Gradle.ShipTest.testUpdateBulletsMonsterBullet.executor": "Coverage",
     "Gradle.SpecialEnemyTest.executor": "Coverage",
+    "Gradle.SpecialEnemyTest.testHit.executor": "Coverage",
     "Gradle.SpecialEnemyTest.testHitOutsideRange.executor": "Coverage",
     "Gradle.SpecialEnemyTest.testUpdateInactiveEnemy.executor": "Coverage",
     "Gradle.Tests in 'org.example'.executor": "Coverage",
@@ -106,7 +104,7 @@
     "kotlin-language-version-configured": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Gradle.Tests in 'org.example.model'">
+  <component name="RunManager" selected="Gradle.SpecialEnemyTest.testHit">
     <configuration name="Game" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="org.example.Game" />
       <method v="2">
@@ -137,30 +135,6 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="ShipTest.testShoot" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;org.example.model.ShipTest.testShoot&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
     <configuration name="SpecialEnemyTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -175,6 +149,30 @@
             <option value=":test" />
             <option value="--tests" />
             <option value="&quot;org.example.model.SpecialEnemyTest&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="SpecialEnemyTest.testHit" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;org.example.model.SpecialEnemyTest.testHit&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -235,11 +233,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.SpecialEnemyTest.testHit" />
         <item itemvalue="Gradle.Tests in 'org.example.model'" />
         <item itemvalue="Gradle.ShipTest" />
         <item itemvalue="Gradle.SpecialEnemyTest" />
         <item itemvalue="Gradle.SpecialEnemyTest.testUpdateInactiveEnemy" />
-        <item itemvalue="Gradle.ShipTest.testShoot" />
       </list>
     </recent_temporary>
   </component>
@@ -276,12 +274,13 @@
     <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest.ic" NAME="ArenaTest Coverage Results" MODIFIED="1734969895099" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testChangeDirectionAtLeftBoundary.ic" NAME="AsteroidTest.testChangeDirectionAtLeftBoundary Coverage Results" MODIFIED="1734969139234" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest.ic" NAME="AsteroidTest Coverage Results" MODIFIED="1734969181227" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testHit.ic" NAME="SpecialEnemyTest.testHit Coverage Results" MODIFIED="1734973915805" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testUpdateInactiveEnemy.ic" NAME="SpecialEnemyTest.testUpdateInactiveEnemy Coverage Results" MODIFIED="1734972928567" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest.ic" NAME="ShipTest Coverage Results" MODIFIED="1734973482807" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$Tests_in__org_example_.ic" NAME="Tests in 'org.example' Coverage Results" MODIFIED="1734970245375" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testHit.ic" NAME="AsteroidTest.testHit Coverage Results" MODIFIED="1734972835603" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testMove.ic" NAME="MonsterTest.testMove Coverage Results" MODIFIED="1734967479595" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$Tests_in__org_example_model_.ic" NAME="Tests in 'org.example.model' Coverage Results" MODIFIED="1734973518178" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$Tests_in__org_example_model_.ic" NAME="Tests in 'org.example.model' Coverage Results" MODIFIED="1734973778385" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testUpdateMovingRight.ic" NAME="AsteroidTest.testUpdateMovingRight Coverage Results" MODIFIED="1734968822952" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$BulletTest_testMoveDown.ic" NAME="BulletTest.testMoveDown Coverage Results" MODIFIED="1734965884109" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest_testUpdateBullets.ic" NAME="ShipTest.testUpdateBullets Coverage Results" MODIFIED="1734965009202" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />

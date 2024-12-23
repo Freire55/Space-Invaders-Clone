@@ -40,12 +40,11 @@ public class Ship extends ArenaElement implements Entity{
     public void updateBullets() {
         bullets.forEach(bullet -> {
             if (bullet.getType() == Bullet.BulletType.SHIP) {
-                bullet.moveUp(); // Ship bullets move up
+                bullet.moveUp();
             } else if (bullet.getType() == Bullet.BulletType.MONSTER) {
-                bullet.moveDown(); // Monster bullets move down
+                bullet.moveDown();
             }
         });
-
 
         bullets.removeIf(b -> b.getPosition().getY() < 0 || b.getPosition().getY() >= 60);
     }
