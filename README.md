@@ -1,6 +1,6 @@
 ## LDTS_T04_G04 - SPACE INVADERS REBORN
 
-Space Invaders Reborn is a retro-style arcade shooter where players control a spaceship to fend off waves of enemies descending from above. The player must skillfully dodge enemy bullets, destroy incoming threats, and survive as long as possible to achieve a high score. The game features dynamic enemy patterns, a special enemy mechanic, and an intuitive GUI.
+Space Invaders Reborn is a retro-style arcade shooter where players control a spaceship to fend off waves of enemies descending from above. The player must skillfully dodge enemy bullets and survive as long as possible to achieve a high score. The game features dynamic enemy patterns, a special enemy mechanic, and an intuitive GUI.
 
 This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João Martins* (up...) and *Tomás Freire* (up...) for LDTS 2024-25.
 
