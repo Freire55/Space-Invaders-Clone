@@ -25,18 +25,14 @@ public class Game {
         this.stateController = stateController;
     }
 
-    /**
-     * Draws the current game state using the StateController.
-     */
+
     private void draw() throws IOException {
         gui.clear();
         stateController.render(gui.getScreen().newTextGraphics());
         gui.refresh();
     }
 
-    /**
-     * Handles player input and delegates it to the StateController.
-     */
+
     public void processInput(KeyStroke key) {
         if (key == null) return;
         stateController.handleInput(key);
@@ -45,9 +41,7 @@ public class Game {
         }
     }
 
-    /**
-     * Stops the game gracefully.
-     */
+
     public void stop() {
         running = false;
         try {
@@ -57,9 +51,7 @@ public class Game {
         }
     }
 
-    /**
-     * The main game loop.
-     */
+
     public void run() throws IOException {
         while (running) {
             long currentTime = System.nanoTime();
@@ -76,7 +68,6 @@ public class Game {
 
             draw();
 
-            // Add this line to break the loop during testing
             if (Boolean.getBoolean("testMode")) {
                 break;
             }
@@ -85,12 +76,10 @@ public class Game {
 
     public static void main(String[] args) {
         try {
-            // Initialize dependencies
             TerminalGUI gui = new TerminalGUI(140, 60);
             Arena arena = new Arena(140, 60);
             StateController stateController = new StateController(new MenuState(140, 60));
 
-            // Pass dependencies to Game constructor
             Game game = new Game(gui, arena, stateController);
             game.run();
         } catch (IOException e) {
