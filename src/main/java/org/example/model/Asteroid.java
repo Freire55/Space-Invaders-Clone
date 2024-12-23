@@ -2,8 +2,6 @@ package org.example.model;
 
 import org.example.utils.Position;
 
-import java.util.List;
-
 public class Asteroid extends ArenaElement implements MovingObstacle {
     private boolean movingRight;
     private int speed;
