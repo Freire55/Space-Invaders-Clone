@@ -3,7 +3,7 @@ package org.example.states;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import org.example.controller.GameOverController;
-import org.example.viewer.GameOverViewer;
+import org.example.viewer.gameover.GameOverViewer;
 import org.example.model.Arena;
 
 import java.io.IOException;

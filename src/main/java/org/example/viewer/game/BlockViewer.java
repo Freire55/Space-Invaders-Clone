@@ -1,4 +1,4 @@
-package org.example.viewer;
+package org.example.viewer.game;
 
 import org.example.model.Block;
 import com.googlecode.lanterna.graphics.TextGraphics;

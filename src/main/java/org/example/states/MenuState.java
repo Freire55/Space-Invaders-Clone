@@ -1,7 +1,7 @@
 package org.example.states;
 
 import org.example.controller.MenuController;
-import org.example.viewer.MenuViewer;
+import org.example.viewer.menu.MenuViewer;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.graphics.TextGraphics;
 

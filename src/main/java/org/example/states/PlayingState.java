@@ -2,7 +2,7 @@ package org.example.states;
 
 import org.example.model.Arena;
 import org.example.controller.GameController;
-import org.example.viewer.ArenaViewer;
+import org.example.viewer.game.ArenaViewer;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.graphics.TextGraphics;
 

@@ -1,12 +1,13 @@
-package org.example.viewer;
+package org.example.viewer.game;
 
 import org.example.model.*;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
+import org.example.viewer.Viewer;
 
-public class ArenaViewer {
+public class ArenaViewer implements Viewer {
     private final Arena arena;
     private final BlockViewer blockViewer;
     private final MonsterViewer monsterViewer;
@@ -25,6 +26,7 @@ public class ArenaViewer {
         this.shipViewer = new ShipViewer();
     }
 
+    @Override
     public void draw(TextGraphics graphics) {
         // Clear the arena background
         graphics.setBackgroundColor(TextColor.Factory.fromString("#111111"));
