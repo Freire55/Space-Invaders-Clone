@@ -26,6 +26,7 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
 ### Planned Features
 - **Power-up System** - If the player destroys the Special Enemy, the ship either becomes quicker, shoot faster or gain a temporary shield.
 - **Arena Selection** - Allow the player to select different arenas with varying obstacle and monster positioning.
+- **Pause State** - Player can pause the game.
 
 <p align="center" justify="center"> <img src="images/mockups/powerup.png"/> </p> <p align="center"> <b><i>Fig 4. Power-up System</i></b> </p>
 <p align="center" justify="center"> <img src="images/mockups/arenaselection.png"/> </p> <p align="center"> <b><i>Fig 5. Arena Selection</i></b> </p>
@@ -55,9 +56,9 @@ This clear separation allowed flexibility in updating rendering logic and improv
 **Implementation:**
 
 The following UML diagram illustrates how the roles of the MVC pattern were mapped to the concrete design classes:
- - Model: Monster, Bullet, Ship, and other game elements. These classes handle game-specific logic like movement, collision detection, and state management. Example: Monster.java
- - View: MonsterViewer, BulletViewer, ArenaViewer. These classes are responsible for rendering the corresponding model elements on the screen. Example: MonsterViewer.java
- - Controller: GameController, GameOverController, MenuController, and others. These handle user input and update the model appropriately. Example: GameController.java
+ - Model: Monster, Bullet, Ship, and other game elements. These classes handle game-specific logic like movement, collision detection, and state management. Example: [Monster Class](src/main/java/org/example/model/Monster.java)
+ - View: MonsterViewer, BulletViewer, ArenaViewer. These classes are responsible for rendering the corresponding model elements on the screen. Example: [MonsterViewer Class](src/main/java/org/example/viewer/game/MonsterViewer.java)
+ - Controller: GameController, GameOverController, MenuController, and others. These handle user input and update the model appropriately. Example: [GameController Class](src/main/java/org/example/controller/GameController.java)
 
 The key associations between these layers:
  - The Viewer classes observe the Model classes to render the current state.
@@ -100,11 +101,12 @@ The following UML diagram illustrates the roles and their mapping to the applica
  - Concrete States: MenuState, PlayingState, and GameOverState, implementing state-specific behavior.
 
 Relevant code links:
- - Game.java
- - GameState.java
- - MenuState.java
- - PlayingState.java
- - GameOverState.java
+
+ - [Game Class](src/main/java/org/example/Game.java)
+ - [GameState Class](src/main/java/org/example/states/GameState.java)
+ - [MenuState Class](src/main/java/org/example/states/MenuState.java)
+ - [PlayingState Class](src/main/java/org/example/states/PlayingState.java)
+ - [GameOverState Class](src/main/java/org/example/states/GameOverState.java)
 
 <p align="center" justify="center"> <img src="images/UML/StateDP.png"/> </p> <p align="center"> <b><i>Fig 7. State Design Pattern</i></b> </p>
 
@@ -140,9 +142,9 @@ The following UML diagram illustrates how the pattern roles were mapped:
  - Concrete Classes: Monster, Ship, Bullet, Block, and others, inheriting from ArenaElement.
 
 Relevant code links:
- - ArenaElement.java
- - Monster.java
- - Bullet.java
+ - [ArenaElement Abstract Class](src/main/java/org/example/model/ArenaElement.java)
+ - [Monster Class](src/main/java/org/example/model/Monster.java)
+ - [Bullet Class](src/main/java/org/example/model/Bullet.java)
 
 <p align="center" justify="center"> <img src="images/UML/TemplateDP.png"/> </p> <p align="center"> <b><i>Fig 8. State Design Pattern</i></b> </p>
 
@@ -175,9 +177,9 @@ The following UML diagram illustrates the design:
  - Interfaces: Entity, MovingObstacle, and Enemy to define common contracts.
 
 Relevant code links:
- - Monster.java
- - MonsterX.java
- - Entity.java
+ - [Monster Class](src/main/java/org/example/model/Monster.java)
+ - [MonsterX Class](src/main/java/org/example/model/MonsterX.java)
+ - [Entity Interface](src/main/java/org/example/model/Entity.java)
 
 <p align="center" justify="center"> <img src="images/UML/CompositionDP.png"/> </p> <p align="center"> <b><i>Fig 9. State Design Pattern</i></b> </p>
 
@@ -209,6 +211,6 @@ Mutation Testing Report
 The project was a collaborative effort, with significant contributions from all team members.
  - Duarte Bragança: 
  - João Martins:
- - Tomás Freire
+ - Tomás Freire:
 
 
