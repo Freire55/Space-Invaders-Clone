@@ -26,6 +26,7 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
 ### Planned Features
 - **Power-up System** - If the player destroys the Special Enemy, the ship either becomes quicker, shoot faster or gain a temporary shield.
 - **Arena Selection** - Allow the player to select different arenas with varying obstacle and monster positioning.
+- **Pause State** - Player can pause the game.
 
 <p align="center" justify="center"> <img src="images/mockups/powerup.png"/> </p> <p align="center"> <b><i>Fig 4. Power-up System</i></b> </p>
 <p align="center" justify="center"> <img src="images/mockups/arenaselection.png"/> </p> <p align="center"> <b><i>Fig 5. Arena Selection</i></b> </p>
@@ -102,10 +103,10 @@ The following UML diagram illustrates the roles and their mapping to the applica
 Relevant code links:
 
  - [Game Class](src/main/java/org/example/Game.java)
- - [GameState Class](GameState.java)
- - [MenuState Class](MenuState.java)
- - [PlayingState Class](PlayingState.java)
- - [GameOverState Class](GameOverState.java)
+ - [GameState Class](src/main/java/org/example/states/GameState.java)
+ - [MenuState Class](src/main/java/org/example/states/MenuState.java)
+ - [PlayingState Class](src/main/java/org/example/states/PlayingState.java)
+ - [GameOverState Class](src/main/java/org/example/states/GameOverState.java)
 
 <p align="center" justify="center"> <img src="images/UML/StateDP.png"/> </p> <p align="center"> <b><i>Fig 7. State Design Pattern</i></b> </p>
 
