@@ -58,7 +58,7 @@ public class Arena {
 
     public void monstersShootRandomly() {
         for (Monster monster : monsters) {
-            if (Math.random() < 0.001) {
+            if (Math.random() < 0.0012) {
                 monsterBullets.add(new Bullet(new Position(monster.getPosition().getX(), monster.getPosition().getY() + 1), Bullet.BulletType.MONSTER));
             }
         }

@@ -46,7 +46,7 @@ public class Ship extends ArenaElement implements Entity{
             }
         });
 
-        // Remove bullets that are out of bounds
+
         bullets.removeIf(b -> b.getPosition().getY() < 0 || b.getPosition().getY() >= 60);
     }
 

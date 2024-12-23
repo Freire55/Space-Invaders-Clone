@@ -4,6 +4,6 @@ import org.example.utils.Position;
 
 public class MonsterX extends Monster {
     public MonsterX(Position position) {
-        super(position, 10); // Example: MonsterX gives 10 points
+        super(position, 40); // Example: MonsterX gives 10 points
     }
 }
