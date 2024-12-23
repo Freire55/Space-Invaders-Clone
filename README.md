@@ -15,7 +15,7 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
  - **Blocks** - Four blocks are present in the Arena allowing the player to shield themselves from the monsters bullets.
  - **Asteroids** - Four asteroids traverse the screen horizontally with different speeds. They are indestructable and block the player bullets but not the monsters bullets making it harder for the player to hit the enemies.
  - **Score and Lives System** - Players earn points by destroying enemies and lose lives when hit by enemy bullets.
- - **Respawn** - Enemies respawn always when all are destroyed. The game only ends when the player loses 3 lives.
+ - **Respawn** - Enemies always respawn when all are destroyed. The game only ends when the player loses 3 lives.
 
 <p align="center" justify="center"> <img src="images/screenshots/monsters.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters</i></b> </p>
 
