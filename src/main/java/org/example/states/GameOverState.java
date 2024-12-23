@@ -15,7 +15,7 @@ public class GameOverState implements GameState {
     private boolean restartGame = false;
 
     public GameOverState(Arena arena) {
-        this.arena = arena; // Store the arena instance
+        this.arena = arena;
         this.controller = new GameOverController(arena);
         this.viewer = new GameOverViewer();
     }

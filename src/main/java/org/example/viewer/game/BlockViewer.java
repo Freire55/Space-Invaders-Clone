@@ -7,7 +7,7 @@ import com.googlecode.lanterna.TerminalPosition;
 
 public class BlockViewer {
     public void draw(Block block, TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#00FF00")); // Green color for blocks
+        graphics.setForegroundColor(TextColor.Factory.fromString("#00FF00")); //Green
 
         String[] lines = block.getLines();
         int startX = block.getPosition().getX();

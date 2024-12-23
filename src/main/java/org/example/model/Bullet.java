@@ -40,7 +40,6 @@ public class Bullet extends ArenaElement implements Entity, RemovableObject<Bull
         bullets.remove(this);
     }
 
-    // Getters and Setters
 
     public BulletType getType() {
         return type;

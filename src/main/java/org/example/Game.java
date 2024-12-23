@@ -15,7 +15,7 @@ public class Game {
     private final TerminalGUI gui;
     private final Arena arena;
     private final StateController stateController;
-    private boolean running = true; // Control flag for the game loop
+    private boolean running = true;
     private long lastUpdateTime = System.nanoTime();
     private static final long UPDATE_INTERVAL = 100_000_000L;
 
@@ -23,7 +23,7 @@ public class Game {
     public Game() throws IOException {
         this.gui = new TerminalGUI(140, 60);
         this.arena = new Arena(140, 60);
-        this.stateController = new StateController(new MenuState(140, 60)); // Start in MenuState
+        this.stateController = new StateController(new MenuState(140, 60));
     }
 
     /**

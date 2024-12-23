@@ -78,11 +78,10 @@ public class SpecialEnemy implements Enemy, RemovableObject<Enemy> {
         return points;
     }
 
-    // Update position based on movement
     @Override
     public void update(int ArenaWidth) {
         if (!active && ++monsterSCounter >= monsterSAppearInterval) {
-            boolean startFromLeft = Math.random() < 0.5; // Randomly choose side
+            boolean startFromLeft = Math.random() < 0.5;
             int startX = startFromLeft ? 0 : ArenaWidth - 1;
             this.activate(startX, startFromLeft);
 

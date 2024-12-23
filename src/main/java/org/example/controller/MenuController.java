@@ -12,9 +12,9 @@ public class MenuController {
 
         if (key.getKeyType() == KeyType.Character) {
             if (key.getCharacter() == '1') {
-                startGame = true; // Start game flag set
+                startGame = true;
             } else if (key.getCharacter() == 'q') {
-                quitGame = true; // Quit game flag set
+                quitGame = true;
             }
         }
     }
