@@ -52,15 +52,24 @@ public class SpecialEnemy implements Enemy, RemovableObject<Enemy> {
 
     @Override
     public boolean hit(Bullet bullet) {
-        int bulletX = bullet.getPosition().getX();
-        int bulletY = bullet.getPosition().getY();
+        Position bulletPos = bullet.getPosition();
+        Position monsterPos = this.getPosition();
 
-        if ((position.getX() <= bulletX && bulletX <= position.getX() + 1) &&
-                (position.getY() <= bulletY && bulletY <= position.getY() + 1)) {
-            setPosition(new Position(-5, 5));
-            active = false; // Deactivate after being hit
+        if (bulletPos.getX() == monsterPos.getX() && bulletPos.getY() == monsterPos.getY()) {
+            active = false;
             return true;
         }
+
+        if (bullet.getPreviousPosition() != null) {
+            int startY = Math.min(bullet.getPreviousPosition().getY(), bulletPos.getY());
+            int endY = Math.max(bullet.getPreviousPosition().getY(), bulletPos.getY());
+
+            if (bulletPos.getX() == monsterPos.getX() && monsterPos.getY() >= startY && monsterPos.getY() <= endY) {
+                active = false;
+                return true;
+            }
+        }
+
         return false;
     }
 
