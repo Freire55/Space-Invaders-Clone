@@ -200,7 +200,6 @@ Liabilities:
 
 ### Testing
 Coverage Report
- - Test Coverage: (falta percentagem)
 
 <p align="center" justify="center"> <img src="images/screenshots/testingCoverage.png"/> </p> <p align="center"> <b><i>Fig 10. Test coverage screenshot</i></b> </p>
 
