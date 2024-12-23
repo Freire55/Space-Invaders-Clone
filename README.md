@@ -101,7 +101,7 @@ The following UML diagram illustrates the roles and their mapping to the applica
 
 Relevant code links:
 
- - [Game Class](Game.java)
+ - [Game Class](src/main/java/org/example/Game.java)
  - [GameState Class](GameState.java)
  - [MenuState Class](MenuState.java)
  - [PlayingState Class](PlayingState.java)
