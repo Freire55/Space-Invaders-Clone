@@ -14,16 +14,12 @@ public class Arena {
     private final List<Block> blocks;
     private final List<Asteroid> asteroids;
     private final List<Bullet> monsterBullets;
-    private final List<Enemy> enemies;
 
     private Ship ship;
     private SpecialEnemy specialEnemy;
     private boolean gameOver = false;
 
-    private int monsterSCounter = 0;
-    private int monsterSAppearInterval;
-    private static final int MIN_MONSTER_S_INTERVAL = 100;
-    private static final int MAX_MONSTER_S_INTERVAL = 300;
+
 
 
     public Arena(int cols, int rows) {
@@ -34,7 +30,6 @@ public class Arena {
         this.ship = new Ship(new Position(cols / 2, rows - 2), 3);
         this.blocks = new ArrayList<>();
         this.monsterBullets = new ArrayList<>();
-        this.enemies = new ArrayList<>();
         this.specialEnemy = new SpecialEnemy();
         this.asteroids = new ArrayList<>();
         this.monsterGroup = new MonsterGroup(cols);
@@ -43,7 +38,6 @@ public class Arena {
         initializeMonsters();
         initializeMovingObstacles();
 
-        monsterSAppearInterval = MIN_MONSTER_S_INTERVAL + (int)(Math.random() * (MAX_MONSTER_S_INTERVAL - MIN_MONSTER_S_INTERVAL));
     }
 
     private void initializeBlocks() {
@@ -75,8 +69,6 @@ public class Arena {
 
 
         specialEnemy = new SpecialEnemy();
-        enemies.addAll(monsterGroup.getMonsters());
-        enemies.add(specialEnemy);
     }
 
     private void initializeMovingObstacles() {
@@ -108,28 +100,6 @@ public class Arena {
         }
     }
 
-
-
-
-    private boolean isBulletCollidingWithMonster(Bullet bullet, Monster monster) {
-        Position bulletPos = bullet.getPosition();
-        Position monsterPos = monster.getPosition();
-
-        if (bulletPos.getX() == monsterPos.getX() && bulletPos.getY() == monsterPos.getY()) {
-            return true;
-        }
-
-        if (bullet.getPreviousPosition() != null) {
-            int startY = Math.min(bullet.getPreviousPosition().getY(), bulletPos.getY());
-            int endY = Math.max(bullet.getPreviousPosition().getY(), bulletPos.getY());
-
-            if (bulletPos.getX() == monsterPos.getX() && monsterPos.getY() >= startY && monsterPos.getY() <= endY) {
-                return true;
-            }
-        }
-
-        return false;
-    }
 
     public void checkCollisions() {
         List<Bullet> bulletsToRemove = new ArrayList<>();
