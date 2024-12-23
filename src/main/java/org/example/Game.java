@@ -26,9 +26,6 @@ public class Game {
         this.stateController = new StateController(new MenuState(140, 60));
     }
 
-    /**
-     * Draws the current game state using the StateController.
-     */
     private void draw() throws IOException {
         gui.clear();
         stateController.render(gui.getScreen().newTextGraphics());
@@ -46,9 +43,6 @@ public class Game {
         }
     }
 
-    /**
-     * Stops the game gracefully.
-     */
     private void stop() {
         running = false;
         try {
@@ -58,9 +52,7 @@ public class Game {
         }
     }
 
-    /**
-     * The main game loop.
-     */
+
     public void run() throws IOException {
         while (running) {
             long currentTime = System.nanoTime();
