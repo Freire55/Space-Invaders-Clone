@@ -139,7 +139,7 @@ public class Arena {
 
         for (Bullet bullet : ship.getBullets()) {
             for (Block block : blocks) {
-                if (block.hit(bullet.getPosition().getX(), bullet.getPosition().getY())) {
+                if (block.hit(bullet)) {
                     bulletsToRemove.add(bullet);
                     if (block.isEmpty()) {
                         blocksToRemove.add(block);
@@ -149,7 +149,7 @@ public class Arena {
             }
 
             for (Monster monster : monsterGroup.getMonsters()) {
-                if (isBulletCollidingWithMonster(bullet, monster)) {
+                if (monster.hit(bullet)) {
                     bulletsToRemove.add(bullet);
                     monsterGroup.removeMonster(monster);
                     increaseScore(monster);
@@ -165,7 +165,7 @@ public class Arena {
                 }
             }
 
-            if (specialEnemy.isActive() && specialEnemy.hit(bullet.getPosition().getX(), bullet.getPosition().getY())) {
+            if (specialEnemy.isActive() && specialEnemy.hit(bullet)) {
                 bulletsToRemove.add(bullet);
                 increaseScore(specialEnemy);
             }
@@ -182,7 +182,7 @@ public class Arena {
 
         for (Bullet monsterBullet : monsterBullets) {
             for (Block block : blocks) {
-                if (block.hit(monsterBullet.getPosition().getX(), monsterBullet.getPosition().getY())) {
+                if (block.hit(monsterBullet)) {
                     monsterBulletToRemove.add(monsterBullet);
                     if (block.isEmpty()) {
                         blocksToRemove.add(block);
@@ -191,7 +191,7 @@ public class Arena {
                 }
             }
 
-            if (ship.hit(monsterBullet.getPosition().getX(), monsterBullet.getPosition().getY())) {
+            if (ship.hit(monsterBullet)) {
                 ship.takeDamage();
                 monsterBulletToRemove.add(monsterBullet);
                 if (!ship.isAlive()) {

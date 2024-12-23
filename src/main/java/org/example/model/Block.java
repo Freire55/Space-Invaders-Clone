@@ -18,7 +18,10 @@ public class Block extends ArenaElement implements Entity {
     }
 
     @Override
-    public boolean hit(int bulletX, int bulletY) {
+    public boolean hit(Bullet bullet) {
+        int bulletX = bullet.getPosition().getX();
+        int bulletY = bullet.getPosition().getY();
+
         int relativeX = bulletX - this.getPosition().getX();
         int relativeY = bulletY - this.getPosition().getY();
 

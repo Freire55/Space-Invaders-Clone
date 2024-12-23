@@ -29,7 +29,9 @@ public class Asteroid extends ArenaElement implements MovingObstacle{
     }
 
     @Override
-    public boolean hit(int bulletX, int bulletY) {
+    public boolean hit(Bullet bullet) {
+        int bulletX = bullet.getPosition().getX();
+        int bulletY = bullet.getPosition().getY();
         return (this.getPosition().getX() == bulletX && this.getPosition().getY() == bulletY+1);
     }
 }

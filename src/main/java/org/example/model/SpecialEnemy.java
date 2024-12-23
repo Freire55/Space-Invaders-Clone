@@ -50,7 +50,10 @@ public class SpecialEnemy implements Enemy {
     }
 
     @Override
-    public boolean hit(int bulletX, int bulletY) {
+    public boolean hit(Bullet bullet) {
+        int bulletX = bullet.getPosition().getX();
+        int bulletY = bullet.getPosition().getY();
+
         if ((position.getX() <= bulletX && bulletX <= position.getX() + 1) &&
                 (position.getY() <= bulletY && bulletY <= position.getY() + 1)) {
             setPosition(new Position(-5, 5));

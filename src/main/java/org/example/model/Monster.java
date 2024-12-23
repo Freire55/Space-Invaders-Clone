@@ -28,8 +28,25 @@ public abstract class Monster extends ArenaElement implements Enemy {
         return new Bullet(new Position(this.getPosition().getX(), this.getPosition().getY() + 1), Bullet.BulletType.MONSTER);
     }
 
+
     @Override
-    public boolean hit(int bulletX, int bulletY) {
-        return (this.getPosition().getX() == bulletX && this.getPosition().getY() == bulletY+1);
+    public boolean hit(Bullet bullet) {
+        Position bulletPos = bullet.getPosition();
+        Position monsterPos = this.getPosition();
+
+        if (bulletPos.getX() == monsterPos.getX() && bulletPos.getY() == monsterPos.getY()) {
+            return true;
+        }
+
+        if (bullet.getPreviousPosition() != null) {
+            int startY = Math.min(bullet.getPreviousPosition().getY(), bulletPos.getY());
+            int endY = Math.max(bullet.getPreviousPosition().getY(), bulletPos.getY());
+
+            if (bulletPos.getX() == monsterPos.getX() && monsterPos.getY() >= startY && monsterPos.getY() <= endY) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
