@@ -21,9 +21,7 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
 
 <p align="center" justify="center"> <img src="images/screenshots/monstersAndSpecialEnemy.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters (X, Y and Z) and Special Enemy S</i></b> </p>
 
-<p align="center" justify="center"> <img src="images/screenshots/specialEnemy.png"/> </p> <p align="center"> <b><i>Fig 2. Special Enemy</i></b> </p>
-
-<p align="center" justify="center"> <img src="images/screenshots/scoreLives.png"/> </p> <p align="center"> <b><i>Fig 2. Score and Lives System</i></b> </p>
+<p align="center" justify="center"> <img src="images/screenshots/pointsAndLives.png"/> </p> <p align="center"> <b><i>Fig 2. Score and Lives system</i></b> </p>
 
 ### Planned Features
 - **Power-up System** - If the player destroys the Special Enemy, the ship either becomes quicker, shoot faster or gain a temporary shield.
