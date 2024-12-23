@@ -43,7 +43,5 @@ public class GameController {
 
     public void update() {
         arena.update();
-        arena.updateMonsters();
-        arena.monstersShootRandomly();
     }
 }

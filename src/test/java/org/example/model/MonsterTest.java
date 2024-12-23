@@ -47,10 +47,10 @@ class MonsterTest {
         when(position.getX()).thenReturn(5);
         when(position.getY()).thenReturn(5);
 
-        boolean hit = monster.hit(5, 4);
+        boolean hit = monster.hit(new Bullet(new Position(5, 5), Bullet.BulletType.SHIP));
         assertTrue(hit);
 
-        hit = monster.hit(5, 7);
+        hit = monster.hit(new Bullet(new Position(6,7), Bullet.BulletType.SHIP));
         assertFalse(hit);
     }
 }

@@ -56,10 +56,10 @@ class AsteroidTest {
     @Test
     void testHit() {
         asteroid = new Asteroid(position, true, 2);
-        boolean hit = asteroid.hit(5, 4);
+        boolean hit = asteroid.hit(new Bullet(new Position(5, 5), Bullet.BulletType.MONSTER));
         assertTrue(hit);
 
-        hit = asteroid.hit(6, 6);
+        hit = asteroid.hit(new Bullet(new Position(6, 6), Bullet.BulletType.MONSTER));
         assertFalse(hit);
     }
 }

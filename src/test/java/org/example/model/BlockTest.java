@@ -34,15 +34,15 @@ class BlockTest {
 
     @Test
     void testHitOnBlock() {
-        boolean hit = block.hit(5, 5);
+        boolean hit = block.hit(new Bullet(new Position(5,5), Bullet.BulletType.SHIP));
         assertTrue(hit);
         assertEquals("░████████", block.getLines()[0]);
 
-        hit = block.hit(6, 7);
+        hit = block.hit(new Bullet(new Position(6,7), Bullet.BulletType.SHIP));
         assertTrue(hit);
         assertEquals("█░█   ███", block.getLines()[2]);
 
-        hit = block.hit(10, 10);
+        hit = block.hit(new Bullet(new Position(10,10), Bullet.BulletType.SHIP));
         assertFalse(hit);
     }
 
@@ -60,7 +60,7 @@ class BlockTest {
 
 
         for (int[] position : hitPositions) {
-            block.hit(position[0], position[1]);
+            block.hit(new Bullet(new Position(position[0],position[1]), Bullet.BulletType.SHIP));
         }
 
         assertTrue(block.isEmpty());
@@ -68,9 +68,9 @@ class BlockTest {
 
     @Test
     void testHitOnAlreadyHitBlock() {
-        block.hit(5, 5);
+        block.hit(new Bullet(new Position(5,5), Bullet.BulletType.SHIP));
 
-        boolean hitAgain = block.hit(5, 5);
+        boolean hitAgain = block.hit(new Bullet(new Position(5,5), Bullet.BulletType.SHIP));
 
         assertTrue(hitAgain);
         assertEquals(" ████████", block.getLines()[0]);
@@ -78,6 +78,6 @@ class BlockTest {
 
     @Test
     void testHitOutOfBlockBounds() {
-        boolean hit = block.hit(20, 20);
+        boolean hit = block.hit(new Bullet(new Position(20,20), Bullet.BulletType.MONSTER));
     }
 }

@@ -38,12 +38,12 @@ class SpecialEnemyTest {
     void testHit() {
         specialEnemy.activate(5, true);
 
-        boolean hit = specialEnemy.hit(5, 5);
+        boolean hit = specialEnemy.hit(new Bullet(new Position(5,5), Bullet.BulletType.SHIP));
         assertTrue(hit);
         assertFalse(specialEnemy.isActive());
         assertEquals(-5, specialEnemy.getPosition().getX());
 
-        hit = specialEnemy.hit(10, 5);
+        hit = specialEnemy.hit(new Bullet(new Position(10,7), Bullet.BulletType.SHIP));
         assertFalse(hit);
     }
 
@@ -86,7 +86,7 @@ class SpecialEnemyTest {
         specialEnemy.update(140);
         specialEnemy.update(140);
         assertEquals(11, specialEnemy.getPosition().getX());
-        specialEnemy.hit(11, 5);
+        specialEnemy.hit(new Bullet(new Position(11,5), Bullet.BulletType.SHIP));
 
         specialEnemy.update(140);
         assertEquals(-5, specialEnemy.getPosition().getX());
@@ -96,7 +96,7 @@ class SpecialEnemyTest {
     void testHitOutsideRange() {
         specialEnemy.activate(10, true);
 
-        boolean hit = specialEnemy.hit(12, 12);
+        boolean hit = specialEnemy.hit(new Bullet(new Position(12,12), Bullet.BulletType.SHIP));
         assertFalse(hit);
         assertTrue(specialEnemy.isActive());
     }

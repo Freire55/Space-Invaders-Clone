@@ -97,8 +97,8 @@ class ShipTest {
         ship.getPosition().setX(10);
         ship.getPosition().setY(50);
 
-        assertTrue(ship.hit(10, 50));
-        assertFalse(ship.hit(0, 0));
+        assertTrue(ship.hit(new Bullet(new Position(10,50), Bullet.BulletType.MONSTER)));
+        assertFalse(ship.hit(new Bullet(new Position(0,0), Bullet.BulletType.MONSTER)));
     }
 
     @Test
