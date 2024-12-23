@@ -24,10 +24,7 @@ public class Arena {
     private int monsterSAppearInterval;
     private static final int MIN_MONSTER_S_INTERVAL = 100;
     private static final int MAX_MONSTER_S_INTERVAL = 300;
-    private int monsterMoveCounter = 0;
-    private static final int MONSTER_MOVE_DELAY = 10;
-    private boolean monstersMovingRight = true;
-    private int monsterStep = 1;
+
 
     public Arena(int cols, int rows) {
         this.cols = cols;
@@ -104,7 +101,7 @@ public class Arena {
         if (ship.getLives() <= 0) gameOver = true;
 
 
-        updateSpecialEnemy();
+        specialEnemy.update(cols);
 
         for (Asteroid asteroid : asteroids) {
             asteroid.update(cols);
@@ -113,20 +110,6 @@ public class Arena {
 
 
 
-    private void updateSpecialEnemy() {
-        if (!specialEnemy.isActive() && ++monsterSCounter >= monsterSAppearInterval) {
-            boolean startFromLeft = Math.random() < 0.5; // Randomly choose side
-            int startX = startFromLeft ? 0 : cols - 1;
-            specialEnemy.activate(startX, startFromLeft);
-
-            // Reset counter and set a new random interval
-            monsterSCounter = 0;
-            monsterSAppearInterval = MIN_MONSTER_S_INTERVAL +
-                    (int)(Math.random() * (MAX_MONSTER_S_INTERVAL - MIN_MONSTER_S_INTERVAL));
-        }
-
-        specialEnemy.update(cols);
-    }
 
     private boolean isBulletCollidingWithMonster(Bullet bullet, Monster monster) {
         Position bulletPos = bullet.getPosition();
@@ -166,7 +149,7 @@ public class Arena {
             }
 
             for (Monster monster : monsterGroup.getMonsters()) {
-                if (monster.hit(bullet.getPosition().getX(), bullet.getPosition().getY() + 1)) {
+                if (isBulletCollidingWithMonster(bullet, monster)) {
                     bulletsToRemove.add(bullet);
                     monsterGroup.removeMonster(monster);
                     increaseScore(monster);
