@@ -1,13 +1,202 @@
-Features:
-  - Players can shoot, dodge, and hide behind destructible blocks while fighting waves of the monsters.
-  - Monsters can shoot bullets randomly.
+## LDTS_T04_G04 - SPACE INVADERS REBORN
 
-Current problems:
-  - The Arena class currently handles a wide range of responsibilities, such as managing monsters, blocks, the ship, and bullets. This tight coupling makes the code harder to maintain or expand since changes to one component can easily ripple through the rest of the system. we plan to break it into specialized components as the game grows.
+Space Invaders Reborn is a retro-style arcade shooter where players control a spaceship to fend off waves of enemies descending from above. The player must skillfully dodge enemy bullets, destroy incoming threats, and survive as long as possible to achieve a high score. The game features dynamic enemy patterns, a special enemy mechanic, and an intuitive GUI.
 
-Design Patterns in use:
-  - Composite Pattern for Monsters
-      - The Monster class hierarchy provides a shared structure for all monsters, with the potential for unique behaviors in each subclass (for now the only thing that differs from the monsters are the display). However, if these subclasses don’t evolve to have meaningful differences, they might add unnecessary complexity. Alternatively, we could shift to a single Monster class with behavior defined dynamically.
-  - Potential for Observer Pattern
-      - Although not implemented yet, we’re considering an observer pattern for managing bullets. For instance, when the Ship or a Monster shoots, it could notify a centralized system to handle bullet creation, reducing dependencies between classes. Implementing this pattern would reduce Arena's responsibility and improve the decoupling of entities. However, it might add complexity in terms of managing event subscriptions and notifications.
+This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João Martins* (up...) and *Tomás Freire* (up...) for LDTS 2024-25.
+
+### Implemented Features
+
+ - **Main Menu and Game States** - The game features a Main Menu, Playing State, and Game Over State, implemented using the State Pattern.
+ - **Player Controls** - The player can move the spaceship left and right and shoot bullets to destroy enemies.
+ - **Enemy Patterns** - Enemies move in predefined patterns, with special enemy types that behave uniquely.
+ - **Collision Detection** - Bullets collide with enemies, obstacles, and each other.
+ - **Special Enemy Mechanic** - Occasionally, a Special Enemy spawns, moving faster across the screen and offering higher points.
+ - **Score and Lives System** - Players earn points by destroying enemies and lose lives when hit by enemy bullets.
+ - **Dynamic Difficulty Adjustment** - Enemy spawn patterns and bullet speeds adapt as the game progresses.
+
+### Planned Features
+
+Introduce a power-up system
+
+### Design
+
+#### SEPARATING VIEW AND LOGIC FOR GAME ELEMENTS
+
+**Problem in Context:**
+
+Before implementing the design pattern, the rendering logic for game elements such as Monster, Ship, and Bullet was mixed with their behavior and state logic. This resulted in the following issues:
+ - The Single Responsibility Principle was violated, as classes like Monster were responsible for both tracking their state (e.g., position, health) and rendering themselves on the screen.
+ - If we were to change the rendering method in the future (e.g., switching from Lanterna to another library), it would require modifying the core game logic, increasing the risk of introducing bugs.
+ - Testing was difficult, as visual behavior was tightly coupled to game state.
+   
+For example, the initial implementation of Monster included methods to both determine its position in the arena and directly display it on the screen. This made it challenging to update rendering logic without affecting gameplay logic.
+
+**The Pattern:**
+
+The Model-View-Controller (MVC) pattern was applied. This pattern was selected because it separates the concerns of state management (Model), rendering (View), and user input handling (Controller). It fit the existing design context by:
+ - Keeping the model classes like Monster and Bullet focused solely on maintaining their state and behavior.
+ - Delegating the rendering logic to corresponding Viewer classes such as MonsterViewer and BulletViewer.
+ - Centralizing input handling and game state transitions in Controller classes.
+
+This clear separation allowed flexibility in updating rendering logic and improved maintainability and testability.
+
+**Implementation:**
+
+The following UML diagram illustrates how the roles of the MVC pattern were mapped to the concrete design classes:
+ - Model: Monster, Bullet, Ship, and other game elements. These classes handle game-specific logic like movement, collision detection, and state management. Example: Monster.java
+ - View: MonsterViewer, BulletViewer, ArenaViewer. These classes are responsible for rendering the corresponding model elements on the screen. Example: MonsterViewer.java
+ - Controller: GameController, GameOverController, MenuController, and others. These handle user input and update the model appropriately. Example: GameController.java
+
+The key associations between these layers:
+ - The Viewer classes observe the Model classes to render the current state.
+ - The Controller classes manipulate the Model classes in response to user inputs.
+
+<p align="center" justify="center"> <img src="images/UML/MVC.png"/> </p> <p align="center"> <b><i>Fig 1. Model, Controller, and Viewer design pattern</i></b> </p>
+
+**Consequences:**
+The adoption of the MVC pattern had the following benefits:
+ - Improved Separation of Concerns: Each class has a clear and singular responsibility, aligning with the Single Responsibility Principle.
+ - Ease of Updates: Changing the rendering logic (e.g., adopting a new graphics library) now requires modifying only the View layer, leaving the Model and Controller untouched.
+ - Testability: Unit testing of game logic became easier because the Model classes are independent of rendering and input handling.
+ - Scalability: Adding new game elements, such as a SpecialEnemy, requires creating a new model and viewer class without affecting other layers.
+
+The downside was an increase in the number of classes and a slight overhead in managing their interactions. However, this trade-off was acceptable given the substantial improvements in maintainability and flexibility.
+
+
+#### SEPARATING GAME STATES FOR MENU, PLAYING, AND GAME OVER
+
+**Problem in Context:**
+
+Initially, the game logic for handling menu navigation, gameplay, and game-over screens was implemented in a single class. This approach led to:
+ - Again, a violation of the Single Responsibility Principle, as one class handled multiple distinct states.
+ - Complex and hard-to-maintain code with long if-else or switch statements to manage transitions and state-specific behavior.
+ - Difficulty in extending functionality, such as adding a pause state or other game modes.
+
+For example, the original implementation used a GameState variable with multiple conditions, which made it error-prone to add new states or modify transitions.
+
+**The Pattern:**
+
+The **State Design Pattern** was applied. This pattern allows an object to alter its behavior when its internal state changes. It was chosen because:
+ - It encapsulates state-specific behavior into separate classes, making the code more modular.
+ - Transitions between states become explicit, improving readability and maintainability.
+
+**Implementation:**
+
+The following UML diagram illustrates the roles and their mapping to the application classes:
+ - Context: Game class, which maintains a reference to the current state.
+ - State Interface: GameState, defining the common methods for all states.
+ - Concrete States: MenuState, PlayingState, and GameOverState, implementing state-specific behavior.
+
+Relevant code links:
+ - Game.java
+ - GameState.java
+ - MenuState.java
+ - PlayingState.java
+ - GameOverState.java
+
+<p align="center" justify="center"> <img src="images/UML/StateDP.png"/> </p> <p align="center"> <b><i>Fig 2. State Design Pattern</i></b> </p>
+
+**Consequences:**
+
+Benefits:
+ - Explicit representation of each game state, making the code easier to understand and modify.
+ - Adding new states (e.g., PauseState) becomes straightforward without affecting existing states.
+ - Removes reliance on complex conditional logic.
+
+Liabilities:
+ - Introduces more classes, which increases complexity in terms of file management.
+ - Requires careful handling of state transitions to avoid bugs.
+
+#### SHARING POSITION LOGIC AMONG GAME ELEMENTS
+
+**Problem in Context:**
+
+Game elements such as Monster, Ship, Bullet, and Block required common functionality to manage their positions. Initially, this logic was duplicated across multiple classes, leading to:
+ - Code redundancy and duplication.
+ - Increased risk of inconsistencies when updating position-related logic.
+
+**The Pattern:**
+
+The **Template Method Design Pattern** was applied. This pattern is used to define the skeleton of an algorithm in a base class while allowing subclasses to implement specific steps. It was selected because:
+ - It centralizes shared behavior in an abstract base class.
+ - It allows subclasses to inherit the shared logic while customizing additional behavior.
     
+**Implementation:**
+
+The following UML diagram illustrates how the pattern roles were mapped:
+ - Abstract Class: ArenaElement, defining shared methods like getPosition and setPosition.
+ - Concrete Classes: Monster, Ship, Bullet, Block, and others, inheriting from ArenaElement.
+
+Relevant code links:
+ - ArenaElement.java
+ - Monster.java
+ - Bullet.java
+
+<p align="center" justify="center"> <img src="images/UML/TemplateDP.png"/> </p> <p align="center"> <b><i>Fig 3. State Design Pattern</i></b> </p>
+
+**Consequences:**
+
+Benefits:
+ - Centralized position logic ensures consistency across all game elements.
+ - Reduces code duplication, making maintenance easier.
+
+Liabilities:
+ - Tightly couples subclasses to the base class, making refactoring challenging if the shared logic needs to change significantly.
+
+#### ORGANIZING ENEMY TYPES AND SHARED BEHAVIOR
+
+**Problem in Context:**
+
+The game included multiple enemy types (MonsterX, MonsterY, MonsterZ), each with distinct behaviors. Initially, their logic was implemented directly in one class, resulting in:
+ - Bloated and hard-to-read code.
+ - Difficulty in adding new enemy types without modifying existing logic.
+
+**The Pattern:**
+
+The **Composition Design Pattern** was applied. Instead of relying on a monolithic hierarchy, common functionality was encapsulated in a base class (Monster), and specific behaviors were implemented in subclasses (MonsterX, MonsterY, MonsterZ). Additionally, interfaces (Entity, MovingObstacle, Enemy) were used to define common behaviors.
+
+**Implementation:**
+
+The following UML diagram illustrates the design:
+ - Abstract Base Class: Monster, defining shared behavior for all enemies.
+ - Subclasses: MonsterX, MonsterY, MonsterZ, specializing enemy-specific behavior.
+ - Interfaces: Entity, MovingObstacle, and Enemy to define common contracts.
+
+Relevant code links:
+ - Monster.java
+ - MonsterX.java
+ - Entity.java
+
+<p align="center" justify="center"> <img src="images/UML/CompositionDP.png"/> </p> <p align="center"> <b><i>Fig 4. State Design Pattern</i></b> </p>
+
+**Consequences:**
+
+Benefits:
+ - Encourages reuse of shared behavior while allowing customization for specific enemy types.
+ - Simplifies the addition of new enemy types, adhering to the Open-Closed Principle.
+
+Liabilities:
+ - Increased complexity due to the introduction of interfaces and additional subclasses.
+
+### Known Code Smells
+ - Hardcoded Values: Some thresholds (e.g., spawn intervals) are hardcoded and could be made configurable.
+ - UI Responsiveness: Minor lag when rapidly shooting and moving.
+
+### Testing
+Coverage Report
+ - Test Coverage: (falta percentagem)
+
+<p align="center" justify="center"> <img src="images/screenshots/codeCoverage.png"/> </p> <p align="center"> <b><i>Fig 5. Code coverage screenshot</i></b> </p>
+
+
+Mutation Testing Report
+ - View Mutation Testing Report
+
+### Self-Evaluation
+
+The project was a collaborative effort, with significant contributions from all team members.
+ - Duarte Bragança: 
+ - João Martins:
+ - Tomás Freire
+
+
