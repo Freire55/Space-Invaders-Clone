@@ -34,10 +34,14 @@ public class Arena {
         this.asteroids = new ArrayList<>();
         this.monsterGroup = new MonsterGroup(cols);
 
+        initialize();
+
+    }
+
+    private void initialize(){
         initializeBlocks();
         initializeMonsters();
-        initializeMovingObstacles();
-
+        initializeAsteroids();
     }
 
     private void initializeBlocks() {
@@ -71,7 +75,7 @@ public class Arena {
         specialEnemy = new SpecialEnemy();
     }
 
-    private void initializeMovingObstacles() {
+    private void initializeAsteroids() {
         asteroids.add(new Asteroid(new Position(10, 30), true, 1));
         asteroids.add(new Asteroid(new Position(50, 25), false, 2));
         asteroids.add(new Asteroid(new Position(10, 35), true, 3));
@@ -161,9 +165,8 @@ public class Arena {
         blocks.clear();
         monsterGroup.getMonsters().clear();
         monsterBullets.clear();
-        initializeBlocks();
-        initializeMonsters();
-        initializeMovingObstacles();
+        initialize();
+
     }
 
 
