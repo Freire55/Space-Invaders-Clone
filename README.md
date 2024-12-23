@@ -17,7 +17,9 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
  - **Score and Lives System** - Players earn points by destroying enemies and lose lives when hit by enemy bullets.
  - **Respawn** - Enemies always respawn when all are destroyed. The game only ends when the player loses 3 lives.
 
-<p align="center" justify="center"> <gif src="images/gifs/monstersAndSpecialEnemy.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters (X, Y and Z) and Special Enemy S</i></b> </p>
+
+
+<p align="center" justify="center"> <gif src="src/images/gifs/monstersAndSpecialEnemy.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters (X, Y and Z) and Special Enemy S</i></b> </p>
 
 <p align="center" justify="center"> <img src="images/screenshots/specialEnemy.png"/> </p> <p align="center"> <b><i>Fig 2. Special Enemy</i></b> </p>
 
