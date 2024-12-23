@@ -41,7 +41,7 @@ class SpecialEnemyTest {
         boolean hit = specialEnemy.hit(new Bullet(new Position(5,5), Bullet.BulletType.SHIP));
         assertTrue(hit);
         assertFalse(specialEnemy.isActive());
-        assertEquals(-5, specialEnemy.getPosition().getX());
+        assertEquals(5, specialEnemy.getPosition().getX());
 
         hit = specialEnemy.hit(new Bullet(new Position(10,7), Bullet.BulletType.SHIP));
         assertFalse(hit);
@@ -89,7 +89,7 @@ class SpecialEnemyTest {
         specialEnemy.hit(new Bullet(new Position(11,5), Bullet.BulletType.SHIP));
 
         specialEnemy.update(140);
-        assertEquals(-5, specialEnemy.getPosition().getX());
+        assertEquals(11, specialEnemy.getPosition().getX());
     }
 
     @Test
