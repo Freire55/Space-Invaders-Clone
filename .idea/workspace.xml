@@ -4,62 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="21f4fce0-e1d5-464c-9864-512d3a3e19b6" name="Changes" comment="code coverage">
-      <change afterPath="$PROJECT_DIR$/images/screenshots/monstersAndSpecialEnemy.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/images/screenshots/pointsAndLives.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/images/screenshots/testingCoverage.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/GameTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/GuiTests/GUITest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/GuiTests/TerminalGUITest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/StatesTests/GameOverStateTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/StatesTests/MenuStateTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/StatesTests/PlayingStateTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/AsteroidViewerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/BlockViewerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/BulletViewerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/GameOverViewerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/GameViewerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/MenuViewerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/MonsterViewerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/ShipViewerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/SpecialEnemyViewerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Ecra_Inicial.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Interface Jogo.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Game.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/GameController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/GameOverController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/GameOverController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/gui/GUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/gui/GUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/gui/TerminalGUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/gui/TerminalGUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Arena.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Arena.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Asteroid.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Asteroid.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Enemy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Enemy.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterGroup.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/MonsterGroup.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/MonsterViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/MonsterViewer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/gameover/GameOverViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/gameover/GameOverViewer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/menu/MenuViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/menu/MenuViewer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/ArenaTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/ArenaTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/AsteroidTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/AsteroidTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/BlockTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/BlockTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/BulletTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/BulletTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/ControllerTests/GameControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ControllerTests/GameControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/ControllerTests/GameOverControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ControllerTests/GameOverControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/ControllerTests/MenuControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ControllerTests/MenuControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/ControllerTests/StateControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ControllerTests/StateControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/MonsterGroupTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/MonsterGroupTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/MonsterTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/MonsterTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/ShipTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/ShipTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/model/SpecialEnemyTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/SpecialEnemyTest.java" afterDir="false" />
-    </list>
+    <list default="true" id="21f4fce0-e1d5-464c-9864-512d3a3e19b6" name="Changes" comment="template design pattern uml" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="CoverageOptionsProvider">
-    <option name="myAddOrReplace" value="0" />
   </component>
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
@@ -111,13 +60,10 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Game.executor": "Run",
-    "Gradle.ArenaTest.executor": "Coverage",
+    "Gradle.ArenaTest.executor": "Run",
     "Gradle.ArenaTest.testGameOver.executor": "Coverage",
-    "Gradle.ArenaTest.testMonsterCollisionWithShip.executor": "Coverage",
-    "Gradle.ArenaTest.testMonsterShooting.executor": "Coverage",
     "Gradle.ArenaTest.testMonstersShootRandomly.executor": "Coverage",
     "Gradle.ArenaTest.testRestartGame.executor": "Coverage",
-    "Gradle.ArenaTest.testShipCollisionWithAsteroids.executor": "Coverage",
     "Gradle.ArenaTest.testUpdateMonsters.executor": "Coverage",
     "Gradle.AsteroidTest.executor": "Coverage",
     "Gradle.AsteroidTest.testChangeDirectionAtLeftBoundary.executor": "Coverage",
@@ -135,65 +81,62 @@
     "Gradle.BulletTest.testMoveUp.executor": "Coverage",
     "Gradle.GUITest.executor": "Run",
     "Gradle.GameControllerTest.executor": "Coverage",
-    "Gradle.GameControllerTest.handleInput_ShootingBlockedWithinCooldown.executor": "Coverage",
     "Gradle.GameOverControllerTest.executor": "Run",
     "Gradle.GameOverStateTest.executor": "Run",
-    "Gradle.GameTest.executor": "Coverage",
-    "Gradle.GameTest.run_StopsInTestMode.executor": "Coverage",
+    "Gradle.GameTest.executor": "Run",
     "Gradle.MenuControllerTest.executor": "Run",
     "Gradle.MenuStateTest.executor": "Run",
-    "Gradle.MonsterGroupTest.executor": "Coverage",
     "Gradle.MonsterTest.executor": "Coverage",
     "Gradle.MonsterTest.testHit.executor": "Coverage",
-    "Gradle.MonsterTest.testHitWithBulletPreviousPosition.executor": "Coverage",
     "Gradle.MonsterTest.testMove (1).executor": "Coverage",
     "Gradle.MonsterTest.testMove.executor": "Coverage",
     "Gradle.MonsterTest.testShoot.executor": "Coverage",
     "Gradle.ShipTest (1).executor": "Coverage",
     "Gradle.ShipTest.executor": "Coverage",
-    "Gradle.ShipTest.testMoveRightBeyondBoundary.executor": "Coverage",
     "Gradle.ShipTest.testShoot.executor": "Coverage",
     "Gradle.ShipTest.testUpdateBullets.executor": "Coverage",
     "Gradle.ShipTest.testUpdateBulletsMonsterBullet.executor": "Coverage",
     "Gradle.SpecialEnemyTest.executor": "Coverage",
     "Gradle.SpecialEnemyTest.testHit.executor": "Coverage",
     "Gradle.SpecialEnemyTest.testHitOutsideRange.executor": "Coverage",
-    "Gradle.SpecialEnemyTest.testMonsterMovementAndEdgeCollision.executor": "Coverage",
-    "Gradle.SpecialEnemyTest.testMonsterResetAfterHit.executor": "Coverage",
     "Gradle.SpecialEnemyTest.testUpdateInactiveEnemy.executor": "Coverage",
-    "Gradle.SpecialEnemyTest.testUpdateMovementLeft.executor": "Coverage",
-    "Gradle.SpecialEnemyTest.testUpdateMovementRight.executor": "Coverage",
     "Gradle.StateControllerTest.executor": "Run",
     "Gradle.TerminalGUITest.executor": "Run",
     "Gradle.Tests in 'LDTS_Project.test'.executor": "Coverage",
     "Gradle.Tests in 'org.example'.executor": "Coverage",
     "Gradle.Tests in 'org.example.model'.executor": "Coverage",
     "Gradle.Tests in 'org.example.tests'.executor": "Coverage",
+    "Gradle.Tests in 'org.example.tests.ModelTests'.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Merging master",
+    "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/duarte/IdeaProjects/BrickBreaker/images/screenshots",
+    "last_opened_file_path": "/home/duarte/IdeaProjects/BrickBreaker/images/uml",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.uml",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/images/uml" />
       <recent name="$PROJECT_DIR$/images/screenshots" />
     </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/images/uml" />
+    </key>
   </component>
-  <component name="RunManager" selected="Gradle.Tests in 'org.example.tests'">
+  <component name="RunManager" selected="Application.Game">
     <configuration name="Game" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="org.example.Game" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ArenaTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="MenuStateTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -206,7 +149,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;org.example.tests.ModelTests.ArenaTest&quot;" />
+            <option value="&quot;org.example.tests.StatesTests.MenuStateTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -217,7 +160,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="ArenaTest.testMonsterShooting" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="PlayingStateTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -230,7 +173,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;org.example.tests.ModelTests.ArenaTest.testMonsterShooting&quot;" />
+            <option value="&quot;org.example.tests.StatesTests.PlayingStateTest&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -241,7 +184,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="SpecialEnemyTest.testUpdateInactiveEnemy" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="Tests in 'LDTS_Project.test'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -253,32 +196,6 @@
         <option name="taskNames">
           <list>
             <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;org.example.tests.ModelTests.SpecialEnemyTest.testUpdateInactiveEnemy&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="SpecialEnemyTest.testUpdateMovementLeft" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;org.example.tests.ModelTests.SpecialEnemyTest.testUpdateMovementLeft&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -313,13 +230,37 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
+    <configuration name="Tests in 'org.example.tests.ModelTests'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;org.example.tests.ModelTests.*&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.Tests in 'org.example.tests.ModelTests'" />
+        <item itemvalue="Gradle.Tests in 'LDTS_Project.test'" />
         <item itemvalue="Gradle.Tests in 'org.example.tests'" />
-        <item itemvalue="Gradle.ArenaTest.testMonsterShooting" />
-        <item itemvalue="Gradle.ArenaTest" />
-        <item itemvalue="Gradle.SpecialEnemyTest.testUpdateInactiveEnemy" />
-        <item itemvalue="Gradle.SpecialEnemyTest.testUpdateMovementLeft" />
+        <item itemvalue="Gradle.PlayingStateTest" />
+        <item itemvalue="Gradle.MenuStateTest" />
       </list>
     </recent_temporary>
   </component>
@@ -373,7 +314,31 @@
       <option name="project" value="LOCAL" />
       <updated>1734991759963</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="mvc uml">
+      <option name="closed" value="true" />
+      <created>1734998623820</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1734998623820</updated>
+    </task>
+    <task id="LOCAL-00006" summary="state design pattern uml">
+      <option name="closed" value="true" />
+      <created>1735000277556</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1735000277556</updated>
+    </task>
+    <task id="LOCAL-00007" summary="template design pattern uml">
+      <option name="closed" value="true" />
+      <created>1735002159148</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1735002159149</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -384,7 +349,10 @@
     <MESSAGE value="Clean" />
     <MESSAGE value="gif to png" />
     <MESSAGE value="code coverage" />
-    <option name="LAST_COMMIT_MESSAGE" value="code coverage" />
+    <MESSAGE value="mvc uml" />
+    <MESSAGE value="state design pattern uml" />
+    <MESSAGE value="template design pattern uml" />
+    <option name="LAST_COMMIT_MESSAGE" value="template design pattern uml" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -397,58 +365,48 @@
       </breakpoints>
     </breakpoint-manager>
   </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/LDTS_Project$Tests_in__org_example_tests_.ic" NAME="Tests in 'org.example.tests' Coverage Results" MODIFIED="1734982057880" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testMove__1_.ic" NAME="MonsterTest.testMove (1) Coverage Results" MODIFIED="1734967531377" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testChangeDirectionAtLeftBoundary.ic" NAME="AsteroidTest.testChangeDirectionAtLeftBoundary Coverage Results" MODIFIED="1734969139234" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testUpdateMovementRight.ic" NAME="SpecialEnemyTest.testUpdateMovementRight Coverage Results" MODIFIED="1735001902318" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest.ic" NAME="ShipTest Coverage Results" MODIFIED="1735001037664" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testUpdateInactiveEnemy.ic" NAME="SpecialEnemyTest.testUpdateInactiveEnemy Coverage Results" MODIFIED="1735001952255" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testMonsterCollisionWithShip.ic" NAME="ArenaTest.testMonsterCollisionWithShip Coverage Results" MODIFIED="1734998218107" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterGroupTest.ic" NAME="MonsterGroupTest Coverage Results" MODIFIED="1735000937583" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/LDTS_Project$Tests_in__org_example_model_.ic" NAME="Tests in 'org.example.model' Coverage Results" MODIFIED="1734978780920" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testMonsterResetAfterHit.ic" NAME="SpecialEnemyTest.testMonsterResetAfterHit Coverage Results" MODIFIED="1735001615537" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testMonsterShooting.ic" NAME="ArenaTest.testMonsterShooting Coverage Results" MODIFIED="1735004449065" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$Tests_in__org_example_.ic" NAME="Tests in 'org.example' Coverage Results" MODIFIED="1734970245375" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testHit.ic" NAME="AsteroidTest.testHit Coverage Results" MODIFIED="1734972835603" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testMove.ic" NAME="MonsterTest.testMove Coverage Results" MODIFIED="1734967479595" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/LDTS_Project$GameTest.ic" NAME="GameTest Coverage Results" MODIFIED="1734979423806" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest_testUpdateBullets.ic" NAME="ShipTest.testUpdateBullets Coverage Results" MODIFIED="1734965009202" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testGameOver.ic" NAME="ArenaTest.testGameOver Coverage Results" MODIFIED="1734970085921" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testUpdateMonsters.ic" NAME="ArenaTest.testUpdateMonsters Coverage Results" MODIFIED="1734970224804" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$GameTest.ic" NAME="GameTest Coverage Results" MODIFIED="1734996634711" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testMonsterMovementAndEdgeCollision.ic" NAME="SpecialEnemyTest.testMonsterMovementAndEdgeCollision Coverage Results" MODIFIED="1735001643249" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testHit.ic" NAME="MonsterTest.testHit Coverage Results" MODIFIED="1734972859758" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/LDTS_Project$Tests_in__LDTS_Project_test_.ic" NAME="Tests in 'LDTS_Project.test' Coverage Results" MODIFIED="1734991622796" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$BlockTest_testHitOnAlreadyHitBlock.ic" NAME="BlockTest.testHitOnAlreadyHitBlock Coverage Results" MODIFIED="1734966294730" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testShoot.ic" NAME="MonsterTest.testShoot Coverage Results" MODIFIED="1734968423876" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testMonstersShootRandomly.ic" NAME="ArenaTest.testMonstersShootRandomly Coverage Results" MODIFIED="1734969623056" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$BulletTest.ic" NAME="BulletTest Coverage Results" MODIFIED="1735000242808" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$BlockTest_testIsEmpty.ic" NAME="BlockTest.testIsEmpty Coverage Results" MODIFIED="1734966830900" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest_testUpdateBulletsMonsterBullet.ic" NAME="ShipTest.testUpdateBulletsMonsterBullet Coverage Results" MODIFIED="1734965124646" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest.ic" NAME="ArenaTest Coverage Results" MODIFIED="1735003665252" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest.ic" NAME="AsteroidTest Coverage Results" MODIFIED="1734999603031" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testHit.ic" NAME="SpecialEnemyTest.testHit Coverage Results" MODIFIED="1734974286659" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testShipCollisionWithAsteroids.ic" NAME="ArenaTest.testShipCollisionWithAsteroids Coverage Results" MODIFIED="1734997826321" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest_testMoveRightBeyondBoundary.ic" NAME="ShipTest.testMoveRightBeyondBoundary Coverage Results" MODIFIED="1735001154193" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$GameControllerTest_handleInput_ShootingBlockedWithinCooldown.ic" NAME="GameControllerTest.handleInput_ShootingBlockedWithinCooldown Coverage Results" MODIFIED="1734997274086" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testHitWithBulletPreviousPosition.ic" NAME="MonsterTest.testHitWithBulletPreviousPosition Coverage Results" MODIFIED="1735000572240" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/LDTS_Project$GameOverControllerTest.ic" NAME="GameOverControllerTest Coverage Results" MODIFIED="1734976819906" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$Tests_in__org_example_model_.ic" NAME="Tests in 'org.example.model' Coverage Results" MODIFIED="1734974066427" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testUpdateMovingRight.ic" NAME="AsteroidTest.testUpdateMovingRight Coverage Results" MODIFIED="1734968822952" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$BulletTest_testMoveDown.ic" NAME="BulletTest.testMoveDown Coverage Results" MODIFIED="1734965884109" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$BlockTest_testHitOnBlock.ic" NAME="BlockTest.testHitOnBlock Coverage Results" MODIFIED="1734972756891" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest.ic" NAME="SpecialEnemyTest Coverage Results" MODIFIED="1735001873811" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testHitOutsideRange.ic" NAME="SpecialEnemyTest.testHitOutsideRange Coverage Results" MODIFIED="1734972654079" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testUpdateMovementLeft.ic" NAME="SpecialEnemyTest.testUpdateMovementLeft Coverage Results" MODIFIED="1735001926377" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$Tests_in__org_example_tests_.ic" NAME="Tests in 'org.example.tests' Coverage Results" MODIFIED="1735004525742" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest.ic" NAME="MonsterTest Coverage Results" MODIFIED="1735000607463" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$BulletTest_testMoveUp.ic" NAME="BulletTest.testMoveUp Coverage Results" MODIFIED="1735000091323" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testRestartGame.ic" NAME="ArenaTest.testRestartGame Coverage Results" MODIFIED="1734970127424" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest_testShoot.ic" NAME="ShipTest.testShoot Coverage Results" MODIFIED="1734972873428" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$GameTest_run_StopsInTestMode.ic" NAME="GameTest.run_StopsInTestMode Coverage Results" MODIFIED="1734996769418" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest__1_.ic" NAME="ShipTest (1) Coverage Results" MODIFIED="1734965163495" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
-    <SUITE FILE_PATH="coverage/BrickBreaker$BlockTest.ic" NAME="BlockTest Coverage Results" MODIFIED="1734999740265" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testHit.ic" NAME="SpecialEnemyTest.testHit Coverage Results" MODIFIED="1734974286659" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testHitOutsideRange.ic" NAME="SpecialEnemyTest.testHitOutsideRange Coverage Results" MODIFIED="1734972654079" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$BlockTest_testHitOnAlreadyHitBlock.ic" NAME="BlockTest.testHitOnAlreadyHitBlock Coverage Results" MODIFIED="1734966294730" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testHit.ic" NAME="AsteroidTest.testHit Coverage Results" MODIFIED="1734972835603" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/LDTS_Project$Tests_in__org_example_tests_.ic" NAME="Tests in 'org.example.tests' Coverage Results" MODIFIED="1734982057880" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
     <SUITE FILE_PATH="coverage/LDTS_Project$GameControllerTest.ic" NAME="GameControllerTest Coverage Results" MODIFIED="1734976499635" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$BlockTest_testHitOnBlock.ic" NAME="BlockTest.testHitOnBlock Coverage Results" MODIFIED="1734972756891" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/LDTS_Project$Tests_in__LDTS_Project_test_.ic" NAME="Tests in 'LDTS_Project.test' Coverage Results" MODIFIED="1734991622796" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest.ic" NAME="MonsterTest Coverage Results" MODIFIED="1734968281325" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$BulletTest_testMoveUp.ic" NAME="BulletTest.testMoveUp Coverage Results" MODIFIED="1734965773737" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testChangeDirectionAtLeftBoundary.ic" NAME="AsteroidTest.testChangeDirectionAtLeftBoundary Coverage Results" MODIFIED="1734969139234" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testGameOver.ic" NAME="ArenaTest.testGameOver Coverage Results" MODIFIED="1734970085921" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest_testUpdateInactiveEnemy.ic" NAME="SpecialEnemyTest.testUpdateInactiveEnemy Coverage Results" MODIFIED="1734972928567" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testMove__1_.ic" NAME="MonsterTest.testMove (1) Coverage Results" MODIFIED="1734967531377" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testHit.ic" NAME="MonsterTest.testHit Coverage Results" MODIFIED="1734972859758" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/LDTS_Project$GameOverControllerTest.ic" NAME="GameOverControllerTest Coverage Results" MODIFIED="1734976819906" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest.ic" NAME="ArenaTest Coverage Results" MODIFIED="1734969895099" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testUpdateMonsters.ic" NAME="ArenaTest.testUpdateMonsters Coverage Results" MODIFIED="1734970224804" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest_testUpdateBulletsMonsterBullet.ic" NAME="ShipTest.testUpdateBulletsMonsterBullet Coverage Results" MODIFIED="1734965124646" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$SpecialEnemyTest.ic" NAME="SpecialEnemyTest Coverage Results" MODIFIED="1734973268652" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$Tests_in__org_example_.ic" NAME="Tests in 'org.example' Coverage Results" MODIFIED="1734970245375" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testShoot.ic" NAME="MonsterTest.testShoot Coverage Results" MODIFIED="1734968423876" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$BlockTest.ic" NAME="BlockTest Coverage Results" MODIFIED="1734966854156" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$BulletTest_testMoveDown.ic" NAME="BulletTest.testMoveDown Coverage Results" MODIFIED="1734965884109" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest.ic" NAME="ShipTest Coverage Results" MODIFIED="1734973482807" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$Tests_in__org_example_model_.ic" NAME="Tests in 'org.example.model' Coverage Results" MODIFIED="1734974066427" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest__1_.ic" NAME="ShipTest (1) Coverage Results" MODIFIED="1734965163495" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$BlockTest_testIsEmpty.ic" NAME="BlockTest.testIsEmpty Coverage Results" MODIFIED="1734966830900" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/LDTS_Project$Tests_in__org_example_model_.ic" NAME="Tests in 'org.example.model' Coverage Results" MODIFIED="1734978780920" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest.ic" NAME="AsteroidTest Coverage Results" MODIFIED="1734969181227" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testMonstersShootRandomly.ic" NAME="ArenaTest.testMonstersShootRandomly Coverage Results" MODIFIED="1734969623056" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ArenaTest_testRestartGame.ic" NAME="ArenaTest.testRestartGame Coverage Results" MODIFIED="1734970127424" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$ShipTest_testUpdateBullets.ic" NAME="ShipTest.testUpdateBullets Coverage Results" MODIFIED="1734965009202" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/LDTS_Project$GameTest.ic" NAME="GameTest Coverage Results" MODIFIED="1734979423806" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$MonsterTest_testMove.ic" NAME="MonsterTest.testMove Coverage Results" MODIFIED="1734967479595" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$AsteroidTest_testUpdateMovingRight.ic" NAME="AsteroidTest.testUpdateMovingRight Coverage Results" MODIFIED="1734968822952" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+    <SUITE FILE_PATH="coverage/BrickBreaker$BulletTest.ic" NAME="BulletTest Coverage Results" MODIFIED="1734968622383" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
 </project>
