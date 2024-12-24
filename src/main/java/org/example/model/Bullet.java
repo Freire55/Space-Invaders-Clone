@@ -20,12 +20,12 @@ public class Bullet extends ArenaElement implements Entity, RemovableObject<Bull
 
     public void moveUp() {
         previousPosition = new Position(this.getPosition().getX(), this.getPosition().getY());
-        this.getPosition().setY(this.getPosition().getY() - 1);
+        this.setPosition(new Position(this.getPosition().getX(), this.getPosition().getY() - 1));
     }
 
     public void moveDown() {
         previousPosition = new Position(this.getPosition().getX(), this.getPosition().getY());
-        this.getPosition().setY(this.getPosition().getY() + 1);
+        this.setPosition(new Position(this.getPosition().getX(), this.getPosition().getY() + 1));
     }
 
     @Override

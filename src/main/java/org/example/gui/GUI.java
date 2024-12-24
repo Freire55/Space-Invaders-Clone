@@ -9,7 +9,6 @@ import java.io.IOException;
 
 public class GUI {
     private Screen screen;
-    private Terminal terminal;
 
     // Default constructor
     public GUI(int width, int height) throws IOException {

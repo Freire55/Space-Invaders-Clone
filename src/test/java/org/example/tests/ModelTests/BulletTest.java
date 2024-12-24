@@ -6,27 +6,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 class BulletTest {
 
     private Bullet shipBullet;
     private Bullet monsterBullet;
-    private Position position;
 
     @BeforeEach
     void setUp() {
-        position = mock(Position.class);
-        when(position.getX()).thenReturn(5);
-        when(position.getY()).thenReturn(5);
-
-        shipBullet = mock(Bullet.class);
-        when(shipBullet.getPosition()).thenReturn(position);
-        when(shipBullet.getType()).thenReturn(Bullet.BulletType.SHIP);
-
-        monsterBullet = mock(Bullet.class);
-        when(monsterBullet.getPosition()).thenReturn(position);
-        when(monsterBullet.getType()).thenReturn(Bullet.BulletType.MONSTER);
+        shipBullet = new Bullet(new Position(5, 5), Bullet.BulletType.SHIP);
+        monsterBullet = new Bullet(new Position(5, 5), Bullet.BulletType.MONSTER);
     }
 
     @Test
@@ -37,81 +26,54 @@ class BulletTest {
 
     @Test
     void testMoveUp() {
-        Position previousPosition = mock(Position.class);
-        when(previousPosition.getX()).thenReturn(5);
-        when(previousPosition.getY()).thenReturn(5);
-
+        Position previousPosition = shipBullet.getPosition();
         shipBullet.moveUp();
+        Position newPosition = shipBullet.getPosition();
 
-        when(shipBullet.getPreviousPosition()).thenReturn(previousPosition);
-        when(shipBullet.getPosition()).thenReturn(new Position(5, 4));
-
-        Position actualPrevPosition = shipBullet.getPreviousPosition();
-        Position actualNewPosition = shipBullet.getPosition();
-
-        assertEquals(previousPosition.getX(), actualPrevPosition.getX());
-        assertEquals(previousPosition.getY(), actualPrevPosition.getY());
-
-        assertEquals(5, actualNewPosition.getX());
-        assertEquals(4, actualNewPosition.getY());
+        assertEquals(5, previousPosition.getX());
+        assertEquals(5, previousPosition.getY());
+        assertEquals(5, newPosition.getX());
+        assertEquals(4, newPosition.getY());
     }
 
     @Test
     void testMoveDown() {
-        Position previousPosition = mock(Position.class);
-        when(previousPosition.getX()).thenReturn(5);
-        when(previousPosition.getY()).thenReturn(5);
-
+        Position previousPosition = monsterBullet.getPosition();
         monsterBullet.moveDown();
+        Position newPosition = monsterBullet.getPosition();
 
-        when(monsterBullet.getPreviousPosition()).thenReturn(previousPosition);
-        when(monsterBullet.getPosition()).thenReturn(new Position(5, 6));
-
-        Position actualPrevPosition = monsterBullet.getPreviousPosition();
-        Position actualNewPosition = monsterBullet.getPosition();
-
-        assertEquals(previousPosition.getX(), actualPrevPosition.getX());
-        assertEquals(previousPosition.getY(), actualPrevPosition.getY());
-
-        assertEquals(5, actualNewPosition.getX());
-        assertEquals(6, actualNewPosition.getY());
+        assertEquals(5, previousPosition.getX());
+        assertEquals(5, previousPosition.getY());
+        assertEquals(5, newPosition.getX());
+        assertEquals(6, newPosition.getY());
     }
 
     @Test
     void testSetAndGetType() {
-        when(shipBullet.getType()).thenReturn(Bullet.BulletType.MONSTER);
-        assertEquals(Bullet.BulletType.MONSTER, shipBullet.getType());
+        shipBullet.setType(Bullet.BulletType.MONSTER);
+        monsterBullet.setType(Bullet.BulletType.SHIP);
 
-        when(monsterBullet.getType()).thenReturn(Bullet.BulletType.SHIP);
+        assertEquals(Bullet.BulletType.MONSTER, shipBullet.getType());
         assertEquals(Bullet.BulletType.SHIP, monsterBullet.getType());
     }
 
     @Test
     void testPreviousPosition() {
-        Position previousPosition = mock(Position.class);
-        when(previousPosition.getX()).thenReturn(5);
-        when(previousPosition.getY()).thenReturn(5);
-
         shipBullet.moveUp();
+        Position previousPosition = shipBullet.getPreviousPosition();
 
-        when(shipBullet.getPreviousPosition()).thenReturn(previousPosition);
-
-        Position actualPreviousPosition = shipBullet.getPreviousPosition();
-
-        assertEquals(previousPosition.getX(), actualPreviousPosition.getX());
-        assertEquals(previousPosition.getY(), actualPreviousPosition.getY());
+        assertEquals(5, previousPosition.getX());
+        assertEquals(5, previousPosition.getY());
     }
 
     @Test
     void testInitialPosition() {
-        Position expectedInitialPosition = mock(Position.class);
-        when(expectedInitialPosition.getX()).thenReturn(5);
-        when(expectedInitialPosition.getY()).thenReturn(5);
+        Position initialShipPosition = shipBullet.getPosition();
+        Position initialMonsterPosition = monsterBullet.getPosition();
 
-        assertEquals(expectedInitialPosition.getX(), shipBullet.getPosition().getX());
-        assertEquals(expectedInitialPosition.getY(), shipBullet.getPosition().getY());
-
-        assertEquals(expectedInitialPosition.getX(), monsterBullet.getPosition().getX());
-        assertEquals(expectedInitialPosition.getY(), monsterBullet.getPosition().getY());
+        assertEquals(5, initialShipPosition.getX());
+        assertEquals(5, initialShipPosition.getY());
+        assertEquals(5, initialMonsterPosition.getX());
+        assertEquals(5, initialMonsterPosition.getY());
     }
 }
