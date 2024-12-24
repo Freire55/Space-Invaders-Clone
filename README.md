@@ -48,7 +48,7 @@ For example, the initial implementation of Monster included methods to both dete
 
 **The Pattern:**
 
-The Model-View-Controller (MVC) pattern was applied. This pattern was selected because it separates the concerns of state management (Model), rendering (View), and user input handling (Controller). It fit the existing design context by:
+The **Model-View-Controller (MVC)** pattern was applied. This pattern was selected because it separates the concerns of state management (Model), rendering (View), and user input handling (Controller). It fit the existing design context by:
  - Keeping the model classes like Monster and Bullet focused solely on maintaining their state and behavior.
  - Delegating the rendering logic to corresponding Viewer classes such as MonsterViewer and BulletViewer.
  - Centralizing input handling and game state transitions in Controller classes.
@@ -66,7 +66,7 @@ The key associations between these layers:
  - The Viewer classes observe the Model classes to render the current state.
  - The Controller classes manipulate the Model classes in response to user inputs.
 
-<p align="center" justify="center"> <img src="images/UML/MVC.png"/> </p> <p align="center"> <b><i>Fig 6. Model, Controller, and Viewer design pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/uml/MVC.png"/> </p> <p align="center"> <b><i>Fig 6. Model, Controller, and Viewer design pattern</i></b> </p>
 
 **Consequences:**
 The adoption of the MVC pattern had the following benefits:
