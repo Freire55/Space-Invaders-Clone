@@ -196,8 +196,7 @@ Liabilities:
  - Introduces an additional layer of abstraction, which may slightly increase complexity.
 
 ### Known Code Smells
- - Hardcoded Values: Some thresholds (e.g., spawn intervals) are hardcoded and could be made configurable.
- - UI Responsiveness: Minor lag when rapidly shooting and moving.
+We used errorprone and eleminated all the known code smells
 
 ### Testing
 Coverage Report
