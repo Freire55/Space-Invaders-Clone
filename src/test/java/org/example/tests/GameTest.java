@@ -111,21 +111,17 @@ class GameTest {
     @Test
     @DisplayName("Run: Handles keystroke input correctly and updates state")
     void run_HandlesKeystrokeInputCorrectly() throws IOException {
-        // Arrange
         when(guiMock.pollInput()).thenReturn(keyStrokeMock).thenReturn(null);
         when(keyStrokeMock.getKeyType()).thenReturn(KeyType.Character);
         when(keyStrokeMock.getCharacter()).thenReturn(' ');
         when(guiMock.getScreen()).thenReturn(screenMock);
         when(screenMock.newTextGraphics()).thenReturn(textGraphicsMock);
 
-        // Force the update condition
         long initialTime = System.nanoTime();
         game.lastUpdateTime = initialTime - game.UPDATE_INTERVAL;
 
-        // Act
         game.run();
 
-        // Assert
         verify(stateControllerMock, times(1)).handleInput(keyStrokeMock);
         verify(stateControllerMock, times(1)).update();
         verify(stateControllerMock, atLeastOnce()).render(textGraphicsMock);

@@ -26,14 +26,13 @@ dependencies {
 
 tasks.withType(JavaCompile).configureEach {
     options.errorprone {
-        disableWarningsInGeneratedCode = true
-        allErrorsAsWarnings = false
+        allErrorsAsWarnings = true
     }
+}
 
-    test {
-        useJUnitPlatform()
-        testLogging {
-            events "passed", "skipped", "failed"
-        }
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
     }
 }
