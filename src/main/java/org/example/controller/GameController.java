@@ -2,8 +2,6 @@ package org.example.controller;
 
 import org.example.model.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
-
 
 
 public class GameController {
@@ -43,5 +41,13 @@ public class GameController {
 
     public void update() {
         arena.update();
+    }
+
+    public long getLastShootTime() {
+        return lastShootTime;
+    }
+
+    public static long getShootCooldown() {
+        return SHOOT_COOLDOWN;
     }
 }

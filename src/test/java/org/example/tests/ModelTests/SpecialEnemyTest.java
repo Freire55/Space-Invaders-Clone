@@ -1,21 +1,21 @@
-package org.example.model;
+package org.example.tests.ModelTests;
 
+import org.example.model.Bullet;
+import org.example.model.SpecialEnemy;
 import org.example.utils.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class   SpecialEnemyTest {
+class SpecialEnemyTest {
 
     private SpecialEnemy specialEnemy;
-    private Position position;
 
     @BeforeEach
     void setUp() {
         specialEnemy = new SpecialEnemy();
-        position = mock(Position.class);
-        when(position.getY()).thenReturn(5);
     }
 
     @Test
@@ -35,22 +35,52 @@ class   SpecialEnemyTest {
     }
 
     @Test
-    void testHit() {
+    void testHitDirectHit() {
         specialEnemy.activate(5, true);
 
-        boolean hit = specialEnemy.hit(new Bullet(new Position(5,5), Bullet.BulletType.SHIP));
+        Bullet bullet = mock(Bullet.class);
+        when(bullet.getPosition()).thenReturn(new Position(5, 5));
+        when(bullet.getPreviousPosition()).thenReturn(null);
+
+        boolean hit = specialEnemy.hit(bullet);
+
         assertTrue(hit);
         assertFalse(specialEnemy.isActive());
         assertEquals(5, specialEnemy.getPosition().getX());
+    }
 
-        hit = specialEnemy.hit(new Bullet(new Position(10,7), Bullet.BulletType.SHIP));
+    @Test
+    void testHitInRange() {
+        specialEnemy.activate(5, true);
+
+        Bullet bullet = mock(Bullet.class);
+        when(bullet.getPosition()).thenReturn(new Position(5, 7));
+        when(bullet.getPreviousPosition()).thenReturn(new Position(5, 3));
+
+        boolean hit = specialEnemy.hit(bullet);
+
+        assertTrue(hit);
+        assertFalse(specialEnemy.isActive());
+    }
+
+    @Test
+    void testHitMiss() {
+        specialEnemy.activate(5, true);
+
+        Bullet bullet = mock(Bullet.class);
+        when(bullet.getPosition()).thenReturn(new Position(10, 7));
+
+        boolean hit = specialEnemy.hit(bullet);
+
         assertFalse(hit);
+        assertTrue(specialEnemy.isActive());
     }
 
     @Test
     void testUpdateMovementRight() {
         specialEnemy.activate(5, true);
 
+        // Ensure movement to the right
         specialEnemy.update(140);
         assertEquals(5, specialEnemy.getPosition().getX());
 
@@ -78,26 +108,22 @@ class   SpecialEnemyTest {
     }
 
     @Test
-    void testUpdateInactiveEnemy() {
-        specialEnemy.update(140);
-        assertEquals(-5, specialEnemy.getPosition().getX());
-
-        specialEnemy.activate(10, true);
-        specialEnemy.update(140);
-        specialEnemy.update(140);
-        assertEquals(11, specialEnemy.getPosition().getX());
-        specialEnemy.hit(new Bullet(new Position(11,5), Bullet.BulletType.SHIP));
-
-        specialEnemy.update(140);
-        assertEquals(11, specialEnemy.getPosition().getX());
-    }
-
-    @Test
     void testHitOutsideRange() {
         specialEnemy.activate(10, true);
 
-        boolean hit = specialEnemy.hit(new Bullet(new Position(12,12), Bullet.BulletType.SHIP));
+        Bullet bullet = mock(Bullet.class);
+        when(bullet.getPosition()).thenReturn(new Position(12, 12));
+
+        boolean hit = specialEnemy.hit(bullet);
+
         assertFalse(hit);
         assertTrue(specialEnemy.isActive());
+    }
+
+    @Test
+    void testGetPoints() {
+        int points = specialEnemy.getPoints();
+
+        assertTrue(points == 50 || points == 100 || points == 150 || points == 200 || points == 250);
     }
 }

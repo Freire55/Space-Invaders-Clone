@@ -7,6 +7,8 @@ import com.googlecode.lanterna.TerminalSize;
 
 public class GameOverViewer {
     public void draw(TextGraphics graphics, int cols, int rows) {
+        if (graphics == null) throw new NullPointerException("Graphics cannot be null.");
+        if (cols <= 0 || rows <= 0) return;
         graphics.setBackgroundColor(TextColor.Factory.fromString("#111111"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(cols, rows), ' ');
         graphics.setForegroundColor(TextColor.Factory.fromString("#ff0000"));

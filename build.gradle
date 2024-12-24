@@ -1,29 +1,39 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
+}
+
+repositories {
+    mavenCentral()
+    gradlePluginPortal()
 }
 
 application {
-    mainClass.set("org.example.Application")
+    mainClass.set("org.example.Game")
 }
 
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
-repositories {
-    mavenCentral()
-}
-
-
-
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testImplementation 'org.mockito:mockito-core:5.5.0'
-    implementation group: 'com.googlecode.lanterna', name:
-            'lanterna', version: '3.1.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
+    testImplementation 'org.mockito:mockito-core:5.11.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.11.0'
+    testImplementation 'org.mockito:mockito-inline:5.2.0'
+    testImplementation 'org.pitest:pitest-junit5-plugin:1.2.0'
+    implementation group: 'com.googlecode.lanterna', name: 'lanterna', version: '3.1.2'
 }
 
 test {
     useJUnitPlatform()
 }
+
+pitest {
+    junit5PluginVersion = '1.2.0'
+}
+
+
+
+
+

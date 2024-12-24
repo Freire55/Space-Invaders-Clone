@@ -11,6 +11,13 @@ import com.googlecode.lanterna.TerminalPosition;
 public class MonsterViewer {
 
     public void draw(Monster monster, TextGraphics graphics) {
+        if (monster == null) {
+            throw new NullPointerException("Monster cannot be null");
+        }
+        if (graphics == null) {
+            throw new NullPointerException("Graphics cannot be null");
+        }
+
         String representation = " ";
         String color = " ";
 
@@ -24,8 +31,8 @@ public class MonsterViewer {
             representation = "Z";
             color = "#1E90FF";
         }
+
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
-        graphics.putString(new TerminalPosition(monster.getPosition().getX(), monster.getPosition().getY()),
-                representation);
+        graphics.putString(new TerminalPosition(monster.getPosition().getX(), monster.getPosition().getY()), representation);
     }
 }

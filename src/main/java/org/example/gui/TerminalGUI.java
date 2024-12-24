@@ -10,6 +10,11 @@ public class TerminalGUI extends GUI {
         super(width, height);
     }
 
+    // Constructor for testing
+    public TerminalGUI(Screen screen) {
+        super(screen);
+    }
+
     public void refresh() throws IOException {
         getScreen().refresh();
     }

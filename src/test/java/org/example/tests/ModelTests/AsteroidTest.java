@@ -1,5 +1,7 @@
-package org.example.model;
+package org.example.tests.ModelTests;
 
+import org.example.model.Asteroid;
+import org.example.model.Bullet;
 import org.example.utils.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -61,5 +63,19 @@ class AsteroidTest {
 
         hit = asteroid.hit(new Bullet(new Position(6, 6), Bullet.BulletType.MONSTER));
         assertFalse(hit);
+    }
+
+    @Test
+    void testHitWithBulletMovingHorizontally() {
+        asteroid = new Asteroid(position, true, 2);
+        Bullet bullet = new Bullet(new Position(5, 5), Bullet.BulletType.MONSTER);
+        assertTrue(asteroid.hit(bullet));
+    }
+
+    @Test
+    void testNoHitWithBulletNotAtExactPosition() {
+        asteroid = new Asteroid(position, true, 2);
+        Bullet bullet = new Bullet(new Position(6, 6), Bullet.BulletType.MONSTER);
+        assertFalse(asteroid.hit(bullet));
     }
 }

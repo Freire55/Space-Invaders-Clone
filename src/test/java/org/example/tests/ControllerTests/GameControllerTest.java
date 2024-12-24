@@ -1,4 +1,4 @@
-package org.example.model.ControllerTests;
+package org.example.tests.ControllerTests;
 
 import org.example.model.Arena;
 import org.example.controller.GameController;

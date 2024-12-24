@@ -1,4 +1,4 @@
-package org.example.model.ControllerTests;
+package org.example.tests.ControllerTests;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -9,7 +9,6 @@ import org.example.states.GameState;
 import org.example.states.MenuState;
 import org.example.states.PlayingState;
 import org.junit.jupiter.api.*;
-import org.mockito.*;
 
 import java.io.IOException;
 

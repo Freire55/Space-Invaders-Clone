@@ -1,7 +1,6 @@
 package org.example.controller;
 
 import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
 import org.example.model.Arena;
 
 public class GameOverController {

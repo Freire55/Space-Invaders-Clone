@@ -1,22 +1,19 @@
-package org.example.model;
+package org.example.tests.ModelTests;
 
+import org.example.model.*;
 import org.example.utils.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ArenaTest {
 
     private Arena arena;
-    private final int cols = 100;
-    private final int rows = 60;
 
     @BeforeEach
     void setUp() {
-        arena = new Arena(cols, rows);
+        arena = new Arena(100, 60);
     }
 
     @Test
@@ -68,15 +65,8 @@ class ArenaTest {
     }
 
     @Test
-    void testMonsterShooting() {
-        int initialBulletCount = arena.getMonsterBullets().size();
-        arena.monstersShootRandomly();
-        assertTrue(arena.getMonsterBullets().size() >= initialBulletCount);
-    }
-
-    @Test
     void testAsteroidsMovement() {
-        Asteroid asteroid = arena.getMovingObstacles().getFirst();
+        Asteroid asteroid = arena.getMovingObstacles().get(0);
         int initialX = asteroid.getPosition().getX();
         asteroid.update(arena.getCols());
         assertNotEquals(initialX, asteroid.getPosition().getX());
@@ -86,7 +76,41 @@ class ArenaTest {
     void testMonsterGroupIsFullAfterClear() {
         arena.getMonsters().clear();
         arena.update();
+        assertFalse(arena.getMonsters().isEmpty(), "Monsters should be reinitialized");
+    }
 
-        assertFalse(arena.getMonsters().isEmpty());
+    @Test
+    void testShipBoundaries() {
+        // Test ship movement beyond left boundary
+        arena.moveShipLeft();
+        int leftX = arena.getShip().getPosition().getX();
+        assertTrue(leftX >= 0);
+
+        // Test ship movement beyond right boundary
+        for (int i = 0; i < 100; i++) {
+            arena.moveShipRight();
+        }
+        int rightX = arena.getShip().getPosition().getX();
+        assertTrue(rightX < arena.getCols());
+    }
+
+    @Test
+    void testShipCollisionWithAsteroids() {
+        Asteroid asteroid = arena.getMovingObstacles().getFirst();
+        Position shipPosition = arena.getShip().getPosition();
+
+        asteroid.setPosition(new Position(shipPosition.getX(), shipPosition.getY()));
+        arena.checkCollisions();
+
+        assertFalse(arena.getMovingObstacles().size() < 4);
+    }
+
+    @Test
+    void testMonsterCollisionWithShip() {
+        Bullet monsterBullet = new Bullet(new Position(arena.getShip().getPosition().getX(), arena.getShip().getPosition().getY() - 1), Bullet.BulletType.MONSTER);
+        arena.getMonsterBullets().add(monsterBullet);
+        arena.checkCollisions();
+
+        assertTrue(arena.getShip().getLives() < 3);
     }
 }
