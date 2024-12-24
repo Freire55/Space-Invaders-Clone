@@ -28,6 +28,8 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
 - **Pause State** - Player can pause the game.
 
 <p align="center" justify="center"> <img src="images/mockups/powerup.png"/> </p> <p align="center"> <b><i>Fig 3. Power-up System</i></b> </p>
+
+
 <p align="center" justify="center"> <img src="images/mockups/arenaSelection.png"/> </p> <p align="center"> <b><i>Fig 4. Arena Selection</i></b> </p>
 <p align="center" justify="center"> <img src="images/mockups/pause.png"/> </p> <p align="center"> <b><i>Fig 5. Pause State</i></b> </p>
 
