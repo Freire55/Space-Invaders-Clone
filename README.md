@@ -206,8 +206,8 @@ Coverage Report
 
 
 Mutation Testing Report
+
 [View Mutation Testing Report](pitest/index.html)
-[View Mutation Testing Report](http://localhost:63342/LDTS_Project/pitest/org.example.model/index.html)
 
 ### Self-Evaluation
 
