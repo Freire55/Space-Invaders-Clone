@@ -66,7 +66,7 @@ class GameControllerTest {
         when(key.getKeyType()).thenReturn(KeyType.Character);
         when(key.getCharacter()).thenReturn(' ');
 
-        controller.handleInput(key); // First shoot
+        controller.handleInput(key);
         verify(arena, times(1)).shootBullet();
 
         Thread.sleep(600);

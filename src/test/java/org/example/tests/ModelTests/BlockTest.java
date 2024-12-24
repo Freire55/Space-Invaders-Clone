@@ -18,13 +18,12 @@ class BlockTest {
 
     @BeforeEach
     void setUp() {
-        initialPosition = new Position(5, 5);  // Position of the block on the grid
+        initialPosition = new Position(5, 5);
         block = new Block(initialPosition);
     }
 
     @Test
     void testBlockInitialState() {
-        // Test if the block's initial state is set correctly.
         String[] expectedLines = {
                 "█████████",
                 "█████████",

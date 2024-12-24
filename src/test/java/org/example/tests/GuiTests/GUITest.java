@@ -22,9 +22,7 @@ class GUITest {
         gui = new GUI(screenMock);
     }
 
-    // ---------------------------------------------------------
-    // TEST GETSCREEN
-    // ---------------------------------------------------------
+
     @Test
     @DisplayName("getScreen: Returns Screen Object")
     void getScreen_ShouldReturnScreen() {
@@ -32,9 +30,7 @@ class GUITest {
         assertEquals(screenMock, retrievedScreen, "getScreen should return the mocked screen.");
     }
 
-    // ---------------------------------------------------------
-    // TEST CLOSE METHOD
-    // ---------------------------------------------------------
+
     @Test
     @DisplayName("close: Stops the screen safely when not null")
     void close_ShouldStopScreenWhenNotNull() throws IOException {

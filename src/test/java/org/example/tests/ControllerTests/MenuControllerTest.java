@@ -50,14 +50,11 @@ class MenuControllerTest {
     @Test
     @DisplayName("HandleInput: Invalid Key Character")
     void handleInput_InvalidKey() {
-        // Arrange
         when(keyStroke.getKeyType()).thenReturn(KeyType.Character);
         when(keyStroke.getCharacter()).thenReturn('x'); // Invalid character
 
-        // Act
         controller.handleInput(keyStroke);
 
-        // Assert
         assertFalse(controller.shouldStartGame());
         assertFalse(controller.shouldQuitGame());
     }
@@ -85,7 +82,6 @@ class MenuControllerTest {
     @Test
     @DisplayName("Initial State: No Key Pressed")
     void initialState_NoKeyPressed() {
-        // Assert initial state
         assertFalse(controller.shouldStartGame());
         assertFalse(controller.shouldQuitGame());
     }
