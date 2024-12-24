@@ -183,7 +183,7 @@ Relevant code links:
  - [Monster Class](src/main/java/org/example/model/Monster.java)
  - [MonsterGroup Class](src/main/java/org/example/model/MonsterGroup.java)
 
-<p align="center" justify="center"> <img src="images/UML/compositeUML.png"/> </p> <p align="center"> <b><i>Fig 9. Composite Design Pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/uml/compositeUML.png"/> </p> <p align="center"> <b><i>Fig 9. Composite Design Pattern</i></b> </p>
 
 **Consequences:**
 Consequences
