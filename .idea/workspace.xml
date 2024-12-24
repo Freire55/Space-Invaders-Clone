@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="21f4fce0-e1d5-464c-9864-512d3a3e19b6" name="Changes" comment="template design pattern uml" />
+    <list default="true" id="21f4fce0-e1d5-464c-9864-512d3a3e19b6" name="Changes" comment="template design pattern uml">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -57,69 +59,69 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Game.executor": "Run",
-    "Gradle.ArenaTest.executor": "Run",
-    "Gradle.ArenaTest.testGameOver.executor": "Coverage",
-    "Gradle.ArenaTest.testMonstersShootRandomly.executor": "Coverage",
-    "Gradle.ArenaTest.testRestartGame.executor": "Coverage",
-    "Gradle.ArenaTest.testUpdateMonsters.executor": "Coverage",
-    "Gradle.AsteroidTest.executor": "Coverage",
-    "Gradle.AsteroidTest.testChangeDirectionAtLeftBoundary.executor": "Coverage",
-    "Gradle.AsteroidTest.testHit.executor": "Coverage",
-    "Gradle.AsteroidTest.testUpdateMovingRight.executor": "Coverage",
-    "Gradle.BlockTest.executor": "Coverage",
-    "Gradle.BlockTest.testHitOnAlreadyHitBlock.executor": "Coverage",
-    "Gradle.BlockTest.testHitOnBlock.executor": "Coverage",
-    "Gradle.BlockTest.testIsEmpty.executor": "Coverage",
-    "Gradle.Build BrickBreaker.executor": "Run",
-    "Gradle.Build LDTS_Project.executor": "Run",
-    "Gradle.Build projeto_ldts.executor": "Run",
-    "Gradle.BulletTest.executor": "Coverage",
-    "Gradle.BulletTest.testMoveDown.executor": "Coverage",
-    "Gradle.BulletTest.testMoveUp.executor": "Coverage",
-    "Gradle.GUITest.executor": "Run",
-    "Gradle.GameControllerTest.executor": "Coverage",
-    "Gradle.GameOverControllerTest.executor": "Run",
-    "Gradle.GameOverStateTest.executor": "Run",
-    "Gradle.GameTest.executor": "Run",
-    "Gradle.MenuControllerTest.executor": "Run",
-    "Gradle.MenuStateTest.executor": "Run",
-    "Gradle.MonsterTest.executor": "Coverage",
-    "Gradle.MonsterTest.testHit.executor": "Coverage",
-    "Gradle.MonsterTest.testMove (1).executor": "Coverage",
-    "Gradle.MonsterTest.testMove.executor": "Coverage",
-    "Gradle.MonsterTest.testShoot.executor": "Coverage",
-    "Gradle.ShipTest (1).executor": "Coverage",
-    "Gradle.ShipTest.executor": "Coverage",
-    "Gradle.ShipTest.testShoot.executor": "Coverage",
-    "Gradle.ShipTest.testUpdateBullets.executor": "Coverage",
-    "Gradle.ShipTest.testUpdateBulletsMonsterBullet.executor": "Coverage",
-    "Gradle.SpecialEnemyTest.executor": "Coverage",
-    "Gradle.SpecialEnemyTest.testHit.executor": "Coverage",
-    "Gradle.SpecialEnemyTest.testHitOutsideRange.executor": "Coverage",
-    "Gradle.SpecialEnemyTest.testUpdateInactiveEnemy.executor": "Coverage",
-    "Gradle.StateControllerTest.executor": "Run",
-    "Gradle.TerminalGUITest.executor": "Run",
-    "Gradle.Tests in 'LDTS_Project.test'.executor": "Coverage",
-    "Gradle.Tests in 'org.example'.executor": "Coverage",
-    "Gradle.Tests in 'org.example.model'.executor": "Coverage",
-    "Gradle.Tests in 'org.example.tests'.executor": "Coverage",
-    "Gradle.Tests in 'org.example.tests.ModelTests'.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/duarte/IdeaProjects/BrickBreaker/images/uml",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "reference.settings.ide.settings.uml",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Game.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ArenaTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.ArenaTest.testGameOver.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.ArenaTest.testMonstersShootRandomly.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.ArenaTest.testRestartGame.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.ArenaTest.testUpdateMonsters.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.AsteroidTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.AsteroidTest.testChangeDirectionAtLeftBoundary.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.AsteroidTest.testHit.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.AsteroidTest.testUpdateMovingRight.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.BlockTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.BlockTest.testHitOnAlreadyHitBlock.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.BlockTest.testHitOnBlock.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.BlockTest.testIsEmpty.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.Build BrickBreaker.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build LDTS_Project.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build projeto_ldts.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.BulletTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.BulletTest.testMoveDown.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.BulletTest.testMoveUp.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.GUITest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.GameControllerTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.GameOverControllerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.GameOverStateTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.GameTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.MenuControllerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.MenuStateTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.MonsterTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.MonsterTest.testHit.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.MonsterTest.testMove (1).executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.MonsterTest.testMove.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.MonsterTest.testShoot.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.ShipTest (1).executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.ShipTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.ShipTest.testShoot.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.ShipTest.testUpdateBullets.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.ShipTest.testUpdateBulletsMonsterBullet.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.SpecialEnemyTest.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.SpecialEnemyTest.testHit.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.SpecialEnemyTest.testHitOutsideRange.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.SpecialEnemyTest.testUpdateInactiveEnemy.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.StateControllerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.TerminalGUITest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Tests in 'LDTS_Project.test'.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.Tests in 'org.example'.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.Tests in 'org.example.model'.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.Tests in 'org.example.tests'.executor&quot;: &quot;Coverage&quot;,
+    &quot;Gradle.Tests in 'org.example.tests.ModelTests'.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/duarte/IdeaProjects/BrickBreaker/images/uml&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.ide.settings.uml&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/images/uml" />
@@ -263,14 +265,6 @@
         <item itemvalue="Gradle.MenuStateTest" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fdfe4dae3a2d-intellij.indexing.shared.core-IU-243.22562.218" />
-        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-IU-243.22562.218" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
