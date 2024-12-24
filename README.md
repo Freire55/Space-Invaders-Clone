@@ -110,7 +110,7 @@ Relevant code links:
  - [PlayingState Class](src/main/java/org/example/states/PlayingState.java)
  - [GameOverState Class](src/main/java/org/example/states/GameOverState.java)
 
-<p align="center" justify="center"> <img src="images/UML/StateDP.png"/> </p> <p align="center"> <b><i>Fig 7. State Design Pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/uml/StateUML.png"/> </p> <p align="center"> <b><i>Fig 7. State Design Pattern</i></b> </p>
 
 **Consequences:**
 
