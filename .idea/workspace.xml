@@ -5,24 +5,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="21f4fce0-e1d5-464c-9864-512d3a3e19b6" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/screenshots/monstersAndSpecialEnemy.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/screenshots/pointsAndLives.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/screenshots/testingCoverage.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/uml/MVC.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/uml/compositionUML.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/uml/stateUML.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/images/uml/templateUML.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/MonsterGroupTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Ecra_Inicial.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Interface Jogo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Game.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/GameOverController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/GameOverController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/StateController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/StateController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/gui/GUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/gui/GUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Block.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Block.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Bullet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Bullet.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/states/GameOverState.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/states/GameOverState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/Viewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/Viewer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/AsteroidViewer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/viewer/game/AsteroidViewer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ControllerTests/GameOverControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ControllerTests/GameOverControllerTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ControllerTests/StateControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ControllerTests/StateControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/controller/GameController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/model/Arena.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/model/Arena.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/GameTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/GameTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/BlockTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/BlockTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/BulletTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/BulletTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/ArenaTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/ArenaTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/AsteroidTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/AsteroidTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/MonsterTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/MonsterTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/ShipTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/ShipTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/SpecialEnemyTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ModelTests/SpecialEnemyTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/GameViewerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/tests/ViewerTests/GameViewerTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -124,7 +126,7 @@
     "Gradle.projeto_ldts [:org.example.Game.main()].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "Merging master",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/joao/Documents/2_ano/LDTS/projeto_ldts",
     "node.js.detected.package.eslint": "true",
