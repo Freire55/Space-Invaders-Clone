@@ -4,9 +4,8 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import org.example.viewer.Viewer;
 
-public class MenuViewer implements Viewer {
+public class MenuViewer {
     private final int cols;
     private final int rows;
 
@@ -15,7 +14,6 @@ public class MenuViewer implements Viewer {
         this.rows = Math.max(rows, 0);
     }
 
-    @Override
     public void draw(TextGraphics graphics) {
         if (graphics == null) {
             throw new NullPointerException("TextGraphics cannot be null");

@@ -4,7 +4,6 @@ import org.example.model.Asteroid;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.TerminalPosition;
-import org.example.viewer.Viewer;
 
 public class AsteroidViewer{
     public void draw(Asteroid obstacle, TextGraphics graphics) {

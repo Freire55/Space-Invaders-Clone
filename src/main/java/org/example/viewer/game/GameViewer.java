@@ -5,9 +5,8 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
-import org.example.viewer.Viewer;
 
-public class GameViewer implements Viewer {
+public class GameViewer  {
     private final Arena arena;
     private final BlockViewer blockViewer;
     private final MonsterViewer monsterViewer;
@@ -26,7 +25,6 @@ public class GameViewer implements Viewer {
         this.shipViewer = new ShipViewer();
     }
 
-    @Override
     public void draw(TextGraphics graphics) {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#111111"));
         graphics.fillRectangle(new TerminalPosition(0, 0), new TerminalSize(arena.getCols(), arena.getRows()), ' ');
