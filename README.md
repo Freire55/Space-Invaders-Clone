@@ -206,7 +206,7 @@ Coverage Report
 
 
 Mutation Testing Report
- - View Mutation Testing Report
+[View Mutation Testing Report](pitest/index.html)
 
 ### Self-Evaluation
 
