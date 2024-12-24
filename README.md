@@ -168,7 +168,7 @@ The initial approach required iterating over all monsters and applying the opera
 
 **The Pattern:**
 
-The Composite Design Pattern was applied. This pattern treats individual objects and compositions of objects uniformly by defining a common interface for both. It was chosen because:
+The **Composite Design Pattern** was applied. This pattern treats individual objects and compositions of objects uniformly by defining a common interface for both. It was chosen because:
  - It allows treating individual monsters and groups of monsters as a single entity.
  - It simplifies group-based operations, like updating or damaging all monsters at once (although not implemented yet, it could very easily be useful in a future implementation).
 
