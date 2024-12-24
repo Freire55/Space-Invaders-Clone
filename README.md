@@ -2,7 +2,7 @@
 
 Space Invaders Reborn is a retro-style arcade shooter where players control a spaceship that can shoot bullets. The player must destroy enemies to get points and dodge enemy bullets to survive as long as possible. The goal is to get as much points as possible. The game features dynamic enemy patterns and a simple but intuitive GUI.
 
-This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João Martins* (up...) and *Tomás Freire* (up...) for LDTS 2024-25.
+This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João Martins* (up202207341@fe.up.pt) and *Tomás Freire* (up...) for LDTS 2024-25.
 
 ### Implemented Features
 
@@ -17,7 +17,6 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
  - **Score and Lives System** - Players earn points by destroying enemies and lose lives when hit by enemy bullets.
  - **Respawn** - Enemies always respawn when all are destroyed. The game only ends when the player loses 3 lives.
 
-![](src/images/gifs/monstersAndSpecialEnemy.png)
 
 <p align="center" justify="center"> <img src="images/screenshots/monstersAndSpecialEnemy.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters (X, Y and Z) and Special Enemy S</i></b> </p>
 
