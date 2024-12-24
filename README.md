@@ -148,7 +148,7 @@ Relevant code links:
  - [Monster Class](src/main/java/org/example/model/Monster.java)
  - [Bullet Class](src/main/java/org/example/model/Bullet.java)
 
-<p align="center" justify="center"> <img src="images/UML/TemplateDP.png"/> </p> <p align="center"> <b><i>Fig 8. Template Design Pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/uml/templateUML.png"/> </p> <p align="center"> <b><i>Fig 8. Template Method Design Pattern</i></b> </p>
 
 **Consequences:**
 
