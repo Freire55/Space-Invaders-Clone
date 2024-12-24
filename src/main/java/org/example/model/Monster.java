@@ -4,7 +4,7 @@ import org.example.utils.Position;
 
 import java.util.List;
 
-public abstract class Monster extends ArenaElement implements Enemy, RemovableObject<Monster> {
+public abstract class Monster extends ArenaElement implements Enemy, RemovableObject<Monster>, MonsterComponent {
     private final int points;
 
     public Monster(Position position, int points) {

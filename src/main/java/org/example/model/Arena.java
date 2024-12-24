@@ -87,7 +87,7 @@ public class Arena {
         if (gameOver) return;
 
         ship.updateBullets();
-        monsterGroup.updateMovement();
+        monsterGroup.update(cols);
         monstersShootRandomly();
         checkCollisions();
         monsterBullets.forEach(Bullet::moveDown);

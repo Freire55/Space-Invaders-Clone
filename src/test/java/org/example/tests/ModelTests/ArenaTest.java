@@ -76,17 +76,15 @@ class ArenaTest {
     void testMonsterGroupIsFullAfterClear() {
         arena.getMonsters().clear();
         arena.update();
-        assertFalse(arena.getMonsters().isEmpty(), "Monsters should be reinitialized");
+        assertFalse(arena.getMonsters().isEmpty());
     }
 
     @Test
     void testShipBoundaries() {
-        // Test ship movement beyond left boundary
         arena.moveShipLeft();
         int leftX = arena.getShip().getPosition().getX();
         assertTrue(leftX >= 0);
 
-        // Test ship movement beyond right boundary
         for (int i = 0; i < 100; i++) {
             arena.moveShipRight();
         }
@@ -113,4 +111,49 @@ class ArenaTest {
 
         assertTrue(arena.getShip().getLives() < 3);
     }
+    @Test
+    void testMonsterShooting() {
+        int initialBulletCount = arena.getMonsterBullets().size();
+        for (int i = 0; i < 1000; i++) {
+            arena.monstersShootRandomly();
+        }
+        assertTrue(arena.getMonsterBullets().size() > initialBulletCount);
+    }
+
+    @Test
+    void testScoreIncreaseOnMonsterHit() {
+        Monster monster = arena.getMonsters().get(0);
+        Bullet bullet = new Bullet(monster.getPosition(), Bullet.BulletType.SHIP);
+        int initialScore = arena.getScore();
+        arena.getShip().getBullets().add(bullet);
+        arena.checkCollisions();
+        assertTrue(arena.getScore() > initialScore);
+    }
+
+    @Test
+    void testGameRestartResetsAllEntities() {
+        arena.restartGame();
+        assertEquals(3, arena.getShip().getLives());
+        assertFalse(arena.isGameOver());
+        assertFalse(arena.getMonsters().isEmpty());
+        assertFalse(arena.getBlocks().isEmpty());
+    }
+
+
+    @Test
+    void testBoundaryConditionsForMonsterGroup() {
+        arena.getMonsters().clear();
+        arena.update();
+        assertFalse(arena.getMonsters().isEmpty());
+    }
+
+    @Test
+    void testShipShootsMultipleBullets() {
+        int initialBulletCount = arena.getShip().getBullets().size();
+        for (int i = 0; i < 5; i++) {
+            arena.shootBullet();
+        }
+        assertEquals(initialBulletCount + 5, arena.getShip().getBullets().size());
+    }
+
 }

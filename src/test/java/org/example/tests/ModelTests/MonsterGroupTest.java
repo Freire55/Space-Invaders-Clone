@@ -67,7 +67,7 @@ class MonsterGroupTest {
         when(monster1.getPosition().getX()).thenReturn(5);
         when(monster2.getPosition().getX()).thenReturn(5);
 
-        monsterGroup.updateMovement();
+        monsterGroup.update(10);
 
         // Verify that the monsters move right
         // Since there are no setX/setY methods, this tests that the monsters interact with the positions
@@ -81,8 +81,8 @@ class MonsterGroupTest {
         when(monster1.getPosition().getX()).thenReturn(5);
         when(monster2.getPosition().getX()).thenReturn(5);
 
-        monsterGroup.updateMovement();  // Move right first
-        monsterGroup.updateMovement();  // Direction should reverse to left
+        monsterGroup.update(10);  // Move right first
+        monsterGroup.update(10);  // Direction should reverse to left
 
         // Verify the positions of the monsters
         verify(monster1).getPosition();  // Interaction should still be done through position
@@ -95,7 +95,7 @@ class MonsterGroupTest {
         when(monster1.getPosition().getX()).thenReturn(0);  // Left boundary
         when(monster2.getPosition().getX()).thenReturn(9); // Right boundary
 
-        monsterGroup.updateMovement(); // Update movement, direction should change
+        monsterGroup.update(10); // Update movement, direction should change
 
         // Verify the monsters' Y positions change after hitting the boundary
         verify(monster1).getPosition(); // Simulated check for boundary change
@@ -108,8 +108,8 @@ class MonsterGroupTest {
         when(monster1.getPosition().getX()).thenReturn(0);
         when(monster2.getPosition().getX()).thenReturn(9);
 
-        monsterGroup.updateMovement(); // Move right
-        monsterGroup.updateMovement(); // Boundary hit and reverse direction
+        monsterGroup.update(10); // Move right
+        monsterGroup.update(10); // Boundary hit and reverse direction
 
         // Verify that the Y positions of both monsters are incremented
         verify(monster1).getPosition(); // Y should increment after boundary hit
@@ -123,8 +123,8 @@ class MonsterGroupTest {
         when(monster1.getPosition().getX()).thenReturn(1); // Near left boundary
         when(monster2.getPosition().getX()).thenReturn(8); // Near right boundary
 
-        monsterGroup.updateMovement(); // Move right
-        monsterGroup.updateMovement(); // Move left (reverse direction)
+        monsterGroup.update(10); // Move right
+        monsterGroup.update(10); // Move left (reverse direction)
 
         // Verify that both monsters' Y positions increase after boundary reversal
         verify(monster1).getPosition(); // Position interaction check

@@ -16,7 +16,7 @@ public class GameOverState implements GameState {
 
     public GameOverState(Arena arena) {
         this.arena = arena;
-        this.controller = new GameOverController(arena);
+        this.controller = new GameOverController();
         this.viewer = new GameOverViewer();
     }
 

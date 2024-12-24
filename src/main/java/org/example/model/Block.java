@@ -19,6 +19,11 @@ public class Block extends ArenaElement implements Entity, RemovableObject<Block
         };
     }
 
+    public Block(Position position, List<String> lines) {
+        super(position);
+        this.lines = lines.toArray(new String[0]);
+    }
+
     @Override
     public boolean hit(Bullet bullet) {
         int bulletX = bullet.getPosition().getX();
@@ -49,7 +54,8 @@ public class Block extends ArenaElement implements Entity, RemovableObject<Block
 
     public boolean isEmpty() {
         for (String line : lines) {
-            for (char c : line.toCharArray()) {
+            for (int i = 0; i < line.length(); i++) {
+                char c = line.charAt(i);
                 if (c == '█') {
                     return false;
                 }

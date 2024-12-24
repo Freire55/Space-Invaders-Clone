@@ -2,7 +2,7 @@
 
 Space Invaders Reborn is a retro-style arcade shooter where players control a spaceship that can shoot bullets. The player must destroy enemies to get points and dodge enemy bullets to survive as long as possible. The goal is to get as much points as possible. The game features dynamic enemy patterns and a simple but intuitive GUI.
 
-This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João Martins* (up...) and *Tomás Freire* (up...) for LDTS 2024-25.
+This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João Martins* (up202207341@fe.up.pt) and *Tomás Freire* (up202306202@fe.up.pt) for LDTS 2024-25.
 
 ### Implemented Features
 
@@ -17,7 +17,6 @@ This project was developed by *Duarte Bragança* (up202306024@fe.up.pt), *João 
  - **Score and Lives System** - Players earn points by destroying enemies and lose lives when hit by enemy bullets.
  - **Respawn** - Enemies always respawn when all are destroyed. The game only ends when the player loses 3 lives.
 
-![](src/images/gifs/monstersAndSpecialEnemy.png)
 
 <p align="center" justify="center"> <img src="images/screenshots/monstersAndSpecialEnemy.png"/> </p> <p align="center"> <b><i>Fig 1. Monsters (X, Y and Z) and Special Enemy S</i></b> </p>
 
@@ -159,44 +158,44 @@ Benefits:
 Liabilities:
  - Tightly couples subclasses to the base class, making refactoring challenging if the shared logic needs to change significantly.
 
-#### ORGANIZING ENEMY TYPES AND SHARED BEHAVIOR
+#### GROUPING AND MANAGING MONSTERS AS A SINGLE UNIT
 
-**Problem in Context:**
+**Problem in Context:** Managing individual monsters became unefficient when implementing operations that should affect either all monsters ( like moving a row ) or individual monsters.
 
-The game included multiple enemy types (MonsterX, MonsterY, MonsterZ), each with distinct behaviors. Initially, their logic was implemented directly in one class, resulting in:
- - Bloated and hard-to-read code.
- - Difficulty in adding new enemy types without modifying existing logic.
+The initial approach required iterating over all monsters and applying the operation manually, which led to an increased complexity in managing collective operations like group updates.
 
 **The Pattern:**
 
-The **Composition Design Pattern** was applied. Instead of relying on a monolithic hierarchy, common functionality was encapsulated in a base class (Monster), and specific behaviors were implemented in subclasses (MonsterX, MonsterY, MonsterZ). Additionally, interfaces (Entity, MovingObstacle, Enemy) were used to define common behaviors.
+The Composite Design Pattern was applied. This pattern treats individual objects and compositions of objects uniformly by defining a common interface for both. It was chosen because:
+ - It allows treating individual monsters and groups of monsters as a single entity.
+ - It simplifies group-based operations, like updating or damaging all monsters at once (although not implemented yet, it could very easily be useful in a future implementation).
 
 **Implementation:**
 
-The following UML diagram illustrates the design:
- - Abstract Base Class: Monster, defining shared behavior for all enemies.
- - Subclasses: MonsterX, MonsterY, MonsterZ, specializing enemy-specific behavior.
- - Interfaces: Entity, MovingObstacle, and Enemy to define common contracts.
+he following UML diagram illustrates the design:
+ - Component Interface: MonsterComponent, defining methods such as update() and hit().
+ - Leaf Class: Monster, representing individual monsters.
+ - Composite Class: MonsterGroup, containing a collection of Monster objects.
 
 Relevant code links:
+ - [MonsterComponent Interface](src/main/java/org/example/model/MonsterComponent.java)
  - [Monster Class](src/main/java/org/example/model/Monster.java)
- - [MonsterX Class](src/main/java/org/example/model/MonsterX.java)
- - [Entity Interface](src/main/java/org/example/model/Entity.java)
+ - [MonsterGroup Class](src/main/java/org/example/model/MonsterGroup.java)
 
-<p align="center" justify="center"> <img src="images/UML/CompositionDP.png"/> </p> <p align="center"> <b><i>Fig 9. State Design Pattern</i></b> </p>
+<p align="center" justify="center"> <img src="images/uml/compositeUML.png"/> </p> <p align="center"> <b><i>Fig 9. Composite Design Pattern</i></b> </p>
 
 **Consequences:**
+Consequences
 
 Benefits:
- - Encourages reuse of shared behavior while allowing customization for specific enemy types.
- - Simplifies the addition of new enemy types, adhering to the Open-Closed Principle.
+ - Enables treating individual monsters and groups of monsters uniformly.
+ - Simplifies group operations, such as moving all monsters together or applying area damage.
 
 Liabilities:
- - Increased complexity due to the introduction of interfaces and additional subclasses.
+ - Introduces an additional layer of abstraction, which may slightly increase complexity.
 
 ### Known Code Smells
- - Hardcoded Values: Some thresholds (e.g., spawn intervals) are hardcoded and could be made configurable.
- - UI Responsiveness: Minor lag when rapidly shooting and moving.
+We used errorprone and eleminated all the known code smells
 
 ### Testing
 Coverage Report
@@ -210,8 +209,8 @@ Mutation Testing Report
 ### Self-Evaluation
 
 The project was a collaborative effort, with significant contributions from all team members.
- - Duarte Bragança: 
- - João Martins:
- - Tomás Freire:
+ - Duarte Bragança: 33.3%
+ - João Martins: 33.3%
+ - Tomás Freire: 33.3%
 
 

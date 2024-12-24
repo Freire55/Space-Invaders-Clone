@@ -18,6 +18,8 @@ class SpecialEnemyTest {
         specialEnemy = new SpecialEnemy();
     }
 
+
+
     @Test
     void testActivate() {
         specialEnemy.activate(10, true);
@@ -80,7 +82,6 @@ class SpecialEnemyTest {
     void testUpdateMovementRight() {
         specialEnemy.activate(5, true);
 
-        // Ensure movement to the right
         specialEnemy.update(140);
         assertEquals(5, specialEnemy.getPosition().getX());
 
@@ -126,4 +127,89 @@ class SpecialEnemyTest {
 
         assertTrue(points == 50 || points == 100 || points == 150 || points == 200 || points == 250);
     }
+
+    @Test
+    void testUpdateDeactivationAtRightBoundary() {
+        specialEnemy.activate(139, true);
+
+        specialEnemy.update(140);
+        specialEnemy.update(140);
+
+        assertFalse(specialEnemy.isActive());
+    }
+
+    @Test
+    void testUpdateDeactivationAtLeftBoundary() {
+        specialEnemy.activate(1, false);
+
+        specialEnemy.update(140);
+        specialEnemy.update(140);
+
+        assertFalse(specialEnemy.isActive());
+    }
+
+
+    @Test
+    void testHitNoPassThrough() {
+        specialEnemy.activate(10, true);
+
+        Bullet bullet = mock(Bullet.class);
+        when(bullet.getPosition()).thenReturn(new Position(12, 12));
+        when(bullet.getPreviousPosition()).thenReturn(new Position(10, 10));
+
+        boolean hit = specialEnemy.hit(bullet);
+
+        assertFalse(hit);
+        assertTrue(specialEnemy.isActive());
+    }
+
+    @Test
+    void testSetPositionX() {
+        Position initialPosition = specialEnemy.getPosition();
+        assertNotNull(initialPosition);
+
+        Position newPosition = new Position(10, initialPosition.getY());
+        specialEnemy.setPosition(newPosition);
+
+        assertEquals(10, specialEnemy.getPosition().getX());
+        assertEquals(initialPosition.getY(), specialEnemy.getPosition().getY());
+    }
+
+    @Test
+    void testSetPositionY() {
+        Position initialPosition = specialEnemy.getPosition();
+        assertNotNull(initialPosition);
+
+        Position newPosition = new Position(initialPosition.getX(), 15);
+        specialEnemy.setPosition(newPosition);
+
+        assertEquals(initialPosition.getX(), specialEnemy.getPosition().getX());
+        assertEquals(15, specialEnemy.getPosition().getY());
+    }
+
+    @Test
+    void testSetPositionXNegative() {
+        Position initialPosition = specialEnemy.getPosition();
+        assertNotNull(initialPosition);
+
+        Position newPosition = new Position(-10, initialPosition.getY());
+        specialEnemy.setPosition(newPosition);
+
+        assertEquals(-10, specialEnemy.getPosition().getX());
+        assertEquals(initialPosition.getY(), specialEnemy.getPosition().getY());
+    }
+
+    @Test
+    void testSetPositionYNegative() {
+        Position initialPosition = specialEnemy.getPosition();
+        assertNotNull(initialPosition);
+
+        Position newPosition = new Position(initialPosition.getX(), -15);
+        specialEnemy.setPosition(newPosition);
+
+        assertEquals(initialPosition.getX(), specialEnemy.getPosition().getX());
+        assertEquals(-15, specialEnemy.getPosition().getY());
+    }
+
+
 }
