@@ -210,8 +210,8 @@ Mutation Testing Report
 ### Self-Evaluation
 
 The project was a collaborative effort, with significant contributions from all team members.
- - Duarte Bragança: 
- - João Martins:
- - Tomás Freire:
+ - Duarte Bragança: 33.3%
+ - João Martins: 33.3%
+ - Tomás Freire: 33.3%
 
 
