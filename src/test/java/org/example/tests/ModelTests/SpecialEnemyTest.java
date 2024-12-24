@@ -11,13 +11,10 @@ import static org.mockito.Mockito.*;
 class   SpecialEnemyTest {
 
     private SpecialEnemy specialEnemy;
-    private Position position;
 
     @BeforeEach
     void setUp() {
         specialEnemy = new SpecialEnemy();
-        position = mock(Position.class);
-        when(position.getY()).thenReturn(5);
     }
 
     @Test

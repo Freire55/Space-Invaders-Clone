@@ -12,20 +12,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GameOverControllerTest {
 
-    @Mock
-    private Arena arena;
-
-    private GameOverController controller;
-
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        controller = new GameOverController(arena);
     }
 
     @Test
     @DisplayName("HandleInput: Restart Game on Space Key")
     void handleInput_RestartGame() {
+        GameOverController controller = new GameOverController();
+
         KeyStroke key = mock(KeyStroke.class);
         when(key.getKeyType()).thenReturn(KeyType.Character);
         when(key.getCharacter()).thenReturn(' ');
@@ -39,6 +35,8 @@ class GameOverControllerTest {
     @Test
     @DisplayName("HandleInput: Invalid Key Does Nothing")
     void handleInput_InvalidKey() {
+        GameOverController controller = new GameOverController();
+
         KeyStroke key = mock(KeyStroke.class);
         when(key.getKeyType()).thenReturn(KeyType.ArrowUp);
 
@@ -50,6 +48,8 @@ class GameOverControllerTest {
     @Test
     @DisplayName("HandleInput: Null Key Does Nothing")
     void handleInput_NullKey() {
+        GameOverController controller = new GameOverController();
+
         controller.handleInput(null);
 
         assertFalse(controller.shouldRestartGame(), "Null key should not trigger restart.");
@@ -58,6 +58,7 @@ class GameOverControllerTest {
     @Test
     @DisplayName("ShouldRestartGame: Default State")
     void shouldRestartGame_Default() {
+        GameOverController controller = new GameOverController();
         assertFalse(controller.shouldRestartGame(), "Game should not restart by default.");
     }
 }

@@ -6,6 +6,9 @@ import org.example.utils.Position;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class BlockTest {
@@ -80,6 +83,11 @@ class BlockTest {
 
     @Test
     void testHitOutOfBlockBounds() {
-        boolean hit = block.hit(new Bullet(new Position(20,20), Bullet.BulletType.MONSTER));
+        Block block = new Block(new Position(5, 5), Arrays.asList("#####", "#####"));
+        Bullet bullet = new Bullet(new Position(20, 20), Bullet.BulletType.MONSTER);
+
+        boolean hit = block.hit(bullet);
+
+        assertFalse(hit, "Bullet outside the block bounds should not register as a hit");
     }
 }

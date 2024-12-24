@@ -49,11 +49,10 @@ public class Game {
      * Stops the game gracefully.
      */
     public void stop() {
-        running = false;
         try {
             gui.close();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Failed to close GUI gracefully: " + e.getMessage());
         }
     }
 
@@ -88,7 +87,7 @@ public class Game {
             // Initialize dependencies
             TerminalGUI gui = new TerminalGUI(140, 60);
             Arena arena = new Arena(140, 60);
-            StateController stateController = new StateController(new MenuState(140, 60));
+            StateController stateController = new StateController(new MenuState(arena.getCols(), arena.getRows()), arena);
 
             // Pass dependencies to Game constructor
             Game game = new Game(gui, arena, stateController);

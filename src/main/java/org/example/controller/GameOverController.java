@@ -4,12 +4,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import org.example.model.Arena;
 
 public class GameOverController {
-    private final Arena arena;
     private boolean restartGame = false;
-
-    public GameOverController(Arena arena) {
-        this.arena = arena;
-    }
 
     public void handleInput(KeyStroke key) {
         if (key == null) return;
@@ -21,6 +16,8 @@ public class GameOverController {
                 } else if (key.getCharacter() == 'q') {
                     System.exit(0);
                 }
+            }
+            default ->{
             }
         }
     }

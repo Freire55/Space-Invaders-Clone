@@ -14,11 +14,10 @@ import java.io.IOException;
 public class StateController {
     private GameState currentState;
     private final Arena arena;
-    private boolean exitGame = false;
 
-    public StateController(GameState initialState) {
-        this.arena = new Arena(140, 60);
+    public StateController(GameState initialState, Arena arena) {
         this.currentState = initialState;
+        this.arena = arena;
     }
 
     public void setState(GameState newState) {
@@ -28,14 +27,16 @@ public class StateController {
     public void handleInput(KeyStroke key) {
         currentState.handleInput(key);
 
-        if (currentState instanceof MenuState menuState && menuState.shouldStartGame()) {
-            currentState = new PlayingState(arena);
+        if (currentState instanceof MenuState menuState) {
+            if (menuState.shouldStartGame()) {
+                currentState = new PlayingState(arena);
+            }
             if (menuState.shouldQuitGame()) {
-                exitGame = true;
+                System.exit(0); // Explicit quit if needed
             }
         }
 
-        if (arena.isGameOver()) {
+        if (arena.isGameOver() && !(currentState instanceof GameOverState)) {
             currentState = new GameOverState(arena);
         }
     }

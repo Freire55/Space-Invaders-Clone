@@ -44,9 +44,6 @@ class GameTest {
         assertNotNull(game, "Game should initialize properly with valid dependencies.");
     }
 
-    // -------------------------------------------------
-    // ✅ Draw Method Tests
-    // -------------------------------------------------
     @Test
     @DisplayName("Draw: Calls GUI Methods Correctly")
     void draw_CallsGUIMethodsCorrectly() throws IOException {

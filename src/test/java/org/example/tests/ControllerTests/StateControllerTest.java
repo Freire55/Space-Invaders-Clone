@@ -29,14 +29,15 @@ class StateControllerTest {
     @BeforeEach
     void setUp() {
         arenaMock = mock(Arena.class);
-        initialStateMock = mock(GameState.class);
+        initialStateMock = mock(GameState.class); // Initial state mock
         menuStateMock = mock(MenuState.class);
         playingStateMock = mock(PlayingState.class);
         gameOverStateMock = mock(GameOverState.class);
         keyStrokeMock = mock(KeyStroke.class);
         graphicsMock = mock(TextGraphics.class);
 
-        stateController = new StateController(initialStateMock);
+        // Initialize StateController with the initial state and arena mock
+        stateController = new StateController(initialStateMock, arenaMock);
     }
 
 

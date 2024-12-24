@@ -54,7 +54,8 @@ class GameViewerTest {
 
         when(bulletMock.getPosition()).thenReturn(new Position(15, 15));
         when(bulletMock.getType()).thenReturn(Bullet.BulletType.SHIP);
-        when(arenaMock.getShip().getBullets()).thenReturn(List.of(bulletMock));
+        when(arenaMock.getShip()).thenReturn(shipMock);
+        when(shipMock.getBullets()).thenReturn(List.of(bulletMock));
         when(arenaMock.getMonsterBullets()).thenReturn(List.of(bulletMock));
 
         when(asteroidMock.getPosition()).thenReturn(new Position(20, 20));
