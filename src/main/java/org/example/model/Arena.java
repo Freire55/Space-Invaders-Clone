@@ -72,6 +72,7 @@ public class Arena {
 
 
 
+
         specialEnemy = new SpecialEnemy();
     }
 
