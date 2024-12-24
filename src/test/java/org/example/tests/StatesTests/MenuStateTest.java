@@ -33,13 +33,10 @@ class MenuStateTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);
 
-        // Use reflection to inject mocks into final fields
         menuState = createMenuStateWithMocks();
     }
 
-    /**
-     * Uses reflection to inject mock dependencies into the private fields.
-     */
+
     private MenuState createMenuStateWithMocks() {
         MenuState state = new MenuState(140, 60);
         try {
@@ -56,14 +53,12 @@ class MenuStateTest {
         return state;
     }
 
-    // Test Constructor Initialization
     @Test
     @DisplayName("Constructor initializes dependencies correctly")
     void constructor_InitializesDependencies() {
         assertNotNull(menuState, "MenuState should be initialized");
     }
 
-    // Test handleInput when the game should start
     @Test
     @DisplayName("HandleInput: Starts game when controller indicates start")
     void handleInput_StartsGame() {
@@ -77,7 +72,6 @@ class MenuStateTest {
         assertFalse(menuState.shouldQuitGame(), "Game should not quit when start is signaled");
     }
 
-    // Test handleInput when the game should quit
     @Test
     @DisplayName("HandleInput: Quits game when controller indicates quit")
     void handleInput_QuitsGame() {
@@ -91,7 +85,6 @@ class MenuStateTest {
         assertFalse(menuState.shouldStartGame(), "Game should not start when quit is signaled");
     }
 
-    // Test handleInput when nothing happens
     @Test
     @DisplayName("HandleInput: Does nothing when neither start nor quit are signaled")
     void handleInput_NoAction() {
@@ -105,7 +98,6 @@ class MenuStateTest {
         assertFalse(menuState.shouldQuitGame(), "Game should not quit without quit signal");
     }
 
-    // Test render method
     @Test
     @DisplayName("Render: Delegates rendering to MenuViewer")
     void render_DelegatesToViewer() throws IOException {
@@ -114,14 +106,12 @@ class MenuStateTest {
         verify(viewerMock, times(1)).draw(textGraphicsMock);
     }
 
-    // Test update method
     @Test
     @DisplayName("Update: Does not perform any operations")
     void update_DoesNothing() {
         assertDoesNotThrow(() -> menuState.update(), "Update should not throw any exceptions");
     }
 
-    // Test shouldStartGame
     @Test
     @DisplayName("ShouldStartGame: Returns correct start state")
     void shouldStartGame_ReturnsCorrectState() {
@@ -135,7 +125,6 @@ class MenuStateTest {
         assertFalse(menuState.shouldStartGame(), "Should return false if controller does not signal start");
     }
 
-    // Test shouldQuitGame
     @Test
     @DisplayName("ShouldQuitGame: Returns correct quit state")
     void shouldQuitGame_ReturnsCorrectState() {

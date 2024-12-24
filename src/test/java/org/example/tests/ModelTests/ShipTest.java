@@ -55,9 +55,9 @@ class ShipTest {
 
     @Test
     void testMoveLeftBeyondBoundary() {
-        ship.getPosition().setX(0); // Set to leftmost boundary
+        ship.getPosition().setX(0);
         ship.moveLeft();
-        assertEquals(0, ship.getPosition().getX()); // Should not move beyond boundary
+        assertEquals(0, ship.getPosition().getX());
     }
 
     @Test
@@ -65,7 +65,7 @@ class ShipTest {
         ship.shoot();
         List<Bullet> bullets = ship.getBullets();
         assertEquals(1, bullets.size());
-        Position expectedPosition = new Position(10, 46); // Bullet should appear 4 units above the ship
+        Position expectedPosition = new Position(10, 46);
         Position actualPosition = bullets.get(0).getPosition();
         assertEquals(expectedPosition.getX(), actualPosition.getX());
         assertEquals(expectedPosition.getY(), actualPosition.getY());
@@ -83,9 +83,9 @@ class ShipTest {
         ship.getBullets().add(mockBullet);
         ship.updateBullets();
 
-        verify(mockBullet).moveUp(); // Verify the call to moveUp()
-        verify(mockPosition, times(2)).getY(); // Ensure that Y was accessed twice
-        assertEquals(1, ship.getBullets().size()); // Ensure bullet still exists
+        verify(mockBullet).moveUp();
+        verify(mockPosition, times(2)).getY();
+        assertEquals(1, ship.getBullets().size());
     }
 
     @Test
@@ -100,9 +100,9 @@ class ShipTest {
         ship.getBullets().add(mockBullet);
         ship.updateBullets();
 
-        verify(mockBullet).moveDown(); // Verify the call to moveDown()
-        verify(mockPosition, times(2)).getY(); // Ensure that Y was accessed twice
-        assertTrue(ship.getBullets().isEmpty()); // Bullet should be removed as it's out of bounds
+        verify(mockBullet).moveDown();
+        verify(mockPosition, times(2)).getY();
+        assertTrue(ship.getBullets().isEmpty());
     }
 
     @Test
@@ -110,10 +110,8 @@ class ShipTest {
         ship.getPosition().setX(10);
         ship.getPosition().setY(50);
 
-        // Test a bullet that hits the ship
         assertTrue(ship.hit(new Bullet(new Position(10, 50), Bullet.BulletType.MONSTER)));
 
-        // Test a bullet that misses the ship
         assertFalse(ship.hit(new Bullet(new Position(0, 0), Bullet.BulletType.MONSTER)));
     }
 
@@ -139,12 +137,10 @@ class ShipTest {
 
     @Test
     void testHitboxCollision() {
-        // Simulate bullet hitting the ship's hitbox
         Bullet bullet = new Bullet(new Position(10, 50), Bullet.BulletType.MONSTER);
-        assertTrue(ship.hit(bullet)); // Bullet should hit based on ship's hitbox
+        assertTrue(ship.hit(bullet));
 
-        // Simulate bullet missing the ship's hitbox
         bullet = new Bullet(new Position(15, 50), Bullet.BulletType.MONSTER);
-        assertFalse(ship.hit(bullet)); // Bullet should miss the hitbox
+        assertFalse(ship.hit(bullet));
     }
 }

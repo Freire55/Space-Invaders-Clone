@@ -79,7 +79,7 @@ class GameTest {
         game.processInput(keyStrokeMock);
 
         verify(stateControllerMock, times(1)).handleInput(keyStrokeMock);
-        verify(guiMock, times(1)).close(); // Ensure GUI is closed via stop()
+        verify(guiMock, times(1)).close();
     }
 
     @Test
@@ -91,7 +91,7 @@ class GameTest {
         game.processInput(keyStrokeMock);
 
         verify(stateControllerMock, times(1)).handleInput(keyStrokeMock);
-        verify(guiMock, times(1)).close(); // Ensure GUI is closed via stop()
+        verify(guiMock, times(1)).close();
     }
 
     @Test

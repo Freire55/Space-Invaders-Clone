@@ -38,9 +38,7 @@ class PlayingStateTest {
         playingState = createPlayingStateWithMocks();
     }
 
-    /**
-     * Uses reflection to inject mock dependencies into the private fields.
-     */
+
     private PlayingState createPlayingStateWithMocks() {
         PlayingState state = new PlayingState(arenaMock);
         try {

@@ -23,9 +23,7 @@ class TerminalGUITest {
         terminalGUI = new TerminalGUI(screenMock);
     }
 
-    // ---------------------------------------------------------
-    // TEST REFRESH METHOD
-    // ---------------------------------------------------------
+
     @Test
     @DisplayName("refresh: Calls refresh on the screen")
     void refresh_ShouldCallRefreshOnScreen() throws IOException {
@@ -33,9 +31,7 @@ class TerminalGUITest {
         verify(screenMock, times(1)).refresh();
     }
 
-    // ---------------------------------------------------------
-    // TEST CLEAR METHOD
-    // ---------------------------------------------------------
+
     @Test
     @DisplayName("clear: Calls clear on the screen")
     void clear_ShouldCallClearOnScreen() throws IOException {
@@ -43,9 +39,7 @@ class TerminalGUITest {
         verify(screenMock, times(1)).clear();
     }
 
-    // ---------------------------------------------------------
-    // TEST POLLINPUT METHOD
-    // ---------------------------------------------------------
+
     @Test
     @DisplayName("pollInput: Returns KeyStroke from screen")
     void pollInput_ShouldReturnKeyStroke() throws IOException {
@@ -67,9 +61,7 @@ class TerminalGUITest {
         verify(screenMock, times(1)).pollInput();
     }
 
-    // ---------------------------------------------------------
-    // TEST INHERITED BEHAVIOR FROM GUI
-    // ---------------------------------------------------------
+
     @Test
     @DisplayName("close: Calls stopScreen on screen safely")
     void close_ShouldStopScreenSafely() throws IOException {

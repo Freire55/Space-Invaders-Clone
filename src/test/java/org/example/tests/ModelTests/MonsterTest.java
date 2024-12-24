@@ -70,7 +70,7 @@ class MonsterTest {
     @Test
     void testHitWithOutOfRangeBullet() {
         Bullet bullet = new Bullet(new Position(5, 10), Bullet.BulletType.SHIP);
-        bullet.moveDown(); // Bullet moves down, so its previous position is now (5, 9)
+        bullet.moveDown();
         boolean hit = monster.hit(bullet);
         assertFalse(hit);
     }
@@ -78,7 +78,7 @@ class MonsterTest {
     @Test
     void testMonsterHitBoundaryCondition() {
         Bullet bullet = new Bullet(new Position(5, 6), Bullet.BulletType.SHIP);
-        bullet.moveUp(); // Move the bullet up to simulate previous position (5, 5)
+        bullet.moveUp();
         boolean hit = monster.hit(bullet);
         assertTrue(hit);
     }
@@ -86,7 +86,7 @@ class MonsterTest {
     @Test
     void testMonsterHitBoundaryConditionNegated() {
         Bullet bullet = new Bullet(new Position(5, 7), Bullet.BulletType.SHIP);
-        bullet.moveUp(); // Move the bullet up to simulate previous position (5, 6)
+        bullet.moveUp();
         boolean hit = monster.hit(bullet);
         assertFalse(hit);
     }

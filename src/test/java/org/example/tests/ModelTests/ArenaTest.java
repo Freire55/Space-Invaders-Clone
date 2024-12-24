@@ -81,12 +81,10 @@ class ArenaTest {
 
     @Test
     void testShipBoundaries() {
-        // Test ship movement beyond left boundary
         arena.moveShipLeft();
         int leftX = arena.getShip().getPosition().getX();
         assertTrue(leftX >= 0);
 
-        // Test ship movement beyond right boundary
         for (int i = 0; i < 100; i++) {
             arena.moveShipRight();
         }

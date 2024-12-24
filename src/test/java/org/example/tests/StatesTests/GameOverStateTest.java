@@ -37,13 +37,9 @@ class GameOverStateTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);
 
-        // Use a wrapper class to inject mocks directly
         gameOverState = createGameOverStateWithMocks();
     }
 
-    /**
-     * Uses reflection to inject mock dependencies into the private fields.
-     */
     private GameOverState createGameOverStateWithMocks() {
         GameOverState state = new GameOverState(arenaMock);
         try {
@@ -60,14 +56,12 @@ class GameOverStateTest {
         return state;
     }
 
-    // Test Constructor Initialization
     @Test
     @DisplayName("Constructor initializes dependencies correctly")
     void constructor_InitializesDependencies() {
         assertNotNull(gameOverState, "GameOverState should be initialized");
     }
 
-    // Test handleInput when the game should restart
     @Test
     @DisplayName("HandleInput: Restarts game when controller indicates restart")
     void handleInput_RestartsGameOnControllerSignal() {
@@ -80,7 +74,6 @@ class GameOverStateTest {
         assertTrue(gameOverState.shouldTransitionToPlaying(), "Game should transition to PlayingState after restart");
     }
 
-    // Test handleInput when the game should not restart
     @Test
     @DisplayName("HandleInput: Does not restart game when controller does not signal restart")
     void handleInput_DoesNotRestartGameWhenNoSignal() {
@@ -93,7 +86,6 @@ class GameOverStateTest {
         assertFalse(gameOverState.shouldTransitionToPlaying(), "Game should not transition to PlayingState");
     }
 
-    // Test render method
     @Test
     @DisplayName("Render: Delegates rendering to GameOverViewer")
     void render_DelegatesToViewer() throws IOException {
@@ -105,21 +97,17 @@ class GameOverStateTest {
         verify(viewerMock, times(1)).draw(textGraphicsMock, 140, 60);
     }
 
-    // Test update method
     @Test
     @DisplayName("Update: Does not perform any operations")
     void update_DoesNothing() {
         assertDoesNotThrow(() -> gameOverState.update(), "Update should not throw any exceptions");
     }
 
-    // Test shouldTransitionToPlaying
     @Test
     @DisplayName("ShouldTransitionToPlaying: Returns correct state")
     void shouldTransitionToPlaying_ReturnsCorrectState() {
-        // Initially false
         assertFalse(gameOverState.shouldTransitionToPlaying(), "Should initially not transition to PlayingState");
 
-        // After triggering restart
         when(controllerMock.shouldRestartGame()).thenReturn(true);
         gameOverState.handleInput(keyStrokeMock);
 

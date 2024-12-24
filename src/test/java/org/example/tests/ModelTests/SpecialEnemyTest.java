@@ -80,7 +80,6 @@ class SpecialEnemyTest {
     void testUpdateMovementRight() {
         specialEnemy.activate(5, true);
 
-        // Ensure movement to the right
         specialEnemy.update(140);
         assertEquals(5, specialEnemy.getPosition().getX());
 

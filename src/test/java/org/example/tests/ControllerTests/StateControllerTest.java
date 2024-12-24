@@ -29,14 +29,13 @@ class StateControllerTest {
     @BeforeEach
     void setUp() {
         arenaMock = mock(Arena.class);
-        initialStateMock = mock(GameState.class); // Initial state mock
+        initialStateMock = mock(GameState.class);
         menuStateMock = mock(MenuState.class);
         playingStateMock = mock(PlayingState.class);
         gameOverStateMock = mock(GameOverState.class);
         keyStrokeMock = mock(KeyStroke.class);
         graphicsMock = mock(TextGraphics.class);
 
-        // Initialize StateController with the initial state and arena mock
         stateController = new StateController(initialStateMock, arenaMock);
     }
 
@@ -49,7 +48,7 @@ class StateControllerTest {
 
         stateController.handleInput(keyStrokeMock);
 
-        assertTrue(stateController.shouldExitGame() == false); // Shouldn't exit game
+        assertTrue(stateController.shouldExitGame() == false);
         verify(menuStateMock, times(1)).handleInput(keyStrokeMock);
     }
 
@@ -133,9 +132,7 @@ class StateControllerTest {
         assertFalse(stateController.shouldExitGame());
     }
 
-    // ---------------------------------------------------------
-    // SET STATE TEST
-    // ---------------------------------------------------------
+
 
     @Test
     @DisplayName("SetState: State is updated correctly")
